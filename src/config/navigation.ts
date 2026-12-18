@@ -41,43 +41,32 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
   },
 ];
 
-/** Portal sidebars per role (portals are built in Stages 6–9). */
+/**
+ * Portal sidebars per role. Only pages that exist are listed; each stage adds
+ * its pages here (student: Stage 6, teacher: 7, admin: 8, parent: 9).
+ */
 export const portalNav: Record<RoleName, NavItem[]> = {
   STUDENT: [
     { label: "Dashboard", href: "/student" },
-    { label: "My courses", href: "/student/courses" },
-    { label: "Practice", href: "/student/practice" },
-    { label: "Exams", href: "/student/exams" },
-    { label: "Live classes", href: "/student/live" },
-    { label: "Results", href: "/student/results" },
+    { label: "Account", href: "/account" },
   ],
   TEACHER: [
     { label: "Dashboard", href: "/teacher" },
-    { label: "Courses", href: "/teacher/courses" },
-    { label: "Question bank", href: "/teacher/questions" },
-    { label: "Assessments", href: "/teacher/assessments" },
-    { label: "Live classes", href: "/teacher/live" },
-    { label: "Students", href: "/teacher/students" },
+    { label: "Account", href: "/account" },
   ],
   ACADEMY_ADMIN: [
     { label: "Dashboard", href: "/admin" },
-    { label: "Students", href: "/admin/students" },
-    { label: "Teachers", href: "/admin/teachers" },
-    { label: "Academics", href: "/admin/academics" },
-    { label: "Payments", href: "/admin/payments" },
-    { label: "Announcements", href: "/admin/announcements" },
+    { label: "Registrations", href: "/admin/registrations" },
+    { label: "Account", href: "/account" },
   ],
   SUPER_ADMIN: [
     { label: "Dashboard", href: "/admin" },
-    { label: "Users and roles", href: "/admin/users" },
-    { label: "Settings", href: "/admin/settings" },
-    { label: "Audit log", href: "/admin/audit" },
+    { label: "Registrations", href: "/admin/registrations" },
+    { label: "Account", href: "/account" },
   ],
   PARENT: [
     { label: "Dashboard", href: "/parent" },
-    { label: "Progress", href: "/parent/progress" },
-    { label: "Attendance", href: "/parent/attendance" },
-    { label: "Payments", href: "/parent/payments" },
+    { label: "Account", href: "/account" },
   ],
 };
 

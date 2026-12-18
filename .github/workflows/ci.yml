@@ -42,3 +42,7 @@ jobs:
         # test:db has applied every migration to the database above
         run: npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code
       - run: npm run build
+      - name: Install Chromium for end-to-end tests
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end tests (desktop and mobile)
+        run: npm run test:e2e
