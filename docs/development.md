@@ -30,3 +30,11 @@ contain "test").
 2. `npm run db:migrate -- --name short_description` (review the SQL it writes).
 3. Add or update tests in `tests/db`.
 4. Update `docs/database.md` if the design changed.
+
+## Deployment (Vercel)
+
+The app is hosted on Vercel with a managed PostgreSQL database (Neon, added
+from the Vercel Storage tab, which sets `DATABASE_URL`). Vercel runs the
+`vercel-build` script, which applies pending migrations with
+`prisma migrate deploy` before `next build`. Every pull request gets a preview
+deployment; `main` is the live site.
