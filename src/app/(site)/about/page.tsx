@@ -1,37 +1,24 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { BookOpenCheck, Footprints, Lightbulb, Target } from "lucide-react";
+import { BookOpenCheck, ClipboardCheck, Lightbulb, MonitorPlay, RefreshCw, ScrollText } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { SectionHeading } from "@/components/site/page-intro";
 import { ButtonLink } from "@/components/ui/button";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `About ${site.educator.name}`,
-  description: `${site.educator.name}, founder and lead educator of SMA by Shenal (Smart Maths Academy).`,
+  title: `About ${site.educator.fullName}`,
+  description: `${site.educator.fullName}, founder of Smart Maths Academy (SMA by Shenal): online mathematics for Grade 6 to Grade 11.`,
 };
 
+/** What the academy offers, as described by the academy. */
 const approach = [
-  {
-    icon: Lightbulb,
-    title: "Concepts first",
-    body: "Each topic starts with why a method works, so students can handle questions they have not seen before.",
-  },
-  {
-    icon: Footprints,
-    title: "Step by step",
-    body: "Lessons move from the basics to harder problems in small steps, in the order of the school syllabus.",
-  },
-  {
-    icon: BookOpenCheck,
-    title: "Practice that counts",
-    body: "Topic-wise practice and past paper questions follow every lesson, with worked answers to learn from.",
-  },
-  {
-    icon: Target,
-    title: "Ready for exams",
-    body: "Revision and full-length papers before term tests and national exams build speed and confidence.",
-  },
+  { icon: BookOpenCheck, title: "Complete syllabus coverage", body: "Every topic of the school syllabus from Grade 6 to Grade 11 (O/L)." },
+  { icon: Lightbulb, title: "Concept-based teaching", body: "Student-friendly, easy-to-understand lessons that build real understanding." },
+  { icon: MonitorPlay, title: "Clear explanations", body: "Lessons taught with a digital screen and live camera." },
+  { icon: ClipboardCheck, title: "Regular assessments", body: "Tests that track results and progress over the year." },
+  { icon: RefreshCw, title: "Revision", body: "Structured revision before term tests and examinations." },
+  { icon: ScrollText, title: "Past paper discussions", body: "Working through past examination papers together." },
 ];
 
 export default function AboutPage() {
@@ -42,14 +29,21 @@ export default function AboutPage() {
           <div className="flex flex-col items-start gap-4">
             <p className="text-sm font-semibold tracking-wide text-brand-700 uppercase">About the academy</p>
             <h1 className="text-3xl leading-tight sm:text-4xl">
-              {site.educator.name}
-              <span className="mt-2 block text-xl font-semibold text-ink-600 sm:text-2xl">{site.educator.role}</span>
+              Meet {site.educator.fullName}
+              <span className="mt-2 block text-xl font-semibold text-ink-600 sm:text-2xl">
+                {site.educator.role} – {site.legalName}
+              </span>
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-ink-600">
-              {site.name} ({site.legalName}) is a maths academy for school students, founded and led by{" "}
-              {site.educator.name}. Lessons, practice and live classes are planned around one goal: helping students
-              understand mathematics well enough to use it with confidence.
-            </p>
+            <div className="flex max-w-xl flex-col gap-4 text-lg leading-relaxed text-ink-600">
+              <p>
+                {site.educator.fullName} is the founder of Smart Maths Academy (SMA) and an undergraduate pursuing a BSc
+                (Hons) in Software Engineering at the University of Bedfordshire.
+              </p>
+              <p>
+                Through SMA, he aims to make mathematics easier to understand through structured lessons, practical
+                learning and examination-focused teaching.
+              </p>
+            </div>
             <div className="flex flex-wrap gap-3 pt-2">
               <ButtonLink href="/courses">View courses</ButtonLink>
               <ButtonLink href="/contact" variant="secondary">
@@ -73,8 +67,10 @@ export default function AboutPage() {
 
       <section aria-labelledby="approach-heading" className="py-14 sm:py-16">
         <Container className="flex flex-col gap-8">
-          <SectionHeading id="approach-heading" title="How we teach" />
-          <ul className="grid gap-5 sm:grid-cols-2">
+          <SectionHeading id="approach-heading" title="What SMA offers">
+            Smart Maths Academy provides online mathematics education for students from Grade 6 to Grade 11.
+          </SectionHeading>
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {approach.map(({ icon: Icon, title, body }) => (
               <li key={title} className="flex gap-4 rounded-[var(--radius-card)] border border-ink-200 bg-white p-6">
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
@@ -87,6 +83,19 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
+        </Container>
+      </section>
+
+      <section aria-labelledby="vision-heading" className="bg-brand-800 py-14 text-white sm:py-16">
+        <Container className="flex flex-col gap-4">
+          <h2 id="vision-heading" className="text-2xl text-white sm:text-[1.75rem]">
+            Our vision
+          </h2>
+          <p className="max-w-3xl text-lg leading-relaxed text-brand-100">
+            To create an engaging learning environment where students develop mathematical knowledge, logical thinking
+            and confidence to achieve their academic goals.
+          </p>
+          <p className="text-xl font-extrabold text-white">{site.motto}</p>
         </Container>
       </section>
     </>

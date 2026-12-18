@@ -26,7 +26,7 @@ import { listActiveGrades } from "@/modules/public/catalogue";
 export const metadata: Metadata = {
   title: { absolute: "SMA by Shenal | Smart Maths Academy" },
   description:
-    "Step-by-step, concept-focused maths learning for Sri Lankan school students, guided by Shenal, founder and lead educator of Smart Maths Academy.",
+    "Online maths classes for Grade 6 to Grade 11 with Kavishka Shenal, founder of Smart Maths Academy (SMA by Shenal).",
 };
 
 const promises = [
@@ -144,7 +144,7 @@ export default function HomePage() {
               />
             </div>
             <figcaption className="absolute -bottom-5 left-4 rounded-2xl border border-ink-100 bg-white px-5 py-3.5 shadow-[var(--shadow-raised)] sm:left-6">
-              <p className="border-l-4 border-brand-600 pl-3 text-xl font-extrabold text-ink-900">{site.educator.name}</p>
+              <p className="border-l-4 border-brand-600 pl-3 text-xl font-extrabold text-ink-900">{site.educator.fullName}</p>
               <p className="pl-4 text-sm font-medium text-ink-700">{site.educator.role}</p>
               <p className="pl-4 text-xs text-ink-500">{site.educator.organisation}</p>
             </figcaption>
@@ -224,11 +224,11 @@ export default function HomePage() {
           <div className="flex flex-col items-start gap-3">
             <p className="text-sm font-semibold tracking-wide text-brand-700 uppercase">Your teacher</p>
             <h2 id="educator-heading" className="text-2xl sm:text-[1.75rem]">
-              Meet {site.educator.name}
+              Meet {site.educator.fullName}
             </h2>
             <p className="max-w-2xl text-ink-600">
-              {site.educator.name} is the founder and lead educator of {site.name}. Find out how the academy teaches and
-              what to expect from the classes.
+              {site.educator.fullName} is the founder of Smart Maths Academy. Through SMA, he aims to make mathematics
+              easier to understand through structured lessons, practical learning and examination-focused teaching.
             </p>
             <ButtonLink href="/about" variant="subtle">
               About {site.educator.name}
