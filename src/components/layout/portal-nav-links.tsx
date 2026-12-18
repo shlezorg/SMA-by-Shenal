@@ -6,7 +6,11 @@ import type { NavItem } from "@/config/navigation";
 
 export function PortalNavLinks({ nav, currentPath }: { nav: NavItem[]; currentPath?: string }) {
   const pathname = usePathname();
-  const active = currentPath ?? pathname;
+  const current = currentPath ?? pathname ?? "";
+  // The longest matching entry wins, so /student/courses/x marks "My courses", not "Dashboard".
+  const active = nav
+    .filter((i) => current === i.href || current.startsWith(`${i.href}/`))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
   return (
     <ul className="flex flex-col gap-0.5">
       {nav.map((item) => (

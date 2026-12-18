@@ -48,6 +48,10 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
 export const portalNav: Record<RoleName, NavItem[]> = {
   STUDENT: [
     { label: "Dashboard", href: "/student" },
+    { label: "My courses", href: "/student/courses" },
+    { label: "Bookmarks", href: "/student/bookmarks" },
+    { label: "Notifications", href: "/student/notifications" },
+    { label: "Profile", href: "/student/profile" },
     { label: "Account", href: "/account" },
   ],
   TEACHER: [
@@ -57,12 +61,14 @@ export const portalNav: Record<RoleName, NavItem[]> = {
   ACADEMY_ADMIN: [
     { label: "Dashboard", href: "/admin" },
     { label: "Registrations", href: "/admin/registrations" },
+    { label: "Enrolments", href: "/admin/enrolments" },
     { label: "Enquiries", href: "/admin/enquiries" },
     { label: "Account", href: "/account" },
   ],
   SUPER_ADMIN: [
     { label: "Dashboard", href: "/admin" },
     { label: "Registrations", href: "/admin/registrations" },
+    { label: "Enrolments", href: "/admin/enrolments" },
     { label: "Enquiries", href: "/admin/enquiries" },
     { label: "Account", href: "/account" },
   ],

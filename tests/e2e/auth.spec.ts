@@ -84,7 +84,7 @@ test("register → pending → admin approves → student reaches their dashboar
   await expect(page).toHaveURL(/\/login/);
   await logIn(page, email, "e2e password 1");
   await expect(page).toHaveURL(/\/student$/);
-  await expect(page.getByText("You’re not enrolled in a course yet")).toBeVisible();
+  await expect(page.getByText("You’re not in a course yet")).toBeVisible();
 
   // 5. A student cannot open admin pages.
   await page.goto("/admin/registrations");

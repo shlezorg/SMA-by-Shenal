@@ -64,6 +64,12 @@ async function Course({ params }: { params: PageProps<"/courses/[slug]">["params
               Ask about this course
             </ButtonLink>
           </div>
+          <p className="text-sm text-ink-600">
+            Already registered?{" "}
+            <Link href={`/student/courses/${course.slug}`} className="font-semibold text-brand-700 underline underline-offset-4">
+              Open this course in your student portal
+            </Link>
+          </p>
         </Container>
       </section>
 

@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
-import { BookOpen } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Bell, BookOpen, Clock, PlayCircle } from "lucide-react";
 import { RolePortal } from "@/components/layout/role-portal";
+import { Badge } from "@/components/ui/badge";
+import { ButtonLink } from "@/components/ui/button";
 import { Card, CardBody } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Progress } from "@/components/ui/progress";
 import { db } from "@/lib/db";
+import { continueLearning } from "@/modules/learning/lessons";
+import { listMyCourses } from "@/modules/learning/enrolment";
+import { unreadCount } from "@/modules/notifications";
 
 /** Rendered per request: reads the session, search params or live data. */
 export const instant = false;
@@ -14,28 +21,88 @@ export default function StudentHome() {
   return (
     <RolePortal roles={["STUDENT"]} navRole="STUDENT" path="/student" title="Dashboard">
       {async (user) => {
-        const enrolments = await db.enrolment.findMany({
-          where: { studentId: user.id, status: "ACTIVE" },
-          select: { id: true, course: { select: { title: true } } },
-        });
+        const [mine, resume, unread] = await Promise.all([
+          listMyCourses(db, user),
+          continueLearning(db, user),
+          unreadCount(db, user),
+        ]);
         return (
           <div className="flex flex-col gap-6">
-            <p className="text-lg text-ink-700">Welcome, {user.name.split(" ")[0]}.</p>
-            {enrolments.length === 0 ? (
-              <EmptyState
-                icon={BookOpen}
-                title="You’re not enrolled in a course yet"
-                description="Once you are enrolled, your lessons, practice and live classes will appear here."
-              />
-            ) : (
-              <div className="grid gap-4 sm:grid-cols-2">
-                {enrolments.map((e) => (
-                  <Card key={e.id}>
-                    <CardBody className="font-semibold">{e.course.title}</CardBody>
-                  </Card>
-                ))}
-              </div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-lg text-ink-700">Welcome, {user.name.split(" ")[0]}.</p>
+              {unread > 0 && (
+                <Link href="/student/notifications" className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1.5 text-sm font-semibold text-brand-700 hover:bg-brand-100">
+                  <Bell className="size-4" aria-hidden="true" />
+                  {unread} new {unread === 1 ? "notification" : "notifications"}
+                </Link>
+              )}
+            </div>
+
+            {resume && (
+              <Card className="border-brand-200 bg-brand-50/50">
+                <CardBody className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-start gap-3">
+                    <PlayCircle className="mt-0.5 size-6 shrink-0 text-brand-600" aria-hidden="true" />
+                    <div>
+                      <p className="text-sm font-medium text-brand-700">Continue learning</p>
+                      <p className="font-bold text-ink-900">{resume.title}</p>
+                      <p className="text-sm text-ink-600">{resume.courseTitle}</p>
+                    </div>
+                  </div>
+                  <ButtonLink href={`/student/lessons/${resume.lessonId}`}>
+                    Resume
+                    <ArrowRight aria-hidden="true" />
+                  </ButtonLink>
+                </CardBody>
+              </Card>
             )}
+
+            <section aria-labelledby="my-courses" className="flex flex-col gap-3">
+              <div className="flex items-center justify-between">
+                <h2 id="my-courses" className="text-lg">My courses</h2>
+                <Link href="/student/courses" className="text-sm font-semibold text-brand-700 hover:underline">
+                  Find courses
+                </Link>
+              </div>
+              {mine.active.length === 0 && mine.pending.length === 0 ? (
+                <EmptyState
+                  icon={BookOpen}
+                  title="You’re not in a course yet"
+                  description="Choose a course for your grade to start learning."
+                  action={<ButtonLink href="/student/courses" size="sm">Find a course</ButtonLink>}
+                />
+              ) : (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {mine.active.map((e) => (
+                    <Link key={e.id} href={`/student/courses/${e.course.slug}`} className="group">
+                      <Card className="h-full transition-colors group-hover:border-brand-300">
+                        <CardBody className="flex h-full flex-col gap-3">
+                          <Badge className="self-start">{e.course.grade.name}</Badge>
+                          <p className="font-bold text-ink-900">{e.course.title}</p>
+                          <Progress
+                            className="mt-auto"
+                            value={e.percent}
+                            label={`${e.completedLessons} of ${e.totalLessons} lessons`}
+                          />
+                        </CardBody>
+                      </Card>
+                    </Link>
+                  ))}
+                  {mine.pending.map((e) => (
+                    <Card key={e.id} className="border-dashed">
+                      <CardBody className="flex flex-col gap-2">
+                        <Badge tone="warning" className="self-start">
+                          <Clock className="size-3.5" aria-hidden="true" />
+                          Waiting for approval
+                        </Badge>
+                        <p className="font-bold text-ink-900">{e.course.title}</p>
+                        <p className="text-sm text-ink-600">The academy will confirm your place. You’ll get a notification.</p>
+                      </CardBody>
+                    </Card>
+                  ))}
+                </div>
+              )}
+            </section>
           </div>
         );
       }}

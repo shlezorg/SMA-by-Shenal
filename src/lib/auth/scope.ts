@@ -16,7 +16,7 @@ type Db = Pick<
 >;
 
 /** An enrolment grants access while ACTIVE and inside its date window. */
-function activeEnrolmentWhere(studentId: string, now: Date) {
+export function activeEnrolmentWhere(studentId: string, now: Date) {
   return {
     studentId,
     status: "ACTIVE" as const,

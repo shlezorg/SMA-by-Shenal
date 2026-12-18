@@ -51,6 +51,25 @@ async function main() {
         isPreview: true,
       },
     });
+    await db.lesson.create({
+      data: {
+        topicId: topic.id,
+        title: "[DEV SAMPLE] Fractions with different denominators",
+        description: [
+          "To add fractions with **different denominators**, rewrite them with a common denominator first.",
+          "",
+          "$$",
+          "\\frac{1}{2} + \\frac{1}{3} = \\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}",
+          "$$",
+          "",
+          "1. Find the least common multiple of the denominators.",
+          "2. Convert each fraction.",
+          "3. Add the numerators.",
+        ].join("\n"),
+        status: "PUBLISHED",
+        sortOrder: 1,
+      },
+    });
     const q = await db.question.create({
       data: {
         type: "NUMERIC",

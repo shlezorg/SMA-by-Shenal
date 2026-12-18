@@ -15,6 +15,7 @@ export async function RolePortal({
   roles,
   navRole,
   path,
+  navPath,
   title,
   children,
 }: {
@@ -22,6 +23,8 @@ export async function RolePortal({
   /** Which role's sidebar to show. */
   navRole: RoleName;
   path: string;
+  /** Path used to highlight the sidebar entry, when it differs from the URL (e.g. lessons under "My courses"). */
+  navPath?: string;
   title: string;
   children: (user: CurrentUser) => ReactNode;
 }) {
@@ -32,6 +35,7 @@ export async function RolePortal({
       nav={portalNav[shownRole]}
       user={{ name: user.name, roleLabel: roleLabel[shownRole], image: user.image }}
       title={title}
+      currentPath={navPath}
       actions={
         <form action={signOutAction}>
           <Button type="submit" variant="ghost" size="sm">
