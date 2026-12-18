@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * SMA design tokens
+ * Brand direction: the "SMA by Shenal" home page mockup (deep academic blue,
+ * navy text, white and pale-blue surfaces). Every text/background pair used by
+ * components is checked for WCAG AA contrast in tests/unit/contrast.test.ts.
+ */
+@theme static {
+  /* Brand blue */
+  --color-brand-50: #eef4fe;
+  --color-brand-100: #d9e6fd;
+  --color-brand-200: #b4cdfb;
+  --color-brand-300: #84acf6;
+  --color-brand-400: #4f84ee;
+  --color-brand-500: #2563e0;
+  --color-brand-600: #1652cc;
+  --color-brand-700: #1243a6;
+  --color-brand-800: #123a86;
+  --color-brand-900: #13336b;
+  --color-brand-950: #0e1f45;
+
+  /* Ink: navy-tinted neutrals for text, borders and surfaces */
+  --color-ink-50: #f6f8fb;
+  --color-ink-100: #edf1f7;
+  --color-ink-200: #d9dfea;
+  --color-ink-300: #b7c0d1;
+  --color-ink-400: #8792a8;
+  --color-ink-500: #5b6782;
+  --color-ink-600: #44506a;
+  --color-ink-700: #33415c;
+  --color-ink-800: #1f2b45;
+  --color-ink-900: #0f1b33;
+
+  /* Secondary accent (used sparingly: senior grades, highlights) */
+  --color-accent-50: #f3effd;
+  --color-accent-100: #e7dffb;
+  --color-accent-600: #6a3fd1;
+  --color-accent-700: #5530ad;
+
+  /* Status */
+  --color-success-50: #ecfdf3;
+  --color-success-700: #15803d;
+  --color-warning-50: #fffbeb;
+  --color-warning-700: #b45309;
+  --color-danger-50: #fef2f2;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+
+  /* Type */
+  --font-sans: var(--font-jakarta), var(--font-sinhala), ui-sans-serif, system-ui, sans-serif;
+  --font-sinhala: var(--font-noto-sinhala);
+
+  /* Shape and depth */
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
+  --shadow-card: 0 1px 2px rgb(15 27 51 / 0.05), 0 4px 16px rgb(15 27 51 / 0.06);
+  --shadow-raised: 0 2px 4px rgb(15 27 51 / 0.06), 0 12px 32px rgb(15 27 51 / 0.1);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    @apply bg-white font-sans text-ink-900 antialiased;
+  }
+
+  /* Sinhala text needs more line height for its vowel signs. */
+  :lang(si) {
+    font-family: var(--font-sinhala), var(--font-jakarta), sans-serif;
+    line-height: 1.75;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-bold tracking-tight text-ink-900;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-ink-900;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Display maths should scroll on narrow phones instead of overflowing. */
+.math-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
 }
