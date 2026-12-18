@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Clock, Mail, MessageSquareText } from "lucide-react";
+import { MessageSquareText, Phone } from "lucide-react";
+import { FacebookIcon } from "@/components/site/brand-icons";
+import { site } from "@/config/site";
 import { Container } from "@/components/layout/container";
 import { PageIntro } from "@/components/site/page-intro";
 import { ENQUIRY_TOPICS } from "@/modules/public/enquiries";
@@ -23,18 +25,31 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
             <TopicForm searchParams={searchParams} />
           </Suspense>
         </div>
-        <aside className="flex flex-col gap-5 text-ink-700">
-          <div className="flex gap-3">
+        <aside className="flex flex-col gap-6 text-ink-700" aria-label="Other ways to reach us">
+          <div className="flex flex-col gap-1">
+            <p className="flex items-center gap-2 font-semibold text-ink-900">
+              <Phone className="size-5 text-brand-600" aria-hidden="true" />
+              Phone or WhatsApp
+            </p>
+            <a href={site.contact.phoneHref} className="text-lg font-semibold text-brand-700 hover:underline">
+              {site.contact.phoneDisplay}
+            </a>
+            <a href={site.contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="text-sm text-brand-700 hover:underline">
+              Message on WhatsApp
+            </a>
+          </div>
+          <div className="flex flex-col gap-1">
+            <p className="flex items-center gap-2 font-semibold text-ink-900">
+              <FacebookIcon className="size-5 text-brand-600" />
+              Facebook
+            </p>
+            <a href={site.contact.facebookHref} target="_blank" rel="noopener noreferrer" className="text-brand-700 hover:underline">
+              {site.contact.facebookName}
+            </a>
+          </div>
+          <div className="flex gap-3 border-t border-ink-100 pt-5">
             <MessageSquareText className="mt-0.5 size-5 shrink-0 text-brand-600" aria-hidden="true" />
-            <p>Your message goes straight to the academy team.</p>
-          </div>
-          <div className="flex gap-3">
-            <Mail className="mt-0.5 size-5 shrink-0 text-brand-600" aria-hidden="true" />
-            <p>We reply by email, or by phone if you leave a number.</p>
-          </div>
-          <div className="flex gap-3">
-            <Clock className="mt-0.5 size-5 shrink-0 text-brand-600" aria-hidden="true" />
-            <p>Already registered? Log in to see your account status first; it may answer your question.</p>
+            <p>Messages sent with this form go straight to the academy team, and we reply by email or phone.</p>
           </div>
         </aside>
       </Container>

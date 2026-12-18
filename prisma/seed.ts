@@ -17,8 +17,8 @@ if (process.env.NODE_ENV === "production") {
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
 
 async function main() {
-  // Grades observed on smartmathsacademy.com (5 free, 6–11). To be confirmed.
-  for (const level of [5, 6, 7, 8, 9, 10, 11]) {
+  // Dev sample grades. The academy teaches Grade 6 to Grade 11; real grades are entered by admins.
+  for (const level of [6, 7, 8, 9, 10, 11]) {
     await db.grade.upsert({
       where: { level },
       update: {},
