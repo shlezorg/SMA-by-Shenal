@@ -28,11 +28,6 @@ const schema = z
     R2_ENDPOINT: opt(z.string().url()),
   })
   .superRefine((v, ctx) => {
-    // Required when the app runs in production; `next build` itself does not need it.
-    const building = process.env.NEXT_PHASE === "phase-production-build";
-    if (v.NODE_ENV === "production" && !building && !v.BETTER_AUTH_SECRET) {
-      ctx.addIssue({ code: "custom", path: ["BETTER_AUTH_SECRET"], message: "is required in production" });
-    }
     const r2 = ["R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET"] as const;
     const r2Set = r2.filter((k) => v[k]);
     if (r2Set.length > 0 && r2Set.length < r2.length) {
@@ -60,6 +55,24 @@ export function env(): Env {
     cached = parsed.data;
   }
   return cached;
+}
+
+/**
+ * The secret that signs sessions. Required in production, but checked only when
+ * sign-in is used (see src/lib/auth/server.ts), so a missing secret breaks
+ * logging in with a clear error instead of every page that reads the database.
+ */
+export function authSecret(e: Env = env()): string {
+  if (e.BETTER_AUTH_SECRET) return e.BETTER_AUTH_SECRET;
+  // `next build` itself does not sign anyone in, so it does not need the secret.
+  const building = process.env.NEXT_PHASE === "phase-production-build";
+  if (e.NODE_ENV === "production" && !building) {
+    throw new Error(
+      "BETTER_AUTH_SECRET is not set. Add it in Vercel (Settings > Environment Variables) and redeploy: see docs/environment.md.",
+    );
+  }
+  // A fixed development secret keeps local sessions working (and lets `next build` run).
+  return "development-only-secret-not-for-production-use";
 }
 
 /** Origins allowed to call the auth API: the configured URL plus Vercel's deployment URLs. */

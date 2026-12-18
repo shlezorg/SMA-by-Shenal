@@ -11,14 +11,26 @@ afterEach(() => vi.unstubAllEnvs());
 const base = { DATABASE_URL: "postgresql://u:p@localhost:5432/x" };
 
 describe("environment validation", () => {
-  it("requires BETTER_AUTH_SECRET when running in production", async () => {
-    const { env } = await loadEnv({ ...base, NODE_ENV: "production", BETTER_AUTH_SECRET: "" });
-    expect(() => env()).toThrow(/BETTER_AUTH_SECRET: is required in production/);
+  it("requires BETTER_AUTH_SECRET for sign-in in production", async () => {
+    const { authSecret } = await loadEnv({ ...base, NODE_ENV: "production", BETTER_AUTH_SECRET: "" });
+    expect(() => authSecret()).toThrow(/BETTER_AUTH_SECRET is not set/);
   });
 
   it("does not require it during `next build`", async () => {
-    const { env } = await loadEnv({ ...base, NODE_ENV: "production", NEXT_PHASE: "phase-production-build" });
-    expect(() => env()).not.toThrow();
+    const { authSecret } = await loadEnv({ ...base, NODE_ENV: "production", NEXT_PHASE: "phase-production-build" });
+    expect(() => authSecret()).not.toThrow();
+  });
+
+  it("does not block database-only pages when the secret is missing", async () => {
+    const { env } = await loadEnv({ ...base, NODE_ENV: "production", BETTER_AUTH_SECRET: "" });
+    expect(env().DATABASE_URL).toBe(base.DATABASE_URL);
+  });
+
+  it("uses a fixed secret only outside production", async () => {
+    const dev = await loadEnv({ ...base, NODE_ENV: "development", BETTER_AUTH_SECRET: "" });
+    expect(dev.authSecret()).toMatch(/development-only/);
+    const prod = await loadEnv({ ...base, NODE_ENV: "production", BETTER_AUTH_SECRET: "y".repeat(40) });
+    expect(prod.authSecret()).toBe("y".repeat(40));
   });
 
   it("rejects a short secret and treats empty strings as unset", async () => {

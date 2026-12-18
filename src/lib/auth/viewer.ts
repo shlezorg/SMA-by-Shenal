@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 import type { RoleName } from "@/generated/prisma/enums";
 import { db } from "@/lib/db";
-import { auth } from "./server";
+import { getAuth } from "./server";
 import type { Viewer } from "./permissions";
 
 export { homeFor } from "./home";
@@ -20,7 +20,7 @@ export interface CurrentUser extends Viewer {
  * the database (so a suspension takes effect immediately). Cached per request.
  */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getAuth().api.getSession({ headers: await headers() });
   if (!session) return null;
   const user = await db.user.findUnique({
     where: { id: session.user.id },
