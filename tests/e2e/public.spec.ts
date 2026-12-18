@@ -17,7 +17,7 @@ test.beforeAll(async () => {
 test("public pages load with the educator, navigation and no invented figures", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Master mathematics with");
-  await expect(page.getByRole("img", { name: /Shenal, founder and lead educator/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /Kavishka Shenal, founder and mathematics educator/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Grade 8/ }).first()).toBeVisible();
   // The design mockup's unverified figures must not appear.
   const body = await page.locator("body").innerText();
@@ -27,13 +27,15 @@ test("public pages load with the educator, navigation and no invented figures", 
     ["/courses", "Maths courses by grade"],
     ["/timetable", "Live classes"],
     ["/fees", "Class fees"],
-    ["/about", "Shenal"],
+    ["/about", "Kavishka Shenal"],
     ["/contact", "Send us a message"],
-    ["/privacy", "Privacy policy"],
+    ["/privacy", "Privacy Policy"],
     ["/terms", "Terms and conditions"],
   ]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(heading);
+    // smartmathsacademy.com belongs to someone else and must never be linked.
+    expect(await page.content()).not.toContain("smartmathsacademy.com");
   }
 });
 

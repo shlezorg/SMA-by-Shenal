@@ -3,4 +3,4 @@
  * Bump it whenever the published policy text changes, so consent records show
  * exactly which version each person accepted.
  */
-export const POLICY_VERSION = "2026-12-draft";
+export const POLICY_VERSION = "2026-12";

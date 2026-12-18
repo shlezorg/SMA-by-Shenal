@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalDocument title="Terms and conditions">
+    <LegalDocument title="Terms and conditions" draft>
       <p>
         These terms apply when you use the SMA by Shenal (Smart Maths Academy) website and learning platform. By
         creating an account you agree to them. If the student is under 18, a parent or guardian must agree on their

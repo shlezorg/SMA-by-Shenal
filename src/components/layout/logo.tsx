@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { GraduationCap } from "lucide-react";
+import Image from "next/image";
 import { cn } from "@/lib/cn";
 
 /**
- * Wordmark with a mortarboard mark. Replace the mark with the academy's official logo file once
- * it is supplied (expected at public/images/brand/).
+ * Wordmark with the academy's cube mark (cut from the official posters;
+ * replace public/images/brand/sma-cube.png with the original file if supplied).
  */
 export function Logo({ className, inverted = false }: { className?: string; inverted?: boolean }) {
   return (
@@ -12,11 +12,11 @@ export function Logo({ className, inverted = false }: { className?: string; inve
       <span
         className={cn(
           "flex size-10 items-center justify-center rounded-xl",
-          inverted ? "bg-white text-brand-700" : "bg-brand-600 text-white",
+          inverted && "bg-white p-1",
         )}
         aria-hidden="true"
       >
-        <GraduationCap className="size-6" strokeWidth={2.1} />
+        <Image src="/images/brand/sma-cube.png" alt="" width={208} height={205} className="h-auto w-full" />
       </span>
       <span className="flex flex-col leading-tight" aria-hidden="true">
         <span className={cn("text-lg font-extrabold tracking-tight", inverted ? "text-white" : "text-ink-900")}>
