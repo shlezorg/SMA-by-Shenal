@@ -18,6 +18,7 @@ export default defineConfig({
           name: "db",
           include: ["tests/db/**/*.test.ts"],
           globalSetup: ["tests/db/global-setup.ts"],
+          setupFiles: ["tests/db/setup-env.ts"],
           // Tests share one database; run files one at a time.
           fileParallelism: false,
         },

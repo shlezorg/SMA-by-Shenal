@@ -377,6 +377,17 @@ model Verification {
   @@map("verifications")
 }
 
+/// Request counters for Better Auth's database-backed rate limiting, so
+/// limits hold across serverless instances.
+model RateLimit {
+  id          String @id @default(uuid(7)) @db.Uuid
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+
+  @@map("rate_limits")
+}
+
 model UserRole {
   userId    String   @db.Uuid
   role      RoleName
@@ -392,15 +403,20 @@ model UserRole {
 
 /// Student details. Kept minimal on purpose: students may be minors.
 model StudentProfile {
-  userId      String    @id @db.Uuid
-  studentCode String    @unique // human-friendly ID shown to staff, e.g. SMA-26-00042
-  dateOfBirth DateTime? @db.Date
-  gradeId     String?   @db.Uuid
-  medium      Medium?
-  school      String?
-  district    String?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  userId        String    @id @db.Uuid
+  studentCode   String    @unique // human-friendly ID shown to staff, e.g. SMA-26-00042
+  dateOfBirth   DateTime? @db.Date
+  gradeId       String?   @db.Uuid
+  medium        Medium?
+  school        String?
+  district      String?
+  // Guardian contact given at registration (students are usually minors).
+  // A guardian with their own account is linked through ParentStudentLink.
+  guardianName  String?
+  guardianPhone String?
+  guardianEmail String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 
   user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   grade Grade? @relation(fields: [gradeId], references: [id], onDelete: SetNull)

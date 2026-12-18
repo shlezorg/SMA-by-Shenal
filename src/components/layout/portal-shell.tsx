@@ -1,13 +1,14 @@
-import Link from "next/link";
 import { Menu } from "lucide-react";
 import type { ReactNode } from "react";
 import type { NavItem } from "@/config/navigation";
 import { Avatar } from "@/components/ui/avatar";
 import { Logo } from "./logo";
+import { PortalNavLinks } from "./portal-nav-links";
 
 export interface PortalShellProps {
   nav: NavItem[];
-  currentPath: string;
+  /** Highlights this path; defaults to the current URL. */
+  currentPath?: string;
   user: { name: string; roleLabel: string; image?: string | null };
   title: string;
   actions?: ReactNode;
@@ -16,21 +17,7 @@ export interface PortalShellProps {
 
 /** Shared frame for the student, teacher, admin and parent portals. */
 export function PortalShell({ nav, currentPath, user, title, actions, children }: PortalShellProps) {
-  const links = (
-    <ul className="flex flex-col gap-0.5">
-      {nav.map((item) => (
-        <li key={item.href}>
-          <Link
-            href={item.href}
-            aria-current={currentPath === item.href ? "page" : undefined}
-            className="block rounded-lg px-3 py-2 text-[0.9375rem] font-medium text-ink-700 transition-colors hover:bg-ink-100 hover:text-ink-900 aria-[current=page]:bg-brand-50 aria-[current=page]:text-brand-700"
-          >
-            {item.label}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
+  const links = <PortalNavLinks nav={nav} currentPath={currentPath} />;
 
   return (
     <div className="flex min-h-full bg-ink-50">

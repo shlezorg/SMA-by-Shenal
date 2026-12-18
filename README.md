@@ -4,14 +4,14 @@ A mathematics learning management system for Sri Lankan school students,
 with a public website and portals for students, teachers, academy admins and
 parents.
 
-**Status:** Stage 3 of 12 (design system). The home page is a holding page
-until the public website is built in Stage 5; the component reference is at
-`/design-system`.
+**Status:** Stage 4 of 12 (authentication and roles). Students can register
+with guardian consent, admins approve registrations, and each role has a
+protected portal entry page. The public website follows in Stage 5.
 
 ## Stack
 
 Next.js 16 (App Router) · TypeScript · PostgreSQL · Prisma 7 · Tailwind CSS 4 ·
-KaTeX · Vitest. Planned: Better Auth, MathLive, PayHere, Zoom API.
+KaTeX · Better Auth · Vitest · Playwright. Planned: MathLive, PayHere, Zoom API.
 
 ## Documentation
 
@@ -21,6 +21,7 @@ KaTeX · Vitest. Planned: Better Auth, MathLive, PayHere, Zoom API.
 - [Environment variables](docs/environment.md)
 - [Local development](docs/development.md)
 - [Design system](docs/design-system.md)
+- [Authentication and accounts](docs/auth.md)
 - [Architecture decision records](docs/adr/README.md)
 
 ## Quick start
@@ -36,8 +37,8 @@ npm run dev
 
 1. Investigation and plan ✓
 2. Database and system design ✓
-3. Design system ← current
-4. Authentication and roles
+3. Design system ✓
+4. Authentication and roles ← current
 5. Public website
 6. Student portal
 7. Teacher portal
