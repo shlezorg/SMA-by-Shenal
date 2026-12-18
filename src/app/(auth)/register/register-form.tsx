@@ -110,6 +110,17 @@ export function RegisterForm({ grades }: { grades: { level: number; name: string
         {e.guardianConsent && <p className="text-sm font-medium text-danger-700">{e.guardianConsent}</p>}
         <Checkbox name="acceptTerms" label="I accept the terms and conditions and the privacy policy." />
         {e.acceptTerms && <p className="text-sm font-medium text-danger-700">{e.acceptTerms}</p>}
+        <p className="text-sm text-ink-500">
+          Read the{" "}
+          <Link href="/terms" target="_blank" className="font-semibold text-brand-700 hover:underline">
+            terms and conditions
+          </Link>{" "}
+          and the{" "}
+          <Link href="/privacy" target="_blank" className="font-semibold text-brand-700 hover:underline">
+            privacy policy
+          </Link>{" "}
+          (opens in a new tab).
+        </p>
       </div>
 
       <Button type="submit" block disabled={pending}>

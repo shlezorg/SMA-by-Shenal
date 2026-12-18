@@ -14,7 +14,7 @@ PostgreSQL, managed with Prisma Migrate. Source of truth:
   cascades with the user; financial and academic records `Restrict` so they
   cannot vanish by accident.
 
-## Areas (42 tables)
+## Areas (44 tables)
 
 | Area | Tables |
 |---|---|
@@ -28,7 +28,8 @@ PostgreSQL, managed with Prisma Migrate. Source of truth:
 | Live classes | `live_classes`, `attendance` |
 | Billing | `plans`, `subscriptions`, `payments`, `payment_events`, `refunds` |
 | Communication | `announcements`, `notifications` |
-| Operations | `activity_events`, `audit_logs`, `settings` |
+| Operations | `activity_events`, `audit_logs`, `settings`, `rate_limits` |
+| Public website | `enquiries` (contact-form messages; no IP address stored) |
 
 ## Core relationships
 
@@ -108,7 +109,9 @@ Prisma cannot express CHECK constraints, so the init migration adds them by
 hand: grade level range, percent ranges, positive marks and amounts, assessment
 window order, live class end after start, subscription period order, no
 self-linked parent, and practice/assessment attempt shape. All are covered by
-`tests/db/constraints.test.ts`.
+`tests/db/constraints.test.ts`. Later migrations add their own checks, such as
+the `enquiries` name and message lengths and "handled" consistency
+(`tests/db/public-site.test.ts`).
 
 ## Migration strategy
 

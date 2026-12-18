@@ -4,9 +4,11 @@ A mathematics learning management system for Sri Lankan school students,
 with a public website and portals for students, teachers, academy admins and
 parents.
 
-**Status:** Stage 4 of 12 (authentication and roles). Students can register
-with guardian consent, admins approve registrations, and each role has a
-protected portal entry page. The public website follows in Stage 5.
+**Status:** Stage 5 of 12 (public website). The public site (home, courses,
+timetable, fees, about, contact, privacy, terms) reads live data from the
+database; contact messages go to an admin inbox. Students can register with
+guardian consent and admins approve registrations. The student portal
+follows in Stage 6.
 
 ## Stack
 

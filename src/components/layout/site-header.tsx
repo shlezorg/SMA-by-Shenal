@@ -1,9 +1,10 @@
-import Link from "next/link";
+import { Suspense } from "react";
 import { Menu } from "lucide-react";
 import type { NavItem } from "@/config/navigation";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "./container";
 import { Logo } from "./logo";
+import { SiteNavLinks, SiteNavList } from "./site-nav-links";
 
 /**
  * Public site header. The mobile menu is a native <details> element, so it
@@ -15,22 +16,9 @@ export function SiteHeader({ nav, currentPath, showAuth = true }: { nav: NavItem
       <Container className="flex h-18 items-center justify-between gap-6">
         <Logo />
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {nav.map((item) => {
-              const active = currentPath === item.href;
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className="rounded-lg px-3.5 py-2 text-[0.9375rem] font-medium text-ink-700 transition-colors hover:bg-ink-100 hover:text-ink-900 aria-[current=page]:bg-brand-50 aria-[current=page]:text-brand-700"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          <Suspense fallback={<SiteNavList nav={nav} variant="desktop" currentPath={currentPath} />}>
+            <SiteNavLinks nav={nav} variant="desktop" currentPath={currentPath} />
+          </Suspense>
         </nav>
         <div className="flex items-center gap-2">
           {showAuth && (
@@ -39,7 +27,7 @@ export function SiteHeader({ nav, currentPath, showAuth = true }: { nav: NavItem
                 Log in
               </ButtonLink>
               <ButtonLink href="/register" size="sm">
-                Register
+                Sign up
               </ButtonLink>
             </div>
           )}
@@ -52,19 +40,9 @@ export function SiteHeader({ nav, currentPath, showAuth = true }: { nav: NavItem
             </summary>
             <div className="absolute right-0 mt-2 w-64 rounded-[var(--radius-card)] border border-ink-200 bg-white p-2 shadow-[var(--shadow-raised)]">
               <nav aria-label="Mobile">
-                <ul className="flex flex-col">
-                  {nav.map((item) => (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        aria-current={currentPath === item.href ? "page" : undefined}
-                        className="block rounded-lg px-3 py-2.5 font-medium text-ink-800 hover:bg-ink-100 aria-[current=page]:text-brand-700"
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <Suspense fallback={<SiteNavList nav={nav} variant="mobile" currentPath={currentPath} />}>
+            <SiteNavLinks nav={nav} variant="mobile" currentPath={currentPath} />
+          </Suspense>
               </nav>
               {showAuth && (
                 <div className="mt-2 grid grid-cols-2 gap-2 border-t border-ink-100 pt-3 sm:hidden">
@@ -72,7 +50,7 @@ export function SiteHeader({ nav, currentPath, showAuth = true }: { nav: NavItem
                     Log in
                   </ButtonLink>
                   <ButtonLink href="/register" size="sm">
-                    Register
+                    Sign up
                   </ButtonLink>
                 </div>
               )}

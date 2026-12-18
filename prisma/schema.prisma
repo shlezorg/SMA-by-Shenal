@@ -290,6 +290,7 @@ model User {
   courseAssignments  CourseTeacher[]
   uploadedFiles      FileObject[]
   lessonsCreated     Lesson[]        @relation("LessonCreatedBy")
+  enquiriesHandled   Enquiry[]       @relation("EnquiryHandledBy")
   questionsCreated   Question[]      @relation("QuestionCreatedBy")
   assessmentsCreated Assessment[]    @relation("AssessmentCreatedBy")
   assignmentsCreated Assignment[]    @relation("AssignmentCreatedBy")
@@ -1251,4 +1252,42 @@ model Setting {
   updatedBy User? @relation(fields: [updatedById], references: [id], onDelete: SetNull)
 
   @@map("settings")
+}
+
+// ---------------------------------------------------------------------------
+// Public website
+// ---------------------------------------------------------------------------
+
+enum EnquiryTopic {
+  GENERAL
+  ENROLMENT
+  FEES
+  TECHNICAL
+  OTHER
+}
+
+enum EnquiryStatus {
+  NEW
+  HANDLED
+  SPAM
+}
+
+/// A message sent through the public contact form. The sender's IP address is
+/// not stored; it is only used as a rate-limit key.
+model Enquiry {
+  id          String        @id @default(uuid(7)) @db.Uuid
+  name        String
+  email       String
+  phone       String?
+  topic       EnquiryTopic  @default(GENERAL)
+  message     String
+  status      EnquiryStatus @default(NEW)
+  handledById String?       @db.Uuid
+  handledAt   DateTime?
+  createdAt   DateTime      @default(now())
+
+  handledBy User? @relation("EnquiryHandledBy", fields: [handledById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@map("enquiries")
 }

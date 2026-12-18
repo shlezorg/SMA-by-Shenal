@@ -26,6 +26,7 @@ Users whose status is not `ACTIVE` have no permissions at all.
 | academics.manage, pricing.manage, enrolments.manage | ✓ | ✓ | | | |
 | content.manage, questionBank.manage, assessments.manage | ✓ | ✓ | own courses | | |
 | assignments.mark, liveClasses.manage, announcements.publish | ✓ | ✓ | own courses | | |
+| enquiries.manage (contact-form messages) | ✓ | ✓ | | | |
 | payments.read | ✓ | ✓ | | | linked children |
 | payments.verify, refunds.decide | ✓ | ✓ | | | |
 | learn.access | ✓ | | | ✓ | |

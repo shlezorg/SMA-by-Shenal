@@ -5,12 +5,12 @@ export interface NavItem {
   href: string;
 }
 
-/** Public website navigation (pages are built in Stage 5). */
+/** Public website navigation. Every entry is a real page. */
 export const publicNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Courses", href: "/courses" },
   { label: "Timetable", href: "/timetable" },
-  { label: "Pricing", href: "/pricing" },
+  { label: "Fees", href: "/fees" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -21,15 +21,15 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     items: [
       { label: "Courses", href: "/courses" },
       { label: "Timetable", href: "/timetable" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "Fees", href: "/fees" },
     ],
   },
   {
     title: "Academy",
     items: [
-      { label: "About", href: "/about" },
-      { label: "Gallery", href: "/gallery" },
+      { label: "About Shenal", href: "/about" },
       { label: "Contact", href: "/contact" },
+      { label: "Log in", href: "/login" },
     ],
   },
   {
@@ -57,11 +57,13 @@ export const portalNav: Record<RoleName, NavItem[]> = {
   ACADEMY_ADMIN: [
     { label: "Dashboard", href: "/admin" },
     { label: "Registrations", href: "/admin/registrations" },
+    { label: "Enquiries", href: "/admin/enquiries" },
     { label: "Account", href: "/account" },
   ],
   SUPER_ADMIN: [
     { label: "Dashboard", href: "/admin" },
     { label: "Registrations", href: "/admin/registrations" },
+    { label: "Enquiries", href: "/admin/enquiries" },
     { label: "Account", href: "/account" },
   ],
   PARENT: [

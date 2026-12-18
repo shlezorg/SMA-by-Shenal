@@ -3,7 +3,7 @@ import { z } from "zod";
 import { POLICY_VERSION } from "@/config/legal";
 import type { PrismaClient } from "@/generated/prisma/client";
 
-const phone = z
+export const phoneSchema = z
   .string()
   .trim()
   .regex(/^\+?[0-9 ()-]{9,20}$/, "Enter a phone number with 9 to 15 digits, for example 077 123 4567.")
@@ -38,7 +38,7 @@ export const registrationSchema = z
       .refine((v) => !v || new Date(v) < new Date(), "Date of birth must be in the past."),
     school: optionalText(160),
     guardianName: z.string().trim().min(2, "Enter the parent or guardian's name.").max(120),
-    guardianPhone: phone,
+    guardianPhone: phoneSchema,
     guardianEmail: z
       .string()
       .trim()
