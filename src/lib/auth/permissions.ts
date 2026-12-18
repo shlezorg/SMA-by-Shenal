@@ -35,6 +35,8 @@ export const PERMISSIONS = [
   "assignments.mark",
   "liveClasses.manage",
   "announcements.publish",
+  // Public website
+  "enquiries.manage", // read and close contact-form messages
   // Money
   "payments.read",
   "payments.verify",
@@ -69,6 +71,7 @@ export const ROLE_PERMISSIONS: Record<RoleName, ReadonlySet<Permission>> = {
     "assignments.mark",
     "liveClasses.manage",
     "announcements.publish",
+    "enquiries.manage",
     "payments.read",
     "payments.verify",
     "refunds.decide",

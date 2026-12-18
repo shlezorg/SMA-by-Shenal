@@ -65,6 +65,36 @@ async function main() {
     console.log(`Created sample course, lesson and question ${q.id}`);
   }
 
+  // Sample fee plan and live class so the public Fees and Timetable pages
+  // can be checked locally. Real fees are entered by admins.
+  await db.plan.upsert({
+    where: { code: "DEV-SAMPLE-G6-SI-MONTHLY" },
+    update: {},
+    create: {
+      code: "DEV-SAMPLE-G6-SI-MONTHLY",
+      name: "[DEV SAMPLE] Grade 6 monthly",
+      courseId: course.id,
+      gradeId: g6.id,
+      medium: "SINHALA",
+      amountMinor: 100000,
+      currency: "LKR",
+      interval: "MONTH",
+    },
+  });
+  if ((await db.liveClass.count({ where: { courseId: course.id, startsAt: { gt: new Date() } } })) === 0) {
+    const start = new Date(Date.now() + 2 * 86_400_000);
+    start.setUTCHours(13, 30, 0, 0); // 7:00 PM Sri Lanka time
+    await db.liveClass.create({
+      data: {
+        courseId: course.id,
+        title: "[DEV SAMPLE] Fractions revision",
+        startsAt: start,
+        endsAt: new Date(start.getTime() + 90 * 60_000),
+        provider: "MANUAL_LINK",
+      },
+    });
+  }
+
   // Sample accounts for local role testing. No passwords are set here;
   // sign-in arrives with the authentication stage.
   const people = [

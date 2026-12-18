@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Noto_Sans_Sinhala, Plus_Jakarta_Sans } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+import { site } from "@/config/site";
+import { baseUrl } from "@/lib/env";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -16,7 +18,17 @@ const sinhala = Noto_Sans_Sinhala({
   display: "swap",
 });
 
+const base = baseUrl();
+
 export const metadata: Metadata = {
+  ...(base && { metadataBase: new URL(base) }),
+  applicationName: site.name,
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_LK",
+    images: [{ url: site.educator.photo.src, width: site.educator.photo.width, height: site.educator.photo.height, alt: site.educator.photo.alt }],
+  },
   title: {
     default: "SMA by Shenal | Smart Maths Academy",
     template: "%s | SMA by Shenal",
