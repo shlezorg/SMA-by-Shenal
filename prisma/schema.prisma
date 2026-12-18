@@ -1,0 +1,1238 @@
+// SMA by Shenal: Smart Maths Academy LMS
+// Database schema. See docs/database.md for the design notes.
+//
+// Conventions
+// - Model names are PascalCase; tables are snake_case via @@map.
+// - Primary keys are UUIDv7 (time-ordered) unless the row is a pure join row.
+// - Money is stored as integer minor units (cents) with an ISO currency code.
+// - Timestamps are stored in UTC (timestamptz).
+// - Identity tables (User, Session, Account, Verification) follow the layout
+//   expected by the Better Auth Prisma adapter.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ──────────────────────────────────────────────────────────────────────────
+// Enums
+// ──────────────────────────────────────────────────────────────────────────
+
+enum RoleName {
+  SUPER_ADMIN
+  ACADEMY_ADMIN
+  TEACHER
+  STUDENT
+  PARENT
+}
+
+enum UserStatus {
+  PENDING // registered, awaiting approval or guardian consent
+  ACTIVE
+  SUSPENDED
+  DEACTIVATED
+}
+
+enum Medium {
+  SINHALA
+  ENGLISH
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ConsentType {
+  TERMS
+  PRIVACY
+  GUARDIAN_CONSENT
+  MARKETING
+}
+
+enum LinkStatus {
+  PENDING
+  ACTIVE
+  REVOKED
+}
+
+enum CourseTeacherRole {
+  LEAD
+  ASSISTANT
+}
+
+enum FileVisibility {
+  PRIVATE // served only through short-lived signed URLs after a permission check
+  PUBLIC // public website assets only (never student data)
+}
+
+enum ResourceType {
+  VIDEO
+  PDF
+  IMAGE
+  DOCUMENT
+  LINK
+}
+
+enum VideoProvider {
+  BUNNY
+  YOUTUBE
+  VIMEO
+  FILE
+}
+
+enum EnrolmentStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  EXPIRED
+  CANCELLED
+}
+
+enum EnrolmentSource {
+  SUBSCRIPTION
+  TRIAL
+  FREE_COURSE
+  MANUAL
+}
+
+enum ProgressStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum QuestionType {
+  MCQ_SINGLE
+  MCQ_MULTI
+  TRUE_FALSE
+  NUMERIC
+  EXPRESSION
+  MATCHING
+  SHORT_TEXT // marked by a teacher
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+  CHALLENGE
+}
+
+enum AssessmentType {
+  QUIZ
+  EXAM
+  MOCK_EXAM
+}
+
+enum AnswerRelease {
+  AFTER_SUBMIT
+  AFTER_CLOSE
+  NEVER
+}
+
+enum AttemptMode {
+  ASSESSMENT
+  PRACTICE
+}
+
+enum AttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+  AUTO_SUBMITTED // deadline passed
+  GRADED
+}
+
+enum SubmissionStatus {
+  SUBMITTED
+  LATE
+  MARKED
+  RETURNED
+}
+
+enum LiveClassProvider {
+  ZOOM
+  MANUAL_LINK
+}
+
+enum LiveClassStatus {
+  SCHEDULED
+  LIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum AttendanceStatus {
+  PRESENT
+  LATE
+  ABSENT
+  EXCUSED
+}
+
+enum AttendanceSource {
+  ZOOM_REPORT
+  JOIN_CLICK
+  MANUAL
+}
+
+enum BillingInterval {
+  ONE_TIME
+  WEEK
+  MONTH
+  YEAR
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELLED
+  EXPIRED
+}
+
+enum PaymentGateway {
+  PAYHERE
+  MANUAL
+}
+
+enum PaymentMethod {
+  CARD
+  BANK_TRANSFER
+  CASH
+  WALLET
+  OTHER
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+  REFUNDED
+  PARTIALLY_REFUNDED
+  CHARGEDBACK
+}
+
+enum RefundStatus {
+  REQUESTED
+  APPROVED
+  REJECTED
+  PROCESSED
+}
+
+enum AnnouncementAudience {
+  EVERYONE
+  ROLE
+  GRADE
+  COURSE
+}
+
+enum NotificationType {
+  ANNOUNCEMENT
+  LIVE_CLASS
+  ASSIGNMENT
+  ASSESSMENT
+  RESULT
+  PAYMENT
+  SUBSCRIPTION
+  ACCOUNT
+  SYSTEM
+}
+
+enum ActivityType {
+  LOGIN
+  LESSON_VIEWED
+  LESSON_COMPLETED
+  RESOURCE_DOWNLOADED
+  PRACTICE_ANSWERED
+  ATTEMPT_STARTED
+  ATTEMPT_SUBMITTED
+  ASSIGNMENT_SUBMITTED
+  LIVE_CLASS_JOINED
+}
+
+// ──────────────────────────────────────────────────────────────────────────
+// Identity and access (Better Auth compatible core + roles and profiles)
+// ──────────────────────────────────────────────────────────────────────────
+
+model User {
+  id            String     @id @default(uuid(7)) @db.Uuid
+  name          String
+  email         String     @unique
+  emailVerified Boolean    @default(false)
+  image         String?
+  status        UserStatus @default(PENDING)
+  preferredLang String     @default("en") // UI language: "en" | "si"
+  lastLoginAt   DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  sessions Session[]
+  accounts Account[]
+  roles    UserRole[]
+
+  studentProfile StudentProfile?
+  parentProfile  ParentProfile?
+  teacherProfile TeacherProfile?
+
+  consentsAsSubject ConsentRecord[] @relation("ConsentSubject")
+  consentsGiven     ConsentRecord[] @relation("ConsentGivenBy")
+
+  parentLinks   ParentStudentLink[] @relation("LinkParent")
+  studentLinks  ParentStudentLink[] @relation("LinkStudent")
+  linksVerified ParentStudentLink[] @relation("LinkVerifiedBy")
+
+  courseAssignments  CourseTeacher[]
+  uploadedFiles      FileObject[]
+  lessonsCreated     Lesson[]        @relation("LessonCreatedBy")
+  questionsCreated   Question[]      @relation("QuestionCreatedBy")
+  assessmentsCreated Assessment[]    @relation("AssessmentCreatedBy")
+  assignmentsCreated Assignment[]    @relation("AssignmentCreatedBy")
+
+  enrolments         Enrolment[]      @relation("EnrolmentStudent")
+  enrolmentsApproved Enrolment[]      @relation("EnrolmentApprovedBy")
+  lessonProgress     LessonProgress[]
+  bookmarks          Bookmark[]
+  attempts           Attempt[]
+  answersGraded      AttemptAnswer[]  @relation("AnswerGradedBy")
+  submissions        Submission[]     @relation("SubmissionStudent")
+  submissionsMarked  Submission[]     @relation("SubmissionMarkedBy")
+
+  liveClassesTaught LiveClass[]
+  attendance        Attendance[]
+
+  subscriptions     Subscription[] @relation("SubscriptionStudent")
+  subscriptionsPaid Subscription[] @relation("SubscriptionPayer")
+  payments          Payment[]      @relation("PaymentStudent")
+  paymentsMade      Payment[]      @relation("PaymentPayer")
+  paymentsVerified  Payment[]      @relation("PaymentVerifiedBy")
+  refundsRequested  Refund[]       @relation("RefundRequestedBy")
+  refundsDecided    Refund[]       @relation("RefundDecidedBy")
+
+  announcements   Announcement[]
+  notifications   Notification[]
+  activity        ActivityEvent[]
+  auditLogs       AuditLog[]
+  settingsChanged Setting[]
+
+  @@index([status])
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  token     String   @unique
+  userId    String   @db.Uuid
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+/// Credentials and OAuth links. For email/password sign-in Better Auth stores
+/// the password hash here (never the plain password).
+model Account {
+  id                    String    @id @default(uuid(7)) @db.Uuid
+  userId                String    @db.Uuid
+  accountId             String
+  providerId            String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+  @@map("accounts")
+}
+
+/// Email verification and password-reset tokens.
+model Verification {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verifications")
+}
+
+model UserRole {
+  userId    String   @db.Uuid
+  role      RoleName
+  grantedAt DateTime @default(now())
+  grantedBy String?  @db.Uuid
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, role])
+  @@index([role])
+  @@map("user_roles")
+}
+
+/// Student details. Kept minimal on purpose: students may be minors.
+model StudentProfile {
+  userId      String    @id @db.Uuid
+  studentCode String    @unique // human-friendly ID shown to staff, e.g. SMA-26-00042
+  dateOfBirth DateTime? @db.Date
+  gradeId     String?   @db.Uuid
+  medium      Medium?
+  school      String?
+  district    String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  grade Grade? @relation(fields: [gradeId], references: [id], onDelete: SetNull)
+
+  @@index([gradeId, medium])
+  @@map("student_profiles")
+}
+
+model ParentProfile {
+  userId    String   @id @db.Uuid
+  phone     String?
+  whatsapp  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("parent_profiles")
+}
+
+model TeacherProfile {
+  userId         String   @id @db.Uuid
+  displayName    String
+  headline       String?
+  bio            String?
+  qualifications String?
+  photoFileId    String?  @db.Uuid
+  isPublic       Boolean  @default(false) // shown on the public website
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user  User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  photo FileObject? @relation(fields: [photoFileId], references: [id], onDelete: SetNull)
+
+  @@map("teacher_profiles")
+}
+
+/// A parent can see a student's data only through an ACTIVE link.
+model ParentStudentLink {
+  id           String     @id @default(uuid(7)) @db.Uuid
+  parentId     String     @db.Uuid
+  studentId    String     @db.Uuid
+  relationship String? // mother, father, guardian...
+  status       LinkStatus @default(PENDING)
+  verifiedById String?    @db.Uuid
+  verifiedAt   DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  parent     User  @relation("LinkParent", fields: [parentId], references: [id], onDelete: Cascade)
+  student    User  @relation("LinkStudent", fields: [studentId], references: [id], onDelete: Cascade)
+  verifiedBy User? @relation("LinkVerifiedBy", fields: [verifiedById], references: [id], onDelete: SetNull)
+
+  @@unique([parentId, studentId])
+  @@index([studentId])
+  @@map("parent_student_links")
+}
+
+/// Evidence of consent (terms, privacy, guardian consent for minors).
+model ConsentRecord {
+  id        String      @id @default(uuid(7)) @db.Uuid
+  subjectId String      @db.Uuid // the person the consent is about
+  givenById String?     @db.Uuid // who gave it (the guardian for a minor)
+  type      ConsentType
+  version   String // policy version, e.g. "2026-12-01"
+  givenAt   DateTime    @default(now())
+  revokedAt DateTime?
+  ipAddress String?
+  userAgent String?
+
+  subject User  @relation("ConsentSubject", fields: [subjectId], references: [id], onDelete: Cascade)
+  givenBy User? @relation("ConsentGivenBy", fields: [givenById], references: [id], onDelete: SetNull)
+
+  @@index([subjectId, type])
+  @@map("consent_records")
+}
+
+// ──────────────────────────────────────────────────────────────────────────
+// Files
+// ──────────────────────────────────────────────────────────────────────────
+
+/// Every uploaded file. Bytes live in object storage; this row holds metadata
+/// and is what permission checks are run against.
+model FileObject {
+  id           String         @id @default(uuid(7)) @db.Uuid
+  storageKey   String         @unique
+  originalName String
+  mimeType     String
+  sizeBytes    Int
+  sha256       String?
+  visibility   FileVisibility @default(PRIVATE)
+  uploadedById String?        @db.Uuid
+  createdAt    DateTime       @default(now())
+
+  uploadedBy User? @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  teacherPhotos   TeacherProfile[]
+  lessonResources LessonResource[]
+  questionImages  Question[]
+  assignmentFiles Assignment[]
+  submissionFiles Submission[]
+  paymentSlips    Payment[]
+  courseCovers    Course[]
+
+  @@map("files")
+}
+
+// ──────────────────────────────────────────────────────────────────────────
+// Academic structure: Grade → Course → Subject → Topic → Lesson
+// ──────────────────────────────────────────────────────────────────────────
+
+model Grade {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  level     Int      @unique // 5, 6, ... 13
+  name      String // "Grade 6"
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  courses       Course[]
+  students      StudentProfile[]
+  questions     Question[]
+  plans         Plan[]
+  announcements Announcement[]
+
+  @@map("grades")
+}
+
+/// A course is one grade + medium offering, e.g. "Grade 8 Sinhala medium".
+model Course {
+  id          String        @id @default(uuid(7)) @db.Uuid
+  slug        String        @unique
+  title       String
+  summary     String?
+  description String?
+  gradeId     String        @db.Uuid
+  medium      Medium
+  status      PublishStatus @default(DRAFT)
+  isFree      Boolean       @default(false)
+  coverFileId String?       @db.Uuid
+  sortOrder   Int           @default(0)
+  publishedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  grade Grade       @relation(fields: [gradeId], references: [id], onDelete: Restrict)
+  cover FileObject? @relation(fields: [coverFileId], references: [id], onDelete: SetNull)
+
+  subjects      Subject[]
+  teachers      CourseTeacher[]
+  enrolments    Enrolment[]
+  assessments   Assessment[]
+  assignments   Assignment[]
+  liveClasses   LiveClass[]
+  plans         Plan[]
+  announcements Announcement[]
+
+  @@index([gradeId, medium, status])
+  @@map("courses")
+}
+
+model CourseTeacher {
+  courseId   String            @db.Uuid
+  teacherId  String            @db.Uuid
+  role       CourseTeacherRole @default(LEAD)
+  assignedAt DateTime          @default(now())
+
+  course  Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  teacher User   @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+
+  @@id([courseId, teacherId])
+  @@index([teacherId])
+  @@map("course_teachers")
+}
+
+/// Within a maths course, a subject is a strand such as Algebra or Geometry.
+model Subject {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  courseId    String   @db.Uuid
+  title       String
+  description String?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  course Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  topics Topic[]
+
+  @@index([courseId, sortOrder])
+  @@map("subjects")
+}
+
+model Topic {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  subjectId   String   @db.Uuid
+  title       String
+  description String?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  subject     Subject      @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  lessons     Lesson[]
+  questions   Question[]
+  assessments Assessment[]
+  assignments Assignment[]
+  attempts    Attempt[]
+
+  @@index([subjectId, sortOrder])
+  @@map("topics")
+}
+
+model Lesson {
+  id          String        @id @default(uuid(7)) @db.Uuid
+  topicId     String        @db.Uuid
+  title       String
+  description String? // Markdown with LaTeX
+  status      PublishStatus @default(DRAFT)
+  isPreview   Boolean       @default(false) // viewable without enrolment
+  durationSec Int?
+  sortOrder   Int           @default(0)
+  publishedAt DateTime?
+  createdById String?       @db.Uuid
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  topic     Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  createdBy User? @relation("LessonCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  resources LessonResource[]
+  progress  LessonProgress[]
+  bookmarks Bookmark[]
+
+  @@index([topicId, sortOrder])
+  @@map("lessons")
+}
+
+model LessonResource {
+  id            String         @id @default(uuid(7)) @db.Uuid
+  lessonId      String         @db.Uuid
+  type          ResourceType
+  title         String
+  fileId        String?        @db.Uuid // PDFs, images, documents, uploaded video
+  url           String? // LINK resources
+  videoProvider VideoProvider?
+  videoId       String? // provider's video ID (played through signed URLs)
+  durationSec   Int?
+  sortOrder     Int            @default(0)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  lesson Lesson      @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  file   FileObject? @relation(fields: [fileId], references: [id], onDelete: Restrict)
+
+  @@index([lessonId, sortOrder])
+  @@map("lesson_resources")
+}
+
+// ──────────────────────────────────────────────────────────────────────────
+// Enrolment and progress
+// ──────────────────────────────────────────────────────────────────────────
+
+model Enrolment {
+  id             String          @id @default(uuid(7)) @db.Uuid
+  studentId      String          @db.Uuid
+  courseId       String          @db.Uuid
+  status         EnrolmentStatus @default(PENDING)
+  source         EnrolmentSource
+  subscriptionId String?         @db.Uuid
+  startsAt       DateTime        @default(now())
+  endsAt         DateTime? // null = open-ended (e.g. free course)
+  approvedById   String?         @db.Uuid
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  student      User          @relation("EnrolmentStudent", fields: [studentId], references: [id], onDelete: Cascade)
+  course       Course        @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  approvedBy   User?         @relation("EnrolmentApprovedBy", fields: [approvedById], references: [id], onDelete: SetNull)
+
+  @@unique([studentId, courseId])
+  @@index([courseId, status])
+  @@map("enrolments")
+}
+
+model LessonProgress {
+  studentId    String         @db.Uuid
+  lessonId     String         @db.Uuid
+  status       ProgressStatus @default(NOT_STARTED)
+  positionSec  Int            @default(0) // resume point in the video
+  percent      Int            @default(0)
+  completedAt  DateTime?
+  lastViewedAt DateTime       @default(now())
+
+  student User   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  lesson  Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@id([studentId, lessonId])
+  @@index([studentId, lastViewedAt])
+  @@map("lesson_progress")
+}
+
+model Bookmark {
+  studentId String   @db.Uuid
+  lessonId  String   @db.Uuid
+  note      String?
+  createdAt DateTime @default(now())
+
+  student User   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  lesson  Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@id([studentId, lessonId])
+  @@map("bookmarks")
+}
+
+// ──────────────────────────────────────────────────────────────────────────
+// Question bank and assessment engine
+// ──────────────────────────────────────────────────────────────────────────
+
+/// Reusable question. `stem` and `explanation` are Markdown with LaTeX.
+/// `answerSpec` holds the marking rule for non-option types, for example
+///   NUMERIC:    { "value": "3/4", "tolerance": 0.001, "unit": "cm" }
+///   EXPRESSION: { "expected": "2x^2+3x", "variables": ["x"] }
+/// `params` optionally defines randomised variables, for example
+///   { "a": { "min": 2, "max": 9 }, "b": { "choices": [3, 5, 7] } }
+/// The answer spec and options are never sent to a student before submission.
+model Question {
+  id            String        @id @default(uuid(7)) @db.Uuid
+  type          QuestionType
+  stem          String
+  explanation   String?
+  solutionSteps Json? // ordered list of step-by-step solution strings
+  answerSpec    Json?
+  params        Json?
+  difficulty    Difficulty    @default(MEDIUM)
+  marks         Decimal       @default(1) @db.Decimal(6, 2)
+  gradeId       String        @db.Uuid
+  topicId       String        @db.Uuid
+  medium        Medium? // null = language-neutral (pure notation)
+  imageFileId   String?       @db.Uuid
+  status        PublishStatus @default(DRAFT)
+  version       Int           @default(1)
+  createdById   String?       @db.Uuid
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  grade     Grade       @relation(fields: [gradeId], references: [id], onDelete: Restrict)
+  topic     Topic       @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  image     FileObject? @relation(fields: [imageFileId], references: [id], onDelete: SetNull)
+  createdBy User?       @relation("QuestionCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  options     QuestionOption[]
+  assessments AssessmentQuestion[]
+  served      AttemptQuestion[]
+  answers     AttemptAnswer[]
+
+  @@index([topicId, difficulty, status])
+  @@index([gradeId, type])
+  @@map("questions")
+}
+
+/// Options for MCQ and TRUE_FALSE questions; for MATCHING, `matchKey`
+/// pairs a left item with its right item.
+model QuestionOption {
+  id         String  @id @default(uuid(7)) @db.Uuid
+  questionId String  @db.Uuid
+  content    String
+  isCorrect  Boolean @default(false)
+  matchKey   String?
+  side       String? // MATCHING only: "left" | "right"
+  sortOrder  Int     @default(0)
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId, sortOrder])
+  @@map("question_options")
+}
+
+/// Quizzes, exams and mock exams share one model; `type` changes defaults
+/// and how they are presented.
+model Assessment {
+  id                  String         @id @default(uuid(7)) @db.Uuid
+  type                AssessmentType
+  title               String
+  instructions        String?
+  courseId            String         @db.Uuid
+  topicId             String?        @db.Uuid
+  status              PublishStatus  @default(DRAFT)
+  timeLimitSec        Int? // null = untimed
+  opensAt             DateTime?
+  closesAt            DateTime?
+  maxAttempts         Int            @default(1)
+  shuffleQuestions    Boolean        @default(true)
+  shuffleOptions      Boolean        @default(true)
+  questionsPerAttempt Int? // draw N questions at random from the pool
+  passPercent         Int?
+  answerRelease       AnswerRelease  @default(AFTER_SUBMIT)
+  createdById         String?        @db.Uuid
+  publishedAt         DateTime?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  course    Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  topic     Topic? @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  createdBy User?  @relation("AssessmentCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  questions AssessmentQuestion[]
+  attempts  Attempt[]
+
+  @@index([courseId, type, status])
+  @@map("assessments")
+}
+
+model AssessmentQuestion {
+  assessmentId  String   @db.Uuid
+  questionId    String   @db.Uuid
+  sortOrder     Int      @default(0)
+  marksOverride Decimal? @db.Decimal(6, 2)
+
+  assessment Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  question   Question   @relation(fields: [questionId], references: [id], onDelete: Restrict)
+
+  @@id([assessmentId, questionId])
+  @@map("assessment_questions")
+}
+
+/// One sitting of an assessment, or one practice session on a topic.
+/// The attempt row also holds the result (score, percent).
+model Attempt {
+  id            String        @id @default(uuid(7)) @db.Uuid
+  mode          AttemptMode
+  assessmentId  String?       @db.Uuid // null for free practice
+  topicId       String?       @db.Uuid // practice topic
+  studentId     String        @db.Uuid
+  attemptNumber Int           @default(1)
+  status        AttemptStatus @default(IN_PROGRESS)
+  seed          Int // reproduces question/option order and random parameters
+  startedAt     DateTime      @default(now())
+  deadlineAt    DateTime? // enforced on the server
+  submittedAt   DateTime?
+  gradedAt      DateTime?
+  score         Decimal?      @db.Decimal(8, 2)
+  maxScore      Decimal?      @db.Decimal(8, 2)
+  percent       Decimal?      @db.Decimal(5, 2)
+
+  assessment Assessment? @relation(fields: [assessmentId], references: [id], onDelete: Restrict)
+  topic      Topic?      @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  student    User        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  questions AttemptQuestion[]
+  answers   AttemptAnswer[]
+
+  @@unique([assessmentId, studentId, attemptNumber])
+  @@index([studentId, startedAt])
+  @@map("attempts")
+}
+
+/// Snapshot of which questions were served in an attempt, in what order,
+/// with what generated parameters. Marking uses this, not the live question.
+model AttemptQuestion {
+  attemptId   String  @db.Uuid
+  questionId  String  @db.Uuid
+  position    Int
+  marks       Decimal @db.Decimal(6, 2)
+  params      Json? // concrete values chosen for randomised questions
+  optionOrder Json? // option IDs in the order shown
+
+  attempt  Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Restrict)
+
+  @@id([attemptId, questionId])
+  @@unique([attemptId, position])
+  @@map("attempt_questions")
+}
+
+model AttemptAnswer {
+  attemptId    String   @db.Uuid
+  questionId   String   @db.Uuid
+  response     Json // shape depends on question type
+  isCorrect    Boolean?
+  awardedMarks Decimal? @db.Decimal(6, 2)
+  feedback     String?
+  gradedById   String?  @db.Uuid // set when a teacher marks manually
+  answeredAt   DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  attempt  Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  gradedBy User?    @relation("AnswerGradedBy", fields: [gradedById], references: [id], onDelete: SetNull)
+
+  @@id([attemptId, questionId])
+  @@map("attempt_answers")
+}
+
+// ──────────────────────────────────────────────────────────────────────────
+// Assignments
+// ──────────────────────────────────────────────────────────────────────────
+
+model Assignment {
+  id               String        @id @default(uuid(7)) @db.Uuid
+  courseId         String        @db.Uuid
+  topicId          String?       @db.Uuid
+  title            String
+  instructions     String?
+  attachmentFileId String?       @db.Uuid
+  dueAt            DateTime?
+  maxMarks         Decimal?      @db.Decimal(6, 2)
+  status           PublishStatus @default(DRAFT)
+  createdById      String?       @db.Uuid
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  course     Course      @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  topic      Topic?      @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  attachment FileObject? @relation(fields: [attachmentFileId], references: [id], onDelete: SetNull)
+  createdBy  User?       @relation("AssignmentCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  submissions Submission[]
+
+  @@index([courseId, dueAt])
+  @@map("assignments")
+}
+
+model Submission {
+  id           String           @id @default(uuid(7)) @db.Uuid
+  assignmentId String           @db.Uuid
+  studentId    String           @db.Uuid
+  text         String?
+  fileId       String?          @db.Uuid
+  status       SubmissionStatus @default(SUBMITTED)
+  submittedAt  DateTime         @default(now())
+  marks        Decimal?         @db.Decimal(6, 2)
+  feedback     String?
+  markedById   String?          @db.Uuid
+  markedAt     DateTime?
+
+  assignment Assignment  @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  student    User        @relation("SubmissionStudent", fields: [studentId], references: [id], onDelete: Cascade)
+  file       FileObject? @relation(fields: [fileId], references: [id], onDelete: SetNull)
+  markedBy   User?       @relation("SubmissionMarkedBy", fields: [markedById], references: [id], onDelete: SetNull)
+
+  @@unique([assignmentId, studentId])
+  @@map("submissions")
+}
+
+// ──────────────────────────────────────────────────────────────────────────
+// Live classes and attendance
+// ──────────────────────────────────────────────────────────────────────────
+
+model LiveClass {
+  id                 String            @id @default(uuid(7)) @db.Uuid
+  courseId           String            @db.Uuid
+  teacherId          String?           @db.Uuid
+  title              String
+  description        String?
+  startsAt           DateTime
+  endsAt             DateTime
+  provider           LiveClassProvider @default(ZOOM)
+  providerMeetingId  String? // Zoom meeting ID once created through the API
+  joinUrl            String? // shown only to enrolled, paid students near class time
+  passcode           String?
+  status             LiveClassStatus   @default(SCHEDULED)
+  recordingUrl       String?
+  attendanceSyncedAt DateTime?
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  course  Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  teacher User?  @relation(fields: [teacherId], references: [id], onDelete: SetNull)
+
+  attendance Attendance[]
+
+  @@unique([provider, providerMeetingId])
+  @@index([courseId, startsAt])
+  @@index([startsAt, status])
+  @@map("live_classes")
+}
+
+model Attendance {
+  liveClassId String           @db.Uuid
+  studentId   String           @db.Uuid
+  status      AttendanceStatus
+  source      AttendanceSource
+  joinedAt    DateTime?
+  leftAt      DateTime?
+  durationSec Int?
+  updatedAt   DateTime         @updatedAt
+
+  liveClass LiveClass @relation(fields: [liveClassId], references: [id], onDelete: Cascade)
+  student   User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@id([liveClassId, studentId])
+  @@index([studentId])
+  @@map("attendance")
+}
+
+// ──────────────────────────────────────────────────────────────────────────
+// Billing
+// ──────────────────────────────────────────────────────────────────────────
+
+/// A purchasable plan. Scope it to a course, or to a grade + medium, or leave
+/// both empty for an academy-wide plan.
+model Plan {
+  id            String          @id @default(uuid(7)) @db.Uuid
+  code          String          @unique
+  name          String
+  description   String?
+  courseId      String?         @db.Uuid
+  gradeId       String?         @db.Uuid
+  medium        Medium?
+  amountMinor   Int // e.g. 100000 = LKR 1,000.00
+  currency      String          @default("LKR") @db.Char(3)
+  interval      BillingInterval
+  intervalCount Int             @default(1)
+  trialDays     Int             @default(0)
+  isActive      Boolean         @default(true)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  course Course? @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  grade  Grade?  @relation(fields: [gradeId], references: [id], onDelete: Restrict)
+
+  subscriptions Subscription[]
+  payments      Payment[]
+
+  @@map("plans")
+}
+
+model Subscription {
+  id                    String             @id @default(uuid(7)) @db.Uuid
+  studentId             String             @db.Uuid
+  payerId               String?            @db.Uuid // parent who pays, if not the student
+  planId                String             @db.Uuid
+  status                SubscriptionStatus
+  gateway               PaymentGateway
+  gatewaySubscriptionId String? // PayHere subscription_id for recurring billing
+  trialEndsAt           DateTime?
+  currentPeriodStart    DateTime
+  currentPeriodEnd      DateTime
+  cancelAtPeriodEnd     Boolean            @default(false)
+  cancelledAt           DateTime?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  student User  @relation("SubscriptionStudent", fields: [studentId], references: [id], onDelete: Restrict)
+  payer   User? @relation("SubscriptionPayer", fields: [payerId], references: [id], onDelete: SetNull)
+  plan    Plan  @relation(fields: [planId], references: [id], onDelete: Restrict)
+
+  enrolments Enrolment[]
+  payments   Payment[]
+
+  @@unique([gateway, gatewaySubscriptionId])
+  @@index([studentId, status])
+  @@index([currentPeriodEnd, status])
+  @@map("subscriptions")
+}
+
+/// A payment is created as PENDING before redirecting to the gateway, and
+/// becomes SUCCEEDED only after a verified server-side notification (or an
+/// admin verifying a bank-transfer slip). Card data is never stored.
+model Payment {
+  id               String         @id @default(uuid(7)) @db.Uuid
+  orderId          String         @unique // our reference sent to the gateway
+  studentId        String         @db.Uuid
+  payerId          String?        @db.Uuid
+  planId           String?        @db.Uuid
+  subscriptionId   String?        @db.Uuid
+  amountMinor      Int
+  currency         String         @default("LKR") @db.Char(3)
+  gateway          PaymentGateway
+  method           PaymentMethod?
+  gatewayPaymentId String? // PayHere payment_id
+  status           PaymentStatus  @default(PENDING)
+  paidAt           DateTime?
+  slipFileId       String?        @db.Uuid // bank-transfer slip
+  verifiedById     String?        @db.Uuid
+  verifiedAt       DateTime?
+  notes            String?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  student      User          @relation("PaymentStudent", fields: [studentId], references: [id], onDelete: Restrict)
+  payer        User?         @relation("PaymentPayer", fields: [payerId], references: [id], onDelete: SetNull)
+  plan         Plan?         @relation(fields: [planId], references: [id], onDelete: SetNull)
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  slip         FileObject?   @relation(fields: [slipFileId], references: [id], onDelete: SetNull)
+  verifiedBy   User?         @relation("PaymentVerifiedBy", fields: [verifiedById], references: [id], onDelete: SetNull)
+
+  events  PaymentEvent[]
+  refunds Refund[]
+
+  @@unique([gateway, gatewayPaymentId])
+  @@index([studentId, createdAt])
+  @@index([status, createdAt])
+  @@map("payments")
+}
+
+/// Raw gateway notifications, stored before processing. `dedupeKey` makes
+/// webhook handling idempotent when the gateway retries.
+model PaymentEvent {
+  id             String         @id @default(uuid(7)) @db.Uuid
+  gateway        PaymentGateway
+  dedupeKey      String         @unique
+  eventType      String // e.g. PayHere message_type or status_code
+  paymentId      String?        @db.Uuid
+  payload        Json
+  signatureValid Boolean
+  receivedAt     DateTime       @default(now())
+  processedAt    DateTime?
+  error          String?
+
+  payment Payment? @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+
+  @@index([paymentId])
+  @@map("payment_events")
+}
+
+model Refund {
+  id            String       @id @default(uuid(7)) @db.Uuid
+  paymentId     String       @db.Uuid
+  amountMinor   Int
+  reason        String
+  status        RefundStatus @default(REQUESTED)
+  requestedById String?      @db.Uuid
+  decidedById   String?      @db.Uuid
+  decidedAt     DateTime?
+  processedAt   DateTime?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  payment     Payment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  requestedBy User?   @relation("RefundRequestedBy", fields: [requestedById], references: [id], onDelete: SetNull)
+  decidedBy   User?   @relation("RefundDecidedBy", fields: [decidedById], references: [id], onDelete: SetNull)
+
+  @@index([paymentId])
+  @@map("refunds")
+}
+
+// ──────────────────────────────────────────────────────────────────────────
+// Communication
+// ──────────────────────────────────────────────────────────────────────────
+
+model Announcement {
+  id          String               @id @default(uuid(7)) @db.Uuid
+  authorId    String?              @db.Uuid
+  title       String
+  body        String
+  audience    AnnouncementAudience
+  role        RoleName? // when audience = ROLE
+  gradeId     String?              @db.Uuid // when audience = GRADE
+  courseId    String?              @db.Uuid // when audience = COURSE
+  publishedAt DateTime?
+  expiresAt   DateTime?
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  author User?   @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  grade  Grade?  @relation(fields: [gradeId], references: [id], onDelete: Cascade)
+  course Course? @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([audience, publishedAt])
+  @@map("announcements")
+}
+
+model Notification {
+  id          String           @id @default(uuid(7)) @db.Uuid
+  userId      String           @db.Uuid
+  type        NotificationType
+  title       String
+  body        String?
+  link        String?
+  readAt      DateTime?
+  emailSentAt DateTime?
+  createdAt   DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+  @@map("notifications")
+}
+
+// ──────────────────────────────────────────────────────────────────────────
+// Activity, audit and settings
+// ──────────────────────────────────────────────────────────────────────────
+
+/// Learning activity feed and engagement analytics source.
+model ActivityEvent {
+  id        String       @id @default(uuid(7)) @db.Uuid
+  userId    String       @db.Uuid
+  type      ActivityType
+  refType   String? // "lesson", "attempt", ...
+  refId     String?      @db.Uuid
+  meta      Json?
+  createdAt DateTime     @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([type, createdAt])
+  @@map("activity_events")
+}
+
+/// Append-only record of administrative, permission and payment actions.
+model AuditLog {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  actorId    String?  @db.Uuid // null = system / webhook
+  action     String // e.g. "user.suspend", "payment.verify"
+  entityType String
+  entityId   String?
+  before     Json?
+  after      Json?
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model Setting {
+  key         String   @id
+  value       Json
+  updatedById String?  @db.Uuid
+  updatedAt   DateTime @updatedAt
+
+  updatedBy User? @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@map("settings")
+}

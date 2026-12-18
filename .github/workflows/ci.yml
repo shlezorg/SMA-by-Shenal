@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: sma
+          POSTGRES_PASSWORD: sma
+          POSTGRES_DB: sma_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U sma"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://sma:sma@localhost:5432/sma_test?schema=public
+      TEST_DATABASE_URL: postgresql://sma:sma@localhost:5432/sma_test?schema=public
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:db
+      - name: Schema and migrations are in sync
+        # test:db has applied every migration to the database above
+        run: npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code
+      - run: npm run build
