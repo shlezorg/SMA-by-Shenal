@@ -40,4 +40,24 @@ describe("environment validation", () => {
     });
     expect(baseUrl(env())).toBe("https://sma.example.lk");
   });
+
+  it("needs all Cloudflare R2 settings together, or none", async () => {
+    const none = await loadEnv({ ...base, NODE_ENV: "development" });
+    expect(none.env().R2_BUCKET).toBeUndefined();
+    const partial = await loadEnv({ ...base, NODE_ENV: "development", R2_BUCKET: "sma-files" });
+    expect(() => partial.env()).toThrow(/R2_ACCESS_KEY_ID/);
+    const noAccount = await loadEnv({ ...base, NODE_ENV: "development", R2_BUCKET: "sma-files", R2_ACCESS_KEY_ID: "k", R2_SECRET_ACCESS_KEY: "s" });
+    expect(() => noAccount.env()).toThrow(/R2_ACCOUNT_ID/);
+    const badAccount = await loadEnv({ ...base, NODE_ENV: "development", R2_ACCOUNT_ID: "not-an-id" });
+    expect(() => badAccount.env()).toThrow(/32-character/);
+    const full = await loadEnv({
+      ...base,
+      NODE_ENV: "development",
+      R2_ACCOUNT_ID: "a".repeat(32),
+      R2_BUCKET: "sma-files",
+      R2_ACCESS_KEY_ID: "k",
+      R2_SECRET_ACCESS_KEY: "s",
+    });
+    expect(full.env().R2_BUCKET).toBe("sma-files");
+  });
 });

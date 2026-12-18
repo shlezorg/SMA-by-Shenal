@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Bookmark, CheckCircle2, ExternalLink, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, CheckCircle2, ExternalLink, FileText, ImageIcon, Lock } from "lucide-react";
 import { RolePortal } from "@/components/layout/role-portal";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -9,6 +9,8 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { RichText } from "@/components/ui/rich-text";
 import { ForbiddenError } from "@/lib/auth/permissions";
 import { db } from "@/lib/db";
+import { formatBytes } from "@/lib/format";
+import { isStorageConfigured } from "@/lib/storage";
 import { getStudentLesson, NotFoundError, recordLessonView } from "@/modules/learning/lessons";
 import { setBookmarkAction, setLessonCompletedAction } from "../../actions";
 
@@ -43,6 +45,7 @@ export default async function LessonPage({ params }: PageProps<"/student/lessons
           throw e;
         }
         await recordLessonView(db, user, lessonId);
+        const storage = isStorageConfigured();
         const completed = lesson.status === "COMPLETED";
 
         return (
@@ -97,7 +100,30 @@ export default async function LessonPage({ params }: PageProps<"/student/lessons
                 <RichText source={lesson.description} />
               </div>
             ) : (
-              lesson.videos.length === 0 && <p className="text-ink-600">This lesson has no written notes yet.</p>
+              lesson.videos.length === 0 &&
+              lesson.files.length === 0 && <p className="text-ink-600">This lesson has no written notes yet.</p>
+            )}
+
+            {storage && lesson.files.length > 0 && (
+              <section aria-labelledby="files" className="flex flex-col gap-2">
+                <h3 id="files" className="font-bold">Notes and worksheets</h3>
+                <ul className="flex flex-col gap-2">
+                  {lesson.files.map((f) => (
+                    <li key={f.id}>
+                      <a
+                        href={`/api/files/${f.fileId}`}
+                        target="_blank"
+                        rel="noopener"
+                        className="inline-flex items-center gap-2 rounded-lg border border-ink-200 bg-white px-3 py-2 text-ink-800 hover:border-brand-300"
+                      >
+                        {f.type === "IMAGE" ? <ImageIcon className="size-4 text-brand-600" aria-hidden="true" /> : <FileText className="size-4 text-brand-600" aria-hidden="true" />}
+                        <span className="font-medium">{f.title}</span>
+                        <span className="text-xs text-ink-500">{formatBytes(f.sizeBytes)}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             )}
 
             {lesson.links.length > 0 && (

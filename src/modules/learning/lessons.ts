@@ -114,7 +114,7 @@ async function courseLessonOrder(db: Db, courseId: string) {
 /**
  * A lesson for the student, after the server-side access check. Resources are
  * reduced to what can be shown safely: validated video embeds and http(s)
- * links. Files need the storage provider (not configured yet) and are left out.
+ * links, and files (served only through the permission-checked /api/files route).
  */
 export async function getStudentLesson(db: Db, viewer: Viewer | null, lessonId: string, now = new Date()) {
   requirePermission(viewer, "learn.access");
@@ -136,7 +136,16 @@ export async function getStudentLesson(db: Db, viewer: Viewer | null, lessonId: 
       },
       resources: {
         orderBy: { sortOrder: "asc" },
-        select: { id: true, type: true, title: true, url: true, videoProvider: true, videoId: true, durationSec: true },
+        select: {
+          id: true,
+          type: true,
+          title: true,
+          url: true,
+          videoProvider: true,
+          videoId: true,
+          durationSec: true,
+          file: { select: { id: true, sizeBytes: true, mimeType: true } },
+        },
       },
       progress: { where: { studentId: viewer.id }, select: { status: true, completedAt: true } },
       bookmarks: { where: { studentId: viewer.id }, select: { note: true } },
@@ -157,10 +166,15 @@ export async function getStudentLesson(db: Db, viewer: Viewer | null, lessonId: 
     .map((r) => ({ id: r.id, title: r.title, url: safeExternalUrl(r.url) }))
     .filter((r): r is { id: string; title: string; url: string } => !!r.url);
 
+  const files = lesson.resources
+    .filter((r) => (r.type === "PDF" || r.type === "IMAGE" || r.type === "DOCUMENT") && r.file)
+    .map((r) => ({ id: r.id, fileId: r.file!.id, title: r.title, type: r.type, sizeBytes: r.file!.sizeBytes }));
+
   return {
     id: lesson.id,
     title: lesson.title,
     description: lesson.description,
+    files,
     isPreview: lesson.isPreview,
     durationSec: lesson.durationSec,
     subjectTitle: lesson.topic.subject.title,
