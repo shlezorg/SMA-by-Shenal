@@ -151,6 +151,7 @@ export async function listPendingEnrolments(db: Db, viewer: Viewer | null) {
       course: { select: { title: true, grade: { select: { name: true } }, medium: true } },
       student: {
         select: {
+          id: true,
           name: true,
           email: true,
           studentProfile: { select: { studentCode: true, guardianName: true, guardianPhone: true, grade: { select: { name: true } } } },

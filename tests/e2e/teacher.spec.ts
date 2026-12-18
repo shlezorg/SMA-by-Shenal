@@ -64,7 +64,7 @@ test("teacher builds a lesson with maths, a video and a PDF, and an enrolled stu
 
   // Dashboard lists the assigned course with real counts.
   await page.goto("/teacher");
-  const row = page.getByRole("row").filter({ hasText: `E2E teaching ${tag}` });
+  const row = page.getByRole("listitem").filter({ hasText: `E2E teaching ${tag}` });
   await expect(row).toBeVisible();
   await row.getByRole("link", { name: "Edit lessons" }).click();
 
@@ -104,13 +104,13 @@ test("teacher builds a lesson with maths, a video and a PDF, and an enrolled stu
   // A student can't see the draft, then can once it's published.
   const lessonUrl = new URL(page.url()).pathname.replace("/teacher/", "/student/");
   const student = await studentPage(browser, tag, courseId);
-  await student.page.goto(lessonUrl);
+  await student.page.goto(lessonUrl, { waitUntil: "domcontentloaded" }); // the YouTube embed may never finish loading offline
   await expect(student.page.getByRole("heading", { name: "Factorising" })).toHaveCount(0);
 
   await page.getByRole("button", { name: "Publish lesson" }).click();
   await expect(page.getByRole("button", { name: "Move back to draft" })).toBeVisible();
 
-  await student.page.goto(lessonUrl);
+  await student.page.goto(lessonUrl, { waitUntil: "domcontentloaded" }); // the YouTube embed may never finish loading offline
   await expect(student.page.getByRole("heading", { name: "Factorising" })).toBeVisible();
   await expect(student.page.locator(".katex").first()).toBeVisible();
   await expect(student.page.locator('iframe[src*="youtube-nocookie.com/embed/dQw4w9WgXcQ"]')).toBeVisible();

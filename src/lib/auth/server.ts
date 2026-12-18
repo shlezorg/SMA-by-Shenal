@@ -3,6 +3,7 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 import { db } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
+import { recordEmailError } from "./email-outcome";
 import { baseUrl, env, trustedOrigins } from "@/lib/env";
 
 const e = env();
@@ -45,10 +46,24 @@ export const auth = betterAuth({
     revokeSessionsOnPasswordReset: true,
     resetPasswordTokenExpiresIn: 60 * 60, // 1 hour
     sendResetPassword: async ({ user, url }) => {
-      await sendEmail({
-        to: user.email,
-        subject: "Reset your SMA password",
-        text: `Hello ${user.name},\n\nUse this link within one hour to choose a new password:\n${url}\n\nIf you did not ask for this, you can ignore this email.`,
+      // Staff accounts created by an admin have no password yet: the same
+      // one-time link lets them choose their first one.
+      const hasPassword = await db.account.count({ where: { userId: user.id, providerId: "credential" } });
+      await sendEmail(
+        hasPassword
+          ? {
+              to: user.email,
+              subject: "Reset your SMA password",
+              text: `Hello ${user.name},\n\nUse this link within one hour to choose a new password:\n${url}\n\nIf you did not ask for this, you can ignore this email.`,
+            }
+          : {
+              to: user.email,
+              subject: "Your SMA by Shenal staff account",
+              text: `Hello ${user.name},\n\nAn account has been created for you on the SMA by Shenal learning platform. Use this link within one hour to choose your password:\n${url}\n\nIf the link has expired, ask the academy to send a new one.`,
+            },
+      ).catch((e: unknown) => {
+        recordEmailError(e);
+        throw e;
       });
     },
   },
@@ -62,6 +77,16 @@ export const auth = betterAuth({
       "/sign-up/email": { window: 60 * 10, max: 5 },
       "/request-password-reset": { window: 60 * 10, max: 3 },
       "/reset-password": { window: 60 * 10, max: 5 },
+    },
+  },
+  databaseHooks: {
+    session: {
+      create: {
+        // Every sign-in creates a session; record it so admins can see when an account was last used.
+        after: async (session) => {
+          await db.user.update({ where: { id: session.userId }, data: { lastLoginAt: new Date() } }).catch(() => undefined);
+        },
+      },
     },
   },
   plugins: [nextCookies()],
