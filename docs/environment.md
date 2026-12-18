@@ -11,13 +11,13 @@ local defaults.
 | `BETTER_AUTH_SECRET` | Stage 4 | **Required in production.** At least 32 random characters; signs session cookies and tokens. Changing it signs everyone out. |
 | `BETTER_AUTH_URL` | Stage 4 | Public base URL used in emailed links. Optional on Vercel: falls back to the production or deployment URL. |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Stage 4 | Transactional email (password reset). Without them, email is only logged in development; in production, sending fails with a clear error. |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | Stage 7 | Cloudflare R2 bucket for lesson PDFs and images. All four or none: without them, uploads and file downloads are switched off and the pages say so. Setup steps in [teacher-portal.md](teacher-portal.md#cloudflare-r2-setup). |
+| `R2_ENDPOINT` | Stage 7 (tests only) | Overrides the R2 endpoint; the e2e tests point it at an in-memory S3 stand-in. Don't set it in production. |
 
 Planned for later stages (added to `env.ts` when the feature lands):
 
 | Variable | Stage | Purpose |
 |---|---|---|
-| `STORAGE_*` (endpoint, bucket, keys) | 6 | Private object storage for PDFs, images, slips |
-| `VIDEO_*` | 6 | Video host API key and playback signing key |
 | `PAYHERE_MERCHANT_ID`, `PAYHERE_MERCHANT_SECRET`, `PAYHERE_SANDBOX` | 11 | PayHere checkout and notification verification |
 | `ZOOM_ACCOUNT_ID`, `ZOOM_CLIENT_ID`, `ZOOM_CLIENT_SECRET`, `ZOOM_WEBHOOK_SECRET` | 11 | Zoom Server-to-Server OAuth and webhooks |
 | `SENTRY_DSN` | 12 | Error monitoring |

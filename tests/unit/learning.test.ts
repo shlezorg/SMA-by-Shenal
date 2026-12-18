@@ -40,3 +40,29 @@ describe("progress percent", () => {
     expect(percent(3, 3)).toBe(100);
   });
 });
+
+import { parseVideoUrl } from "@/modules/learning/video";
+
+describe("pasted video links", () => {
+  it.each([
+    ["https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=10s", { provider: "YOUTUBE", id: "dQw4w9WgXcQ" }],
+    ["https://youtu.be/dQw4w9WgXcQ?si=abc", { provider: "YOUTUBE", id: "dQw4w9WgXcQ" }],
+    ["https://m.youtube.com/shorts/dQw4w9WgXcQ", { provider: "YOUTUBE", id: "dQw4w9WgXcQ" }],
+    ["https://www.youtube.com/embed/dQw4w9WgXcQ", { provider: "YOUTUBE", id: "dQw4w9WgXcQ" }],
+    ["dQw4w9WgXcQ", { provider: "YOUTUBE", id: "dQw4w9WgXcQ" }],
+    ["https://vimeo.com/76979871", { provider: "VIMEO", id: "76979871" }],
+    ["https://vimeo.com/76979871/a1b2c3d4e5", { provider: "VIMEO", id: "76979871:a1b2c3d4e5" }],
+    ["https://player.vimeo.com/video/76979871?h=a1b2c3d4e5", { provider: "VIMEO", id: "76979871:a1b2c3d4e5" }],
+  ])("reads %s", (url, expected) => {
+    expect(parseVideoUrl(url)).toEqual(expected);
+  });
+
+  it.each(["https://evil.example/watch?v=dQw4w9WgXcQ", "javascript:alert(1)", "https://youtube.com/watch?v=short", "hello"])(
+    "rejects %s",
+    (url) => expect(parseVideoUrl(url)).toBeNull(),
+  );
+
+  it("embeds unlisted Vimeo videos with their hash", () => {
+    expect(videoEmbedUrl("VIMEO", "76979871:a1b2c3d4e5")).toBe("https://player.vimeo.com/video/76979871?dnt=1&h=a1b2c3d4e5");
+  });
+});

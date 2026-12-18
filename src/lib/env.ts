@@ -19,12 +19,27 @@ const schema = z
     VERCEL_PROJECT_PRODUCTION_URL: opt(z.string()),
     RESEND_API_KEY: opt(z.string()),
     EMAIL_FROM: opt(z.string()),
+    // Cloudflare R2 (S3-compatible) for lesson files. All four, or none.
+    R2_ACCOUNT_ID: opt(z.string().regex(/^[a-f0-9]{32}$/, "must be the 32-character Cloudflare account ID")),
+    R2_ACCESS_KEY_ID: opt(z.string()),
+    R2_SECRET_ACCESS_KEY: opt(z.string()),
+    R2_BUCKET: opt(z.string().regex(/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/, "must be a valid bucket name")),
+    /** Overrides the R2 endpoint, e.g. a local S3-compatible server in tests. */
+    R2_ENDPOINT: opt(z.string().url()),
   })
   .superRefine((v, ctx) => {
     // Required when the app runs in production; `next build` itself does not need it.
     const building = process.env.NEXT_PHASE === "phase-production-build";
     if (v.NODE_ENV === "production" && !building && !v.BETTER_AUTH_SECRET) {
       ctx.addIssue({ code: "custom", path: ["BETTER_AUTH_SECRET"], message: "is required in production" });
+    }
+    const r2 = ["R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET"] as const;
+    const r2Set = r2.filter((k) => v[k]);
+    if (r2Set.length > 0 && r2Set.length < r2.length) {
+      for (const k of r2) if (!v[k]) ctx.addIssue({ code: "custom", path: [k], message: "is required when any R2 setting is set" });
+    }
+    if (r2Set.length === r2.length && !v.R2_ACCOUNT_ID && !v.R2_ENDPOINT) {
+      ctx.addIssue({ code: "custom", path: ["R2_ACCOUNT_ID"], message: "is required when R2 is configured" });
     }
     if (v.RESEND_API_KEY && !v.EMAIL_FROM) {
       ctx.addIssue({ code: "custom", path: ["EMAIL_FROM"], message: "is required when RESEND_API_KEY is set" });
