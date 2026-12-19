@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, BookOpenCheck, GraduationCap, Inbox, ListChecks, UserCheck, Users } from "lucide-react";
+import { BookOpen, BookOpenCheck, GraduationCap, Inbox, Link2, ListChecks, UserCheck, Users } from "lucide-react";
 import { RolePortal } from "@/components/layout/role-portal";
 import { ButtonLink } from "@/components/ui/button";
 import { Stat } from "@/components/ui/stat";
@@ -17,7 +17,7 @@ export default function AdminHome() {
   return (
     <RolePortal roles={ADMIN_PORTAL_ROLES} navRole="ACADEMY_ADMIN" path="/admin" title="Dashboard">
       {async (viewer) => {
-        const [pending, activeStudents, teachers, enquiries, courseRequests, publishedCourses, draftCourses, unassigned, activeEnrolments] = await Promise.all([
+        const [pending, activeStudents, teachers, enquiries, courseRequests, publishedCourses, draftCourses, unassigned, activeEnrolments, parentLinks] = await Promise.all([
           db.user.count({ where: { status: "PENDING", roles: { some: { role: "STUDENT" } } } }),
           db.user.count({ where: { status: "ACTIVE", roles: { some: { role: "STUDENT" } } } }),
           db.user.count({ where: { status: "ACTIVE", roles: { some: { role: "TEACHER" } } } }),
@@ -27,6 +27,7 @@ export default function AdminHome() {
           db.course.count({ where: { status: "DRAFT" } }),
           db.course.count({ where: { status: { not: "ARCHIVED" }, teachers: { none: {} } } }),
           db.enrolment.count({ where: { status: "ACTIVE" } }),
+          db.parentStudentLink.count({ where: { status: "PENDING" } }),
         ]);
         return (
           <div className="flex flex-col gap-6">
@@ -35,6 +36,7 @@ export default function AdminHome() {
               <Stat label="Active students" value={activeStudents} icon={GraduationCap} />
               <Stat label="Active teachers" value={teachers} icon={Users} />
               <Stat label="Course requests" value={courseRequests} icon={BookOpenCheck} />
+              <Stat label="Parent link requests" value={parentLinks} icon={Link2} />
               <Stat label="New contact messages" value={enquiries} icon={Inbox} />
               <Stat label="Published courses" value={publishedCourses} icon={BookOpen} hint={draftCourses ? `${draftCourses} more in draft` : undefined} />
               <Stat label="Active course places" value={activeEnrolments} icon={ListChecks} hint="One per student per course." />
@@ -47,9 +49,14 @@ export default function AdminHome() {
                 </Link>
               </p>
             )}
-            {(pending > 0 || enquiries > 0 || courseRequests > 0) && (
+            {(pending > 0 || enquiries > 0 || courseRequests > 0 || parentLinks > 0) && (
               <div className="flex flex-wrap gap-3">
                 {pending > 0 && <ButtonLink href="/admin/registrations">Review registrations</ButtonLink>}
+                {parentLinks > 0 && (
+                  <ButtonLink href="/admin/parent-links" variant="secondary">
+                    Review parent links
+                  </ButtonLink>
+                )}
                 {courseRequests > 0 && (
                   <ButtonLink href="/admin/enrolments" variant="secondary">
                     Review course requests

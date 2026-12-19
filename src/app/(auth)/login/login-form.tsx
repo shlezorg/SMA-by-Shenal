@@ -58,6 +58,10 @@ export function LoginForm({ next, passwordWasReset }: { next: string; passwordWa
         New to SMA?{" "}
         <Link href="/register" className="font-semibold text-brand-700 hover:underline">
           Register a student
+        </Link>{" "}
+        or{" "}
+        <Link href="/register/parent" className="font-semibold text-brand-700 hover:underline">
+          create a parent account
         </Link>
       </p>
     </form>

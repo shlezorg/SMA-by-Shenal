@@ -15,6 +15,8 @@ import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { roleLabel } from "@/config/navigation";
 import { ADMIN_ROLES, hasPermission } from "@/lib/auth/permissions";
 import { db } from "@/lib/db";
+import { listLinksForUser } from "@/modules/accounts/parents";
+import { relationshipLabel } from "@/modules/accounts/relationships";
 import { listCoursesForAdmin, listGradesForAdmin } from "@/modules/admin/academics";
 import { AdminNotFoundError } from "@/modules/admin/errors";
 import { ADMIN_PORTAL_ROLES } from "@/modules/admin/roles";
@@ -24,6 +26,7 @@ import {
   enrolStudentAction,
   grantRoleAction,
   resendPasswordLinkAction,
+  revokeParentLinkAction,
   revokeRoleAction,
   revokeSessionsAction,
   setEnrolmentStatusAction,
@@ -71,9 +74,10 @@ export default async function AdminUserPage({ params, searchParams }: PageProps<
         const grantable = canManage ? grantableRoles(viewer) : [];
         const isStudent = roles.includes("STUDENT");
         const canEnrol = !self && isStudent && hasPermission(viewer, "enrolments.manage");
-        const [grades, courses] = await Promise.all([
+        const [grades, courses, links] = await Promise.all([
           isStudent ? listGradesForAdmin(db, viewer) : [],
           canEnrol ? listCoursesForAdmin(db, viewer) : [],
+          listLinksForUser(db, viewer, u.id),
         ]);
         const enrolledActive = new Set(u.enrolments.filter((e) => e.status === "ACTIVE").map((e) => e.course.id));
         const enrollable = courses.filter((c) => c.status !== "ARCHIVED" && !enrolledActive.has(c.id));
@@ -339,6 +343,45 @@ export default async function AdminUserPage({ params, searchParams }: PageProps<
                     </form>
                   )}
                   {canEnrol && u.status !== "ACTIVE" && <p className="text-sm text-ink-600">Activate the account before enrolling the student.</p>}
+                </CardBody>
+              </Card>
+            )}
+
+            {links.length > 0 && (
+              <Card>
+                <CardHeader>
+                  <CardTitle>{isStudent ? "Linked parents and guardians" : "Linked children"}</CardTitle>
+                </CardHeader>
+                <CardBody>
+                  <ul className="flex flex-col gap-2">
+                    {links.map((l) => {
+                      const other = l.parent.id === u.id ? l.student : l.parent;
+                      return (
+                        <li key={l.id} className="flex flex-wrap items-center gap-2">
+                          <Link href={`/admin/users/${other.id}`} className="font-medium text-brand-700 hover:underline">
+                            {other.name}
+                          </Link>
+                          <span className="text-sm text-ink-500">{relationshipLabel(l.relationship)}</span>
+                          <Badge tone={l.status === "ACTIVE" ? "success" : l.status === "PENDING" ? "warning" : "neutral"}>
+                            {l.status === "ACTIVE" ? "Linked" : l.status === "PENDING" ? "Waiting for review" : "Ended"}
+                          </Badge>
+                          {l.status === "PENDING" && (
+                            <Link href="/admin/parent-links" className="text-sm font-semibold text-brand-700 underline">
+                              Review
+                            </Link>
+                          )}
+                          {l.status === "ACTIVE" && (
+                            <form action={revokeParentLinkAction}>
+                              <Hidden fields={{ id: l.id, back }} />
+                              <ConfirmButton message={`End the link between ${l.parent.name} and ${l.student.name}?`} size="sm" variant="ghost" className="text-danger-700">
+                                End link
+                              </ConfirmButton>
+                            </form>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </CardBody>
               </Card>
             )}

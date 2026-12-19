@@ -9,6 +9,7 @@ import { captureEmailOutcome } from "@/lib/auth/email-outcome";
 import { getAuth } from "@/lib/auth/server";
 import { getCurrentUser } from "@/lib/auth/viewer";
 import { db } from "@/lib/db";
+import * as parents from "@/modules/accounts/parents";
 import * as academics from "@/modules/admin/academics";
 import { AdminError } from "@/modules/admin/errors";
 import * as plans from "@/modules/admin/plans";
@@ -208,4 +209,16 @@ export async function enrolStudentAction(form: FormData) {
 export async function setEnrolmentStatusAction(form: FormData) {
   const status = z.enum(["ACTIVE", "SUSPENDED", "CANCELLED"]).parse(form.get("status"));
   await run(form, (v) => users.setEnrolmentStatus(db, v, id(form, "enrolmentId"), status), `enrolment-${status.toLowerCase()}`);
+}
+
+// ---------------------------------------------------------------------------
+// Parent links
+// ---------------------------------------------------------------------------
+
+export async function decideParentLinkAction(form: FormData) {
+  const decision = z.enum(["approve", "reject"]).parse(form.get("decision"));
+  await run(form, (v) => parents.decideParentLink(db, v, id(form), decision), decision === "approve" ? "link-approved" : "link-rejected");
+}
+export async function revokeParentLinkAction(form: FormData) {
+  await run(form, (v) => parents.revokeParentLink(db, v, id(form)), "link-revoked");
 }

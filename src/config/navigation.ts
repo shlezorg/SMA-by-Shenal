@@ -61,6 +61,7 @@ export const portalNav: Record<RoleName, NavItem[]> = {
   ACADEMY_ADMIN: [
     { label: "Dashboard", href: "/admin" },
     { label: "Registrations", href: "/admin/registrations" },
+    { label: "Parent links", href: "/admin/parent-links" },
     { label: "Course requests", href: "/admin/enrolments" },
     { label: "Users", href: "/admin/users" },
     { label: "Courses", href: "/admin/courses" },
@@ -74,6 +75,7 @@ export const portalNav: Record<RoleName, NavItem[]> = {
   SUPER_ADMIN: [
     { label: "Dashboard", href: "/admin" },
     { label: "Registrations", href: "/admin/registrations" },
+    { label: "Parent links", href: "/admin/parent-links" },
     { label: "Course requests", href: "/admin/enrolments" },
     { label: "Users", href: "/admin/users" },
     { label: "Courses", href: "/admin/courses" },
@@ -85,7 +87,9 @@ export const portalNav: Record<RoleName, NavItem[]> = {
     { label: "Account", href: "/account" },
   ],
   PARENT: [
-    { label: "Dashboard", href: "/parent" },
+    { label: "My children", href: "/parent" },
+    { label: "Link a child", href: "/parent/link" },
+    { label: "Notifications", href: "/parent/notifications" },
     { label: "Account", href: "/account" },
   ],
 };
