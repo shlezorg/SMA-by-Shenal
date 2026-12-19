@@ -2,7 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth/server";
+import { getAuth } from "@/lib/auth/server";
 import { db } from "@/lib/db";
 import { hitRateLimit } from "@/lib/rate-limit";
 import {
@@ -42,7 +42,7 @@ export async function registerAction(_prev: RegisterState, form: FormData): Prom
   const result = await registerStudent(
     db,
     async ({ name, email, password }) => {
-      const res = await auth.api.signUpEmail({ body: { name, email, password }, headers: h });
+      const res = await getAuth().api.signUpEmail({ body: { name, email, password }, headers: h });
       return { userId: res.user.id };
     },
     raw,

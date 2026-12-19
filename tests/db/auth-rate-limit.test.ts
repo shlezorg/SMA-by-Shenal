@@ -4,7 +4,8 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 vi.stubEnv("AUTH_RATE_LIMIT_IN_TESTS", "1");
 vi.stubEnv("BETTER_AUTH_URL", "http://localhost:3000");
 
-const { auth } = await import("@/lib/auth/server");
+const { getAuth } = await import("@/lib/auth/server");
+const auth = getAuth();
 const { db } = await import("@/lib/db");
 const { resetDb } = await import("./helpers");
 

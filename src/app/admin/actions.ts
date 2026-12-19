@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { z, ZodError } from "zod";
 import type { RoleName } from "@/generated/prisma/enums";
 import { captureEmailOutcome } from "@/lib/auth/email-outcome";
-import { auth } from "@/lib/auth/server";
+import { getAuth } from "@/lib/auth/server";
 import { getCurrentUser } from "@/lib/auth/viewer";
 import { db } from "@/lib/db";
 import * as academics from "@/modules/admin/academics";
@@ -138,7 +138,7 @@ export async function setPlanActiveAction(form: FormData) {
 async function sendPasswordLink(email: string) {
   const h = await headers();
   try {
-    const { sent, error } = await captureEmailOutcome(() => auth.api.requestPasswordReset({ body: { email, redirectTo: "/login" }, headers: h }));
+    const { sent, error } = await captureEmailOutcome(() => getAuth().api.requestPasswordReset({ body: { email, redirectTo: "/login" }, headers: h }));
     if (!sent) console.error("Could not send the password link", error);
     return sent;
   } catch (e) {
