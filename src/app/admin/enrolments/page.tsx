@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BookOpenCheck } from "lucide-react";
 import { RolePortal } from "@/components/layout/role-portal";
 import { Badge } from "@/components/ui/badge";
@@ -7,6 +8,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { db } from "@/lib/db";
 import { listPendingEnrolments } from "@/modules/learning/enrolment";
+import { ADMIN_PORTAL_ROLES } from "@/modules/admin/roles";
 import { MEDIUM_LABEL } from "@/modules/public/catalogue";
 import { decideEnrolmentAction } from "./actions";
 
@@ -19,7 +21,7 @@ const dateFmt = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyl
 
 export default function EnrolmentsPage() {
   return (
-    <RolePortal roles={["SUPER_ADMIN", "ACADEMY_ADMIN"]} navRole="ACADEMY_ADMIN" path="/admin/enrolments" title="Course requests">
+    <RolePortal roles={ADMIN_PORTAL_ROLES} navRole="ACADEMY_ADMIN" path="/admin/enrolments" title="Course requests">
       {async (viewer) => {
         const pending = await listPendingEnrolments(db, viewer);
         if (pending.length === 0) {
@@ -47,7 +49,9 @@ export default function EnrolmentsPage() {
               {pending.map((e) => (
                 <TR key={e.id}>
                   <TD>
-                    <p className="font-semibold text-ink-900">{e.student.name}</p>
+                    <Link href={`/admin/users/${e.student.id}`} className="font-semibold text-ink-900 hover:text-brand-700">
+                      {e.student.name}
+                    </Link>
                     <p className="text-ink-500">{e.student.studentProfile?.studentCode}</p>
                     <p className="text-ink-500">{e.student.studentProfile?.grade?.name}</p>
                   </TD>
