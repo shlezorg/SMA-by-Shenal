@@ -3,6 +3,7 @@ import { RolePortal } from "@/components/layout/role-portal";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, CardBody, CardHeader, CardTitle } from "@/components/ui/card";
 import { db } from "@/lib/db";
+import { relationshipLabel } from "@/modules/accounts/relationships";
 import { MEDIUM_LABEL } from "@/modules/public/catalogue";
 
 /** Rendered per request: reads the session, search params or live data. */
@@ -36,6 +37,12 @@ export default function ProfilePage() {
             grade: { select: { name: true } },
           },
         });
+        // Parent accounts the academy has approved to see this student's progress.
+        const parents = await db.parentStudentLink.findMany({
+          where: { studentId: user.id, status: "ACTIVE" },
+          orderBy: { createdAt: "asc" },
+          select: { id: true, relationship: true, parent: { select: { name: true } } },
+        });
         return (
           <div className="flex max-w-3xl flex-col gap-6">
             <Card>
@@ -63,6 +70,27 @@ export default function ProfilePage() {
                   <Row label="Phone" value={p?.guardianPhone} />
                   <Row label="Email" value={p?.guardianEmail} />
                 </dl>
+              </CardBody>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Who can see your progress</CardTitle>
+              </CardHeader>
+              <CardBody className="flex flex-col gap-2">
+                {parents.length === 0 ? (
+                  <p className="text-ink-600">No parent account is linked to you. Your teachers and the academy can see your progress.</p>
+                ) : (
+                  <>
+                    <p className="text-ink-600">Besides your teachers and the academy, these parent accounts can see your courses and progress:</p>
+                    <ul className="flex flex-col gap-1">
+                      {parents.map((l) => (
+                        <li key={l.id} className="font-medium text-ink-900">
+                          {l.parent.name} <span className="font-normal text-ink-500">({relationshipLabel(l.relationship)})</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </CardBody>
             </Card>
             <p className="text-sm text-ink-600">
