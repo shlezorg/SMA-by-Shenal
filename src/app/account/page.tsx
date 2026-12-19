@@ -38,13 +38,19 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
           <Logo />
         </div>
 
+        {sp.registered === "parent" && (
+          <Alert tone="success" title="Parent account created">
+            The academy will check your details against your child’s registration and link the accounts. You’ll get a
+            notification when it’s done.
+          </Alert>
+        )}
         {sp.registered === "1" && (
           <Alert tone="success" title="Registration received">
             The academy will review it and activate the account. You can log in to check the status at any time.
           </Alert>
         )}
         {sp.denied === "1" && <Alert tone="danger" title="That area is not available for your account." />}
-        {user.status === "PENDING" && sp.registered !== "1" && (
+        {user.status === "PENDING" && !sp.registered && (
           <Alert tone="warning" title="Your account is awaiting approval">
             The academy reviews new registrations before giving access to classes.
           </Alert>
@@ -69,7 +75,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
               <dd>{user.roles.length ? user.roles.map((r) => roleLabel[r]).join(", ") : "None"}</dd>
               {profile && (
                 <>
-                  <dt className="text-ink-500">Student ID</dt>
+                  <dt className="text-ink-500">Student code</dt>
                   <dd className="font-mono">{profile.studentCode}</dd>
                   <dt className="text-ink-500">Grade</dt>
                   <dd>

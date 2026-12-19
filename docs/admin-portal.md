@@ -10,6 +10,7 @@ role on the server, and every action checks its own permission again in
 |---|---|---|
 | `/admin` | Counts from the database: registrations waiting, active students and teachers, course requests, new messages, published courses, active course places; warns about courses without a teacher. | — |
 | `/admin/registrations` | Approve or reject student registrations (Stage 4). | `users.manage` |
+| `/admin/parent-links` | Approve or reject parent link requests, with match hints against the student's guardian details (Stage 9, see [parent portal](parent-portal.md)). | `parentLinks.manage` |
 | `/admin/enrolments` | Approve or reject requests to join paid courses (Stage 6). | `enrolments.manage` |
 | `/admin/users` | Search by name, email or student code; filter by role and status. | `users.read` |
 | `/admin/users/new` | Create a teacher (or, for super admins, an academy admin) account. | `teachers.manage` / `roles.manage` |

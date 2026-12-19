@@ -24,6 +24,9 @@ const OK: Record<string, string> = {
   "enrolment-active": "Access restored. The student has been notified.",
   "enrolment-suspended": "Access paused. The student has been notified.",
   "enrolment-cancelled": "Enrolment cancelled. The student has been notified.",
+  "link-approved": "Link approved. The parent can now see the student's courses and progress, and has been notified.",
+  "link-rejected": "Request rejected. The parent has been notified.",
+  "link-revoked": "Link ended. The parent can no longer see the student's records.",
 };
 
 /** Shows the result of the last form on the page (?ok= or ?error=). */

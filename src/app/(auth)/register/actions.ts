@@ -16,13 +16,20 @@ import {
 export interface RegisterState {
   errors: FieldErrors;
   values: Record<string, string>;
+  /** Counts submissions, so the form can remount selects React's form reset doesn't restore. */
+  attempt?: number;
 }
 
 function clientIp(h: Headers): string {
   return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
 }
 
-export async function registerAction(_prev: RegisterState, form: FormData): Promise<RegisterState> {
+export async function registerAction(prev: RegisterState, form: FormData): Promise<RegisterState> {
+  const state = await register(form);
+  return { ...state, attempt: (prev.attempt ?? 0) + 1 };
+}
+
+async function register(form: FormData): Promise<RegisterState> {
   const h = await headers();
   const ip = clientIp(h);
   const raw = formToRegistration(form);

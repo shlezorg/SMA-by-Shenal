@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Card, CardBody } from "@/components/ui/card";
 import { db } from "@/lib/db";
 import { RegisterForm } from "./register-form";
@@ -22,6 +23,12 @@ export default async function RegisterPage() {
           <p className="mt-1 text-ink-500">
             A parent or guardian should fill this in with the student. The academy reviews every registration
             before the account is activated.
+          </p>
+          <p className="mt-2 text-sm text-ink-500">
+            Parent of a registered student?{" "}
+            <Link href="/register/parent" className="font-semibold text-brand-700 hover:underline">
+              Create a parent account
+            </Link>
           </p>
         </div>
         <RegisterForm grades={grades} />
