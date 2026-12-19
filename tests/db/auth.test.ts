@@ -1,12 +1,12 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import { auth } from "@/lib/auth/server";
+import { getAuth } from "@/lib/auth/server";
 import { db } from "@/lib/db";
 import { clearDevOutbox, devOutbox } from "@/lib/email";
 import { registerStudent } from "@/modules/accounts/registration";
 import { resetDb } from "./helpers";
 
 const signUp = async (b: { name: string; email: string; password: string }) => {
-  const res = await auth.api.signUpEmail({ body: b });
+  const res = await getAuth().api.signUpEmail({ body: b });
   return { userId: res.user.id };
 };
 
@@ -102,7 +102,7 @@ describe("student registration", () => {
   });
 
   it("ignores attempts to set status or roles through the public sign-up API", async () => {
-    const res = await auth.api.signUpEmail({
+    const res = await getAuth().api.signUpEmail({
       body: { name: "Mallory", email: "mallory@example.test", password: "password123", status: "ACTIVE" } as never,
     }).catch((e: unknown) => e);
     if (res instanceof Error) {
@@ -120,9 +120,9 @@ describe("sign-in and sessions", () => {
   it("signs in with the right password only, and stores the session in the database", async () => {
     await registerStudent(db, signUp, valid);
     await expect(
-      auth.api.signInEmail({ body: { email: valid.email, password: "wrong password" } }),
+      getAuth().api.signInEmail({ body: { email: valid.email, password: "wrong password" } }),
     ).rejects.toThrow();
-    const ok = await auth.api.signInEmail({ body: { email: valid.email, password: valid.password } });
+    const ok = await getAuth().api.signInEmail({ body: { email: valid.email, password: valid.password } });
     expect(ok.user.email).toBe(valid.email);
     expect(await db.session.count({ where: { userId: ok.user.id } })).toBeGreaterThan(0);
   });
@@ -132,29 +132,29 @@ describe("password reset", () => {
   it("emails a one-time link; the new password works and old sessions are revoked", async () => {
     const reg = await registerStudent(db, signUp, valid);
     const userId = (reg as { userId: string }).userId;
-    await auth.api.signInEmail({ body: { email: valid.email, password: valid.password } });
+    await getAuth().api.signInEmail({ body: { email: valid.email, password: valid.password } });
     expect(await db.session.count({ where: { userId } })).toBeGreaterThan(0);
 
-    await auth.api.requestPasswordReset({ body: { email: valid.email, redirectTo: "/reset-password" } });
+    await getAuth().api.requestPasswordReset({ body: { email: valid.email, redirectTo: "/reset-password" } });
     const mail = devOutbox().at(-1);
     expect(mail?.to).toBe(valid.email);
     const token = mail!.text.match(/reset-password\/([^?\s]+)/)?.[1];
     expect(token).toBeTruthy();
 
-    await auth.api.resetPassword({ body: { token: token!, newPassword: "a brand new pass" } });
+    await getAuth().api.resetPassword({ body: { token: token!, newPassword: "a brand new pass" } });
     expect(await db.session.count({ where: { userId } })).toBe(0);
-    await expect(auth.api.signInEmail({ body: { email: valid.email, password: valid.password } })).rejects.toThrow();
+    await expect(getAuth().api.signInEmail({ body: { email: valid.email, password: valid.password } })).rejects.toThrow();
     await expect(
-      auth.api.signInEmail({ body: { email: valid.email, password: "a brand new pass" } }),
+      getAuth().api.signInEmail({ body: { email: valid.email, password: "a brand new pass" } }),
     ).resolves.toBeTruthy();
 
     // The token cannot be used twice.
-    await expect(auth.api.resetPassword({ body: { token: token!, newPassword: "yet another one" } })).rejects.toThrow();
+    await expect(getAuth().api.resetPassword({ body: { token: token!, newPassword: "yet another one" } })).rejects.toThrow();
   });
 
   it("does not reveal whether an email is registered", async () => {
     await expect(
-      auth.api.requestPasswordReset({ body: { email: "nobody@example.test", redirectTo: "/reset-password" } }),
+      getAuth().api.requestPasswordReset({ body: { email: "nobody@example.test", redirectTo: "/reset-password" } }),
     ).resolves.toBeTruthy();
     expect(devOutbox()).toHaveLength(0);
   });

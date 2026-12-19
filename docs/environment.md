@@ -8,7 +8,7 @@ local defaults.
 |---|---|---|
 | `DATABASE_URL` | Stage 2 | PostgreSQL connection for the app and migrations |
 | `TEST_DATABASE_URL` | Stage 2 (tests only) | Throwaway database for `npm run test:db` and `npm run test:e2e`; name must contain "test" |
-| `BETTER_AUTH_SECRET` | Stage 4 | **Required in production.** At least 32 random characters; signs session cookies and tokens. Changing it signs everyone out. |
+| `BETTER_AUTH_SECRET` | Stage 4 | **Required in production.** At least 32 random characters; signs session cookies and tokens. Changing it signs everyone out. Without it, public pages still load but logging in, registering and every portal fail with an error that names this variable. |
 | `BETTER_AUTH_URL` | Stage 4 | Public base URL used in emailed links. Optional on Vercel: falls back to the production or deployment URL. |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Stage 4 | Transactional email (password reset). Without them, email is only logged in development; in production, sending fails with a clear error. |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | Stage 7 | Cloudflare R2 bucket for lesson PDFs and images. All four or none: without them, uploads and file downloads are switched off and the pages say so. Setup steps in [teacher-portal.md](teacher-portal.md#cloudflare-r2-setup). |
