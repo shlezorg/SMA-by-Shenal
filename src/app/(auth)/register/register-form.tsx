@@ -38,7 +38,7 @@ export function RegisterForm({ grades }: { grades: { level: number; name: string
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Grade" required error={e.gradeLevel}>
             {(p) => (
-              <Select {...p} name="gradeLevel" defaultValue={v.gradeLevel ?? ""}>
+              <Select {...p} key={state.attempt ?? 0} name="gradeLevel" defaultValue={v.gradeLevel ?? ""}>
                 <option value="" disabled>
                   Select a grade
                 </option>
@@ -52,7 +52,7 @@ export function RegisterForm({ grades }: { grades: { level: number; name: string
           </Field>
           <Field label="Medium" required error={e.medium}>
             {(p) => (
-              <Select {...p} name="medium" defaultValue={v.medium ?? ""}>
+              <Select {...p} key={state.attempt ?? 0} name="medium" defaultValue={v.medium ?? ""}>
                 <option value="" disabled>
                   Select a medium
                 </option>

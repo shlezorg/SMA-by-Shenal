@@ -4,12 +4,13 @@ A mathematics learning management system for Sri Lankan school students,
 with a public website and portals for students, teachers, academy admins and
 parents.
 
-**Status:** Stage 7 of 12 (teacher portal). Teachers build their courses'
-subjects, topics and lessons, write notes with live maths preview, add
-YouTube/Vimeo videos, links and private PDF/image files (Cloudflare R2), publish
-lessons and follow their students' progress. Students join free courses or
-request paid ones (approved by an admin) and study lessons with progress and
-bookmarks. The admin tools for courses and users follow in Stage 8.
+**Status:** Stage 9 of 12 (parent portal). Parents register with their
+child's student code and name; the academy approves each link before the
+parent can follow the child's courses and progress. Administrators manage
+grades, courses, teacher assignment, fee plans, user accounts and roles,
+manual enrolments, and can read the audit log. Teachers build and publish
+lessons with maths, videos, links and private files; students join courses,
+study and track progress. The mathematics assessment engine follows in Stage 10.
 
 ## Stack
 
@@ -28,6 +29,8 @@ KaTeX · Better Auth · Vitest · Playwright. Planned: MathLive, PayHere, Zoom A
 - [Public website](docs/public-website.md)
 - [Student portal](docs/student-portal.md)
 - [Teacher portal](docs/teacher-portal.md)
+- [Admin portal](docs/admin-portal.md)
+- [Parent portal](docs/parent-portal.md)
 - [Architecture decision records](docs/adr/README.md)
 
 ## Quick start
@@ -47,9 +50,9 @@ npm run dev
 4. Authentication and roles ✓
 5. Public website ✓
 6. Student portal ✓
-7. Teacher portal ← current
-8. Admin portal
-9. Parent portal
+7. Teacher portal ✓
+8. Admin portal ✓
+9. Parent portal ← current
 10. Mathematics assessment engine
 11. Payments and live classes
 12. Analytics, testing, security and deployment
