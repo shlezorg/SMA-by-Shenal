@@ -19,6 +19,11 @@ const schema = z
     VERCEL_PROJECT_PRODUCTION_URL: opt(z.string()),
     RESEND_API_KEY: opt(z.string()),
     EMAIL_FROM: opt(z.string()),
+    // SMTP, e.g. a Gmail account with an app password. Used when RESEND_API_KEY isn't set.
+    SMTP_USER: opt(z.string()),
+    SMTP_PASSWORD: opt(z.string()),
+    SMTP_HOST: opt(z.string()),
+    SMTP_PORT: opt(z.coerce.number().int().positive()),
     // Cloudflare R2 (S3-compatible) for lesson files. All four, or none.
     R2_ACCOUNT_ID: opt(z.string().regex(/^[a-f0-9]{32}$/, "must be the 32-character Cloudflare account ID")),
     R2_ACCESS_KEY_ID: opt(z.string()),
@@ -35,6 +40,9 @@ const schema = z
     }
     if (r2Set.length === r2.length && !v.R2_ACCOUNT_ID && !v.R2_ENDPOINT) {
       ctx.addIssue({ code: "custom", path: ["R2_ACCOUNT_ID"], message: "is required when R2 is configured" });
+    }
+    if (!!v.SMTP_USER !== !!v.SMTP_PASSWORD) {
+      ctx.addIssue({ code: "custom", path: [v.SMTP_USER ? "SMTP_PASSWORD" : "SMTP_USER"], message: "SMTP_USER and SMTP_PASSWORD go together" });
     }
     if (v.RESEND_API_KEY && !v.EMAIL_FROM) {
       ctx.addIssue({ code: "custom", path: ["EMAIL_FROM"], message: "is required when RESEND_API_KEY is set" });
