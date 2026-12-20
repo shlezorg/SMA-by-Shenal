@@ -149,7 +149,7 @@ export async function getCourseForAdmin(db: Db, viewer: Viewer | null, id: strin
   };
 }
 
-async function uniqueSlug(db: Db | Tx, wanted: string, exceptId?: string) {
+export async function uniqueSlug(db: Db | Tx, wanted: string, exceptId?: string) {
   const base = wanted || "course";
   for (let i = 0; i < 50; i++) {
     const slug = i === 0 ? base : `${base.slice(0, 76)}-${i + 1}`;

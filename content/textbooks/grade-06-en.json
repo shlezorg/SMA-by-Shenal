@@ -1,0 +1,369 @@
+{
+  "id": "grade-06-en",
+  "grade": 6,
+  "medium": "ENGLISH",
+  "title": "Grade 6 Mathematics",
+  "source": "Follows the Grade 6 Mathematics textbook, Parts I and II (Educational Publications Department, Sri Lanka)",
+  "parts": [
+    {
+      "title": "Part I",
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Circles",
+          "questions": [
+            { "t": "mcq", "q": "Which of these everyday objects has a circular face?", "o": ["A one-rupee coin", "A brick", "A textbook", "A door"], "a": 0, "d": "E" },
+            { "t": "tf", "q": "Every point on the edge of a circle is the same distance from its centre.", "a": true, "e": "That equal distance is what makes a shape a circle." },
+            { "t": "mcq", "q": "Which object can be used to draw a circle by tracing around it?", "o": ["A bangle", "A ruler", "A set square", "A pencil box"], "a": 0, "d": "E" },
+            { "t": "tf", "q": "A square has a circular shape.", "a": false, "d": "E" },
+            { "t": "multi", "q": "Which of these have a circular shape? Choose all that apply.", "o": ["The rim of a cup", "A bicycle wheel", "A cricket stump", "The top of a tin"], "a": [0, 1, 3] },
+            { "t": "mcq", "q": "A circular design is made by drawing circles of the same size so that each passes through the centre of the one before. What tool is best for drawing exact circles?", "o": ["A pair of compasses", "A protractor", "A set square", "A straight edge"], "a": 0 },
+            { "t": "tf", "q": "A circle has no corners.", "a": true, "d": "E" },
+            { "t": "mcq", "q": "How many straight edges does a circle have?", "o": ["0", "1", "2", "4"], "a": 0, "d": "E", "e": "A circle is made of one curved line only." }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Place Value",
+          "questions": [
+            { "t": "num", "q": "What is the value of the digit 7 in 47 352?", "a": "7000", "d": "E", "e": "7 is in the thousands place, so it stands for $7 \\times 1000 = 7000$." },
+            { "t": "mcq", "q": "In 3 405 218, which digit is in the hundred thousands place?", "o": ["4", "3", "0", "5"], "a": 0, "e": "Reading from the right: 8 ones, 1 ten, 2 hundreds, 5 thousands, 0 ten thousands, 4 hundred thousands, 3 millions." },
+            { "t": "num", "q": "Write in numerals: two million, forty thousand and six.", "a": "2040006" },
+            { "t": "mcq", "q": "How is 5 006 300 written in words?", "o": ["Five million six thousand three hundred", "Five million sixty thousand three hundred", "Five hundred thousand six thousand three hundred", "Five million six hundred three"], "a": 0 },
+            { "t": "num", "q": "What is the largest 5-digit whole number?", "a": "99999", "d": "E" },
+            { "t": "num", "q": "What is the place value of the digit 9 in 9 120 004 000? Give the value it stands for.", "a": "9000000000", "d": "H", "e": "The 9 is in the billions place, so it stands for 9 000 000 000." },
+            { "t": "num", "q": "Using each of the digits 3, 0, 8, 1 once, write the smallest 4-digit number.", "a": "1038", "e": "A 4-digit number can't start with 0, so start with the smallest non-zero digit 1, then 0, 3, 8." },
+            { "t": "tf", "q": "In 60 060, the two 6s have the same value.", "a": false, "e": "One 6 is worth 60 000 and the other is worth 60." }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Mathematical Operations on Whole Numbers",
+          "questions": [
+            { "t": "num", "q": "Find $4\\,586 + 3\\,927$.", "a": "8513", "d": "E" },
+            { "t": "num", "q": "Find $9\\,004 - 2\\,678$.", "a": "6326" },
+            { "t": "num", "q": "Find $347 \\times 26$.", "a": "9022", "e": "$347 \\times 20 = 6940$ and $347 \\times 6 = 2082$; $6940 + 2082 = 9022$." },
+            { "t": "num", "q": "Find $1\\,764 \\div 12$.", "a": "147" },
+            { "t": "num", "q": "What is the remainder when 500 is divided by 7?", "a": "3", "e": "$7 \\times 71 = 497$, and $500 - 497 = 3$." },
+            { "t": "num", "q": "A school bought 18 bundles of exercise books with 24 books in each bundle. How many books did it buy?", "a": "432" },
+            { "t": "num", "q": "Rs. 2 475 is shared equally among 15 children. How many rupees does each child get?", "a": "165" },
+            { "t": "num", "q": "A farmer had 1 250 coconuts. He sold 785 and then picked 340 more. How many coconuts does he have now?", "a": "805", "e": "$1250 - 785 = 465$, then $465 + 340 = 805$." }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Time",
+          "questions": [
+            { "t": "num", "q": "How many minutes are there in 3 hours?", "a": "180", "d": "E" },
+            { "t": "num", "q": "How many seconds are there in 4 minutes?", "a": "240", "d": "E" },
+            { "t": "mcq", "q": "Which is 4:35 p.m. on the 24-hour clock?", "o": ["16:35", "04:35", "14:35", "17:35"], "a": 0, "e": "For p.m. times after 1 p.m., add 12 to the hour: $4 + 12 = 16$." },
+            { "t": "mcq", "q": "Which is 21:10 on the 12-hour clock?", "o": ["9:10 p.m.", "9:10 a.m.", "11:10 p.m.", "10:21 p.m."], "a": 0 },
+            { "t": "num", "q": "A lesson starts at 10:45 a.m. and ends at 12:15 p.m. How many minutes long is it?", "a": "90", "e": "10:45 to 12:00 is 75 minutes; 12:00 to 12:15 is 15 more, so 90 minutes." },
+            { "t": "num", "q": "How many days are there in 5 weeks?", "a": "35", "d": "E" },
+            { "t": "mcq", "q": "How is 7 March 2024 written in standard form?", "o": ["2024-03-07", "07-03-2024", "2024-07-03", "03-07-2024"], "a": 0, "e": "Standard form is year–month–day." },
+            { "t": "num", "q": "A bus left at 08:50 and arrived at 13:20. How many minutes did the journey take?", "a": "270", "d": "H", "e": "From 08:50 to 13:20 is 4 hours 30 minutes $= 270$ minutes." }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Number Line",
+          "questions": [
+            { "t": "mcq", "q": "Which number is the smallest?", "o": ["$-7$", "$-2$", "$0$", "$3$"], "a": 0, "d": "E", "e": "On the number line, the number furthest to the left is the smallest." },
+            { "t": "tf", "q": "$-5$ is greater than $-3$.", "a": false, "e": "$-5$ lies to the left of $-3$ on the number line, so it is smaller." },
+            { "t": "tf", "q": "0 is an integer.", "a": true, "d": "E" },
+            { "t": "multi", "q": "Which of these are negative integers? Choose all that apply.", "o": ["$-4$", "$6$", "$-10$", "$0$"], "a": [0, 2] },
+            { "t": "num", "q": "Which integer is 3 units to the left of 1 on the number line?", "a": "-2" },
+            { "t": "num", "q": "How many integers lie strictly between $-3$ and $2$?", "a": "4", "e": "They are $-2, -1, 0, 1$." },
+            { "t": "mcq", "q": "Which list is in ascending order?", "o": ["$-6, -1, 0, 4$", "$-1, -6, 0, 4$", "$4, 0, -1, -6$", "$0, -1, -6, 4$"], "a": 0 },
+            { "t": "num", "q": "What is the greatest negative integer?", "a": "-1", "d": "H" }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Estimation and Rounding Off",
+          "questions": [
+            { "t": "num", "q": "Round 47 off to the nearest ten.", "a": "50", "d": "E" },
+            { "t": "num", "q": "Round 832 off to the nearest ten.", "a": "830", "d": "E" },
+            { "t": "num", "q": "Round 365 off to the nearest ten.", "a": "370", "e": "When the ones digit is 5, round up." },
+            { "t": "num", "q": "Round 1 294 off to the nearest ten.", "a": "1290" },
+            { "t": "mcq", "q": "Which is the best estimate of $48 + 31$?", "o": ["80", "70", "90", "60"], "a": 0, "e": "$48 \\approx 50$ and $31 \\approx 30$, so about 80." },
+            { "t": "num", "q": "What is the smallest whole number that rounds to 60 when rounded to the nearest ten?", "a": "55", "d": "H" },
+            { "t": "num", "q": "What is the largest whole number that rounds to 60 when rounded to the nearest ten?", "a": "64", "d": "H" },
+            { "t": "tf", "q": "198 rounded off to the nearest ten is 200.", "a": true }
+          ]
+        },
+        {
+          "n": 7,
+          "title": "Angles",
+          "questions": [
+            { "t": "mcq", "q": "An angle that is smaller than a right angle is called", "o": ["an acute angle", "an obtuse angle", "a reflex angle", "a straight angle"], "a": 0, "d": "E" },
+            { "t": "mcq", "q": "An angle that is larger than a right angle but smaller than a straight angle is called", "o": ["an obtuse angle", "an acute angle", "a reflex angle", "a right angle"], "a": 0 },
+            { "t": "num", "q": "How many right angles make a straight angle?", "a": "2", "d": "E" },
+            { "t": "num", "q": "How many right angles make a complete turn?", "a": "4" },
+            { "t": "mcq", "q": "What kind of angle do the hands of a clock make at 3 o'clock?", "o": ["A right angle", "An acute angle", "An obtuse angle", "A straight angle"], "a": 0 },
+            { "t": "mcq", "q": "What kind of angle do the hands of a clock make at 6 o'clock?", "o": ["A straight angle", "A right angle", "A reflex angle", "An acute angle"], "a": 0 },
+            { "t": "mcq", "q": "An angle that is larger than a straight angle but smaller than a complete turn is called", "o": ["a reflex angle", "an obtuse angle", "an acute angle", "a right angle"], "a": 0 },
+            { "t": "tf", "q": "The corner of a page of your exercise book is a right angle.", "a": true, "d": "E" }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Directions",
+          "questions": [
+            { "t": "mcq", "q": "Which direction is opposite to North?", "o": ["South", "East", "West", "North-east"], "a": 0, "d": "E" },
+            { "t": "mcq", "q": "Which direction lies halfway between North and East?", "o": ["North-east", "North-west", "South-east", "South-west"], "a": 0 },
+            { "t": "mcq", "q": "Which direction is opposite to South-west?", "o": ["North-east", "North-west", "South-east", "East"], "a": 0 },
+            { "t": "mcq", "q": "You face North and turn through one right angle clockwise. Which way do you face now?", "o": ["East", "West", "South", "North-east"], "a": 0 },
+            { "t": "mcq", "q": "You face East and turn through two right angles. Which way do you face now?", "o": ["West", "North", "South", "East"], "a": 0 },
+            { "t": "num", "q": "How many main and intermediate directions are there altogether (N, NE, E, …)?", "a": "8", "d": "E" },
+            { "t": "tf", "q": "The surface of still water lies along the horizontal.", "a": true, "e": "A spirit level uses this to check whether a surface is horizontal." },
+            { "t": "mcq", "q": "Which tool is used by builders to check that a wall is vertical?", "o": ["A plumb line", "A protractor", "A compass", "A set square"], "a": 0 }
+          ]
+        },
+        {
+          "n": 9,
+          "title": "Fractions",
+          "questions": [
+            { "t": "mcq", "q": "Which of these is a unit fraction?", "o": ["$\\frac{1}{5}$", "$\\frac{2}{5}$", "$\\frac{5}{1}$", "$\\frac{3}{4}$"], "a": 0, "d": "E", "e": "A unit fraction has numerator 1." },
+            { "t": "mcq", "q": "Which fraction is equivalent to $\\frac{2}{3}$?", "o": ["$\\frac{6}{9}$", "$\\frac{4}{9}$", "$\\frac{3}{2}$", "$\\frac{2}{6}$"], "a": 0, "e": "Multiply the numerator and denominator by 3: $\\frac{2 \\times 3}{3 \\times 3} = \\frac{6}{9}$." },
+            { "t": "mcq", "q": "Which is larger?", "o": ["$\\frac{3}{5}$", "$\\frac{2}{5}$"], "a": 0, "d": "E" },
+            { "t": "mcq", "q": "Which is the largest?", "o": ["$\\frac{1}{2}$", "$\\frac{1}{3}$", "$\\frac{1}{8}$", "$\\frac{1}{5}$"], "a": 0, "e": "Of unit fractions, the one with the smallest denominator is the largest." },
+            { "t": "num", "q": "Find $\\frac{2}{7} + \\frac{3}{7}$.", "a": "5/7" },
+            { "t": "num", "q": "Find $\\frac{7}{9} - \\frac{4}{9}$. Give the answer in its simplest form.", "a": "1/3", "e": "$\\frac{7}{9} - \\frac{4}{9} = \\frac{3}{9} = \\frac{1}{3}$." },
+            { "t": "num", "q": "Find $\\frac{1}{4} + \\frac{3}{8}$.", "a": "5/8", "d": "H", "e": "$\\frac{1}{4} = \\frac{2}{8}$, so $\\frac{2}{8} + \\frac{3}{8} = \\frac{5}{8}$." },
+            { "t": "num", "q": "Fill in the blank: $\\frac{3}{4} = \\frac{\\square}{20}$.", "a": "15" }
+          ]
+        },
+        {
+          "n": 10,
+          "title": "Selection",
+          "questions": [
+            { "t": "mcq", "q": "Which food does NOT belong with the others?", "o": ["Carrot", "Mango", "Banana", "Papaya"], "a": 0, "d": "E", "e": "Mango, banana and papaya are fruits; a carrot is a vegetable." },
+            { "t": "mcq", "q": "Which number does NOT belong with the others?", "o": ["15", "2", "4", "8"], "a": 0, "e": "2, 4 and 8 are even numbers; 15 is odd." },
+            { "t": "mcq", "q": "What is the common characteristic of 5, 10, 15, 20?", "o": ["They are multiples of 5", "They are even numbers", "They are odd numbers", "They are square numbers"], "a": 0 },
+            { "t": "multi", "q": "Choose all the items that belong to the group “things used for measuring”.", "o": ["Ruler", "Measuring jug", "Weighing scale", "Eraser"], "a": [0, 1, 2] },
+            { "t": "mcq", "q": "Which shape does NOT belong with the others?", "o": ["Circle", "Square", "Rectangle", "Triangle"], "a": 0, "e": "The others are made of straight line segments." },
+            { "t": "multi", "q": "Choose all the numbers that belong to the group “numbers greater than 20 and less than 30”.", "o": ["25", "20", "29", "31"], "a": [0, 2] },
+            { "t": "mcq", "q": "What is the common characteristic of Colombo, Kandy and Galle?", "o": ["They are cities in Sri Lanka", "They are rivers", "They are mountains", "They are provinces"], "a": 0, "d": "E" },
+            { "t": "tf", "q": "A group can be named using a characteristic that all its members share.", "a": true }
+          ]
+        },
+        {
+          "n": 11,
+          "title": "Factors and Multiples",
+          "questions": [
+            { "t": "multi", "q": "Choose all the factors of 12.", "o": ["1", "3", "5", "6", "8", "12"], "a": [0, 1, 3, 5] },
+            { "t": "num", "q": "How many factors does 18 have?", "a": "6", "e": "1, 2, 3, 6, 9, 18." },
+            { "t": "num", "q": "What is the fourth multiple of 7?", "a": "28", "d": "E" },
+            { "t": "multi", "q": "Which of these numbers are divisible by 5?", "o": ["135", "250", "302", "41"], "a": [0, 1], "e": "A number is divisible by 5 if its last digit is 0 or 5." },
+            { "t": "tf", "q": "4 570 is divisible by 10.", "a": true, "e": "Its last digit is 0." },
+            { "t": "tf", "q": "3 018 is divisible by 2.", "a": true, "e": "Its last digit, 8, is even." },
+            { "t": "num", "q": "What is the smallest number that is a multiple of both 4 and 6?", "a": "12", "d": "H" },
+            { "t": "num", "q": "Toffees are packed 6 to a bag with none left over. Which of these could be the total number of toffees: 32, 40, 42 or 50? Enter it.", "a": "42", "e": "Only 42 is a multiple of 6: $6 \\times 7 = 42$." }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Part II",
+      "chapters": [
+        {
+          "n": 12,
+          "title": "Rectilinear Plane Figures",
+          "questions": [
+            { "t": "num", "q": "How many sides does a triangle have?", "a": "3", "d": "E" },
+            { "t": "tf", "q": "All four sides of a square are equal in length.", "a": true, "d": "E" },
+            { "t": "tf", "q": "The opposite sides of a rectangle are equal in length.", "a": true },
+            { "t": "mcq", "q": "A quadrilateral with only one pair of parallel sides is called", "o": ["a trapezium", "a parallelogram", "a rectangle", "a square"], "a": 0 },
+            { "t": "mcq", "q": "A quadrilateral with two pairs of parallel sides is called", "o": ["a parallelogram", "a trapezium", "a triangle", "a pentagon"], "a": 0 },
+            { "t": "tf", "q": "Every corner of a rectangle is a right angle.", "a": true },
+            { "t": "multi", "q": "Which of these figures have four sides? Choose all that apply.", "o": ["Square", "Trapezium", "Triangle", "Parallelogram"], "a": [0, 1, 3] },
+            { "t": "tf", "q": "A circle is a rectilinear plane figure.", "a": false, "e": "Rectilinear figures are bounded only by straight line segments." }
+          ]
+        },
+        {
+          "n": 13,
+          "title": "Decimals",
+          "questions": [
+            { "t": "num", "q": "Write $\\frac{7}{10}$ as a decimal number.", "a": "0.7", "d": "E" },
+            { "t": "num", "q": "Write $\\frac{23}{100}$ as a decimal number.", "a": "0.23", "d": "E" },
+            { "t": "mcq", "q": "In 4.36, what is the place value of the digit 3?", "o": ["Tenths", "Hundredths", "Ones", "Tens"], "a": 0 },
+            { "t": "mcq", "q": "Which is the largest?", "o": ["0.8", "0.75", "0.09", "0.5"], "a": 0, "e": "Compare the tenths first: 8 tenths is the most." },
+            { "t": "num", "q": "Find $2.45 + 1.32$.", "a": "3.77" },
+            { "t": "num", "q": "Find $3.68 + 4.57$.", "a": "8.25" },
+            { "t": "tf", "q": "0.5 and 0.50 are equal.", "a": true },
+            { "t": "num", "q": "Saman walked 1.25 km in the morning and 0.85 km in the evening. How many kilometres did he walk altogether?", "a": "2.1" }
+          ]
+        },
+        {
+          "n": 14,
+          "title": "Types of Numbers and Number Patterns",
+          "questions": [
+            { "t": "multi", "q": "Choose all the prime numbers.", "o": ["2", "9", "11", "15", "17"], "a": [0, 2, 4], "e": "A prime number has exactly two factors: 1 and itself." },
+            { "t": "tf", "q": "1 is a prime number.", "a": false, "e": "1 has only one factor, so it is neither prime nor composite." },
+            { "t": "num", "q": "What is the next square number after 49?", "a": "64", "e": "$7^2 = 49$, so the next is $8^2 = 64$." },
+            { "t": "num", "q": "What is the next triangular number after 1, 3, 6, 10?", "a": "15", "e": "The differences go up by 1: +2, +3, +4, then +5." },
+            { "t": "num", "q": "Find the next number in the pattern 3, 7, 11, 15, …", "a": "19" },
+            { "t": "multi", "q": "Choose all the composite numbers.", "o": ["4", "7", "21", "23", "25"], "a": [0, 2, 4] },
+            { "t": "num", "q": "What is the sum of the first four odd numbers $1 + 3 + 5 + 7$?", "a": "16", "e": "The sum of the first $n$ odd numbers is the square number $n^2$." },
+            { "t": "num", "q": "How many prime numbers are there between 10 and 20?", "a": "4", "d": "H", "e": "11, 13, 17 and 19." }
+          ]
+        },
+        {
+          "n": 15,
+          "title": "Length",
+          "questions": [
+            { "t": "num", "q": "How many centimetres are there in 1 metre?", "a": "100", "d": "E" },
+            { "t": "num", "q": "How many millimetres are there in 6 cm?", "a": "60", "d": "E" },
+            { "t": "num", "q": "Write 3 m 45 cm in centimetres.", "a": "345" },
+            { "t": "num", "q": "How many metres are there in 2 km?", "a": "2000" },
+            { "t": "num", "q": "Find the perimeter in centimetres of a rectangle 8 cm long and 5 cm wide.", "a": "26", "e": "$8 + 5 + 8 + 5 = 26$ cm." },
+            { "t": "num", "q": "Find the perimeter in centimetres of a square whose side is 7 cm.", "a": "28" },
+            { "t": "num", "q": "The sides of a triangle are 5 cm, 6 cm and 9 cm. Find its perimeter in centimetres.", "a": "20" },
+            { "t": "num", "q": "A square has a perimeter of 36 cm. What is the length of one side in centimetres?", "a": "9", "d": "H" }
+          ]
+        },
+        {
+          "n": 16,
+          "title": "Liquid Measurements",
+          "questions": [
+            { "t": "num", "q": "How many millilitres are there in 1 litre?", "a": "1000", "d": "E" },
+            { "t": "num", "q": "Write 3 l 250 ml in millilitres.", "a": "3250" },
+            { "t": "num", "q": "Write 4 500 ml in litres.", "a": "4.5" },
+            { "t": "num", "q": "Find the total in millilitres: 1 l 300 ml + 2 l 800 ml.", "a": "4100", "e": "1 300 ml + 2 800 ml = 4 100 ml, that is 4 l 100 ml." },
+            { "t": "num", "q": "A bottle holds 2 l of water. 750 ml is poured out. How many millilitres are left?", "a": "1250" },
+            { "t": "mcq", "q": "Which is the best estimate of the amount of water in a full drinking glass?", "o": ["250 ml", "25 l", "2 ml", "25 ml"], "a": 0 },
+            { "t": "num", "q": "How many 200 ml cups can be filled from a 1 l jug?", "a": "5" },
+            { "t": "num", "q": "Find in millilitres: 5 l 100 ml − 2 l 400 ml.", "a": "2700", "d": "H" }
+          ]
+        },
+        {
+          "n": 17,
+          "title": "Solids",
+          "questions": [
+            { "t": "num", "q": "How many faces does a cube have?", "a": "6", "d": "E" },
+            { "t": "num", "q": "How many edges does a cube have?", "a": "12" },
+            { "t": "num", "q": "How many vertices does a cuboid have?", "a": "8" },
+            { "t": "mcq", "q": "What shape is each face of a regular tetrahedron?", "o": ["An equilateral triangle", "A square", "A rectangle", "A circle"], "a": 0 },
+            { "t": "num", "q": "How many faces does a regular tetrahedron have?", "a": "4" },
+            { "t": "num", "q": "How many edges does a regular tetrahedron have?", "a": "6" },
+            { "t": "mcq", "q": "What shape are the faces of a cube?", "o": ["Squares", "Rectangles that are not squares", "Triangles", "Circles"], "a": 0, "d": "E" },
+            { "t": "tf", "q": "A net is a flat shape that can be folded to make a solid.", "a": true }
+          ]
+        },
+        {
+          "n": 18,
+          "title": "Algebraic Symbols",
+          "questions": [
+            { "t": "tf", "q": "In “$x$ + 5”, the number 5 is a known term.", "a": true },
+            { "t": "mcq", "q": "In “$a$ + 3”, what is $a$?", "o": ["An unknown term", "A known term", "An answer", "An operation"], "a": 0, "d": "E" },
+            { "t": "mcq", "q": "A pen costs Rs. $p$. What does $p$ stand for?", "o": ["The price of a pen in rupees", "The number of pens", "A pencil", "The total cost of all pens"], "a": 0 },
+            { "t": "tf", "q": "A variable is an unknown whose value can change.", "a": true },
+            { "t": "mcq", "q": "Which of these contains an unknown term?", "o": ["$y - 4$", "$7 + 2$", "$10 \\div 5$", "$3 \\times 4$"], "a": 0 },
+            { "t": "mcq", "q": "The number of students present each day is shown by $n$. Is $n$", "o": ["a variable", "a fixed known number", "always 0", "a fraction"], "a": 0 },
+            { "t": "tf", "q": "Letters such as $x$, $y$ and $m$ can be used to represent unknown numbers.", "a": true, "d": "E" },
+            { "t": "mcq", "q": "In “$15 - b$”, which is the known term?", "o": ["15", "$b$", "$-$", "There is none"], "a": 0 }
+          ]
+        },
+        {
+          "n": 19,
+          "title": "Constructing Algebraic Expressions and Substitution",
+          "questions": [
+            { "t": "expr", "q": "Write an expression for “5 more than $x$”.", "a": "x+5", "d": "E" },
+            { "t": "expr", "q": "Write an expression for “$y$ less 3”.", "a": "y-3", "d": "E" },
+            { "t": "expr", "q": "A box has $n$ mangoes. Write an expression for the number of mangoes in 4 such boxes.", "a": "4n" },
+            { "t": "expr", "q": "Write an expression for “$m$ divided by 2”.", "a": "m/2" },
+            { "t": "num", "q": "Find the value of $x + 8$ when $x = 5$.", "a": "13" },
+            { "t": "num", "q": "Find the value of $20 - a$ when $a = 7$.", "a": "13" },
+            { "t": "num", "q": "Find the value of $3p$ when $p = 6$.", "a": "18" },
+            { "t": "num", "q": "Kamal has Rs. $k$ and gets Rs. 50 more. If $k = 120$, how many rupees does he have now?", "a": "170", "d": "H" }
+          ]
+        },
+        {
+          "n": 20,
+          "title": "Mass",
+          "questions": [
+            { "t": "num", "q": "How many grammes are there in 1 kg?", "a": "1000", "d": "E" },
+            { "t": "num", "q": "Write 2 kg 350 g in grammes.", "a": "2350" },
+            { "t": "num", "q": "Write 4 750 g in kilogrammes.", "a": "4.75" },
+            { "t": "num", "q": "Find the total in grammes: 1 kg 600 g + 2 kg 700 g.", "a": "4300" },
+            { "t": "num", "q": "A bag of rice weighs 5 kg. 1 kg 250 g is used. How many grammes are left?", "a": "3750" },
+            { "t": "mcq", "q": "Which unit is best for measuring the mass of a pencil?", "o": ["Grammes", "Kilogrammes", "Litres", "Metres"], "a": 0, "d": "E" },
+            { "t": "num", "q": "How many 250 g packets make 2 kg?", "a": "8" },
+            { "t": "mcq", "q": "Which is heavier?", "o": ["1 kg 50 g", "1 050 g", "They are equal"], "a": 2, "d": "H", "e": "1 kg 50 g = 1 000 g + 50 g = 1 050 g." }
+          ]
+        },
+        {
+          "n": 21,
+          "title": "Ratio",
+          "questions": [
+            { "t": "mcq", "q": "A class has 15 boys and 20 girls. What is the ratio of boys to girls in its simplest form?", "o": ["3 : 4", "4 : 3", "15 : 35", "1 : 2"], "a": 0, "e": "Divide both by 5: $15 : 20 = 3 : 4$." },
+            { "t": "mcq", "q": "Which ratio is equivalent to 2 : 5?", "o": ["6 : 15", "5 : 2", "4 : 5", "2 : 10"], "a": 0 },
+            { "t": "mcq", "q": "Write 12 : 18 in its simplest form.", "o": ["2 : 3", "3 : 2", "6 : 9", "4 : 6"], "a": 0 },
+            { "t": "num", "q": "Fill in the blank: 3 : 7 = 9 : ?", "a": "21" },
+            { "t": "tf", "q": "The ratio 4 : 1 is the same as 1 : 4.", "a": false, "e": "The order matters in a ratio." },
+            { "t": "mcq", "q": "Which of these is a rate, not a ratio?", "o": ["60 km per hour", "3 : 4", "2 : 1", "5 : 8"], "a": 0, "e": "A rate compares quantities with different units." },
+            { "t": "mcq", "q": "In a fruit basket there are 8 mangoes and 6 oranges. What is the ratio of oranges to mangoes?", "o": ["3 : 4", "4 : 3", "6 : 14", "8 : 6"], "a": 0 },
+            { "t": "num", "q": "Fill in the blank: 5 : ? = 20 : 32", "a": "8", "d": "H" }
+          ]
+        },
+        {
+          "n": 22,
+          "title": "Data Collection and Representation",
+          "questions": [
+            { "t": "num", "q": "Tally marks are grouped in fives. What number does this tally show: four full groups of five and three more marks?", "a": "23" },
+            { "t": "tf", "q": "In tally marks, the fifth mark is drawn across the first four.", "a": true, "d": "E" },
+            { "t": "num", "q": "In a picture graph, one picture of a book stands for 4 books. How many books do 6 pictures stand for?", "a": "24" },
+            { "t": "num", "q": "In a picture graph, one symbol stands for 10 students. How many symbols are needed to show 70 students?", "a": "7" },
+            { "t": "mcq", "q": "What is the best way to record the colour of each vehicle passing your school?", "o": ["Tally marks in a table", "A long sentence", "A drawing of each vehicle", "Writing nothing"], "a": 0 },
+            { "t": "num", "q": "One symbol stands for 2 trees. How many symbols show 9 trees?", "a": "4.5", "d": "H", "e": "$9 \\div 2 = 4.5$, so draw four full symbols and half a symbol." },
+            { "t": "tf", "q": "Every picture in a picture graph must stand for the same quantity.", "a": true },
+            { "t": "mcq", "q": "Data collected by asking students their favourite fruit is", "o": ["data you collected yourself", "data from a newspaper", "made-up data", "not data"], "a": 0, "d": "E" }
+          ]
+        },
+        {
+          "n": 23,
+          "title": "Data Interpretation",
+          "questions": [
+            { "t": "num", "q": "A table shows the number of students absent: Monday 4, Tuesday 7, Wednesday 2, Thursday 5, Friday 3. How many absences were there in the week?", "a": "21" },
+            { "t": "mcq", "q": "Using the same table (Mon 4, Tue 7, Wed 2, Thu 5, Fri 3), on which day were the most students absent?", "o": ["Tuesday", "Monday", "Thursday", "Friday"], "a": 0 },
+            { "t": "num", "q": "Using the same table (Mon 4, Tue 7, Wed 2, Thu 5, Fri 3), how many more students were absent on Thursday than on Wednesday?", "a": "3" },
+            { "t": "num", "q": "In a picture graph each ☺ stands for 5 children. Grade 6A has 7 ☺. How many children is that?", "a": "35" },
+            { "t": "num", "q": "Each symbol stands for 3 kg of vegetables. A shop sold 4 symbols on Monday and 6 symbols on Tuesday. How many kilogrammes were sold on the two days?", "a": "30" },
+            { "t": "num", "q": "Favourite colours: red 12, blue 9, green 6, yellow 3. How many students were asked?", "a": "30" },
+            { "t": "mcq", "q": "Favourite colours: red 12, blue 9, green 6, yellow 3. Which colour was chosen by twice as many students as yellow?", "o": ["Green", "Blue", "Red", "None of them"], "a": 0, "d": "H", "e": "Yellow has 3, and $2 \\times 3 = 6$, which is green." },
+            { "t": "tf", "q": "Favourite colours: red 12, blue 9, green 6, yellow 3. Red was chosen by four times as many students as yellow.", "a": true }
+          ]
+        },
+        {
+          "n": 24,
+          "title": "Indices",
+          "questions": [
+            { "t": "num", "q": "Find the value of $2^3$.", "a": "8", "d": "E" },
+            { "t": "num", "q": "Find the value of $5^2$.", "a": "25", "d": "E" },
+            { "t": "num", "q": "Find the value of $3^4$.", "a": "81" },
+            { "t": "mcq", "q": "Write $7 \\times 7 \\times 7$ in index notation.", "o": ["$7^3$", "$3^7$", "$7 \\times 3$", "$21$"], "a": 0 },
+            { "t": "mcq", "q": "In $6^4$, what is the index?", "o": ["4", "6", "24", "1296"], "a": 0 },
+            { "t": "mcq", "q": "Write 32 as a power of 2.", "o": ["$2^5$", "$2^4$", "$2^6$", "$5^2$"], "a": 0, "e": "$2 \\times 2 \\times 2 \\times 2 \\times 2 = 32$." },
+            { "t": "num", "q": "Find the value of $10^4$.", "a": "10000" },
+            { "t": "num", "q": "Find the value of $1^{9}$.", "a": "1", "d": "H" }
+          ]
+        },
+        {
+          "n": 25,
+          "title": "Area",
+          "questions": [
+            { "t": "mcq", "q": "Which unit is used to measure area?", "o": ["Square centimetres (cm²)", "Centimetres (cm)", "Grammes (g)", "Millilitres (ml)"], "a": 0, "d": "E" },
+            { "t": "num", "q": "A rectangle covers 6 rows of 4 squares on a 1 cm × 1 cm grid. What is its area in cm²?", "a": "24" },
+            { "t": "num", "q": "What is the area in cm² of a square with sides 5 cm, measured on a 1 cm grid?", "a": "25" },
+            { "t": "num", "q": "What is the area in cm² of a rectangle 7 cm long and 3 cm wide?", "a": "21" },
+            { "t": "tf", "q": "Two figures with the same area must have the same shape.", "a": false, "e": "For example, a 2 cm × 6 cm rectangle and a 3 cm × 4 cm rectangle both have area 12 cm²." },
+            { "t": "num", "q": "How many 1 cm² squares are needed to make a figure of area 18 cm²?", "a": "18", "d": "E" },
+            { "t": "num", "q": "A rectangle has area 20 cm² and length 5 cm. What is its width in centimetres?", "a": "4", "d": "H" },
+            { "t": "num", "q": "A floor is covered by 8 rows of 10 square tiles. How many tiles are there?", "a": "80" }
+          ]
+        }
+      ]
+    }
+  ]
+}
