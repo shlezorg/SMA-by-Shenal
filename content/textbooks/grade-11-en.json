@@ -1,0 +1,353 @@
+{
+  "id": "grade-11-en",
+  "grade": 11,
+  "medium": "ENGLISH",
+  "title": "Grade 11 Mathematics",
+  "source": "Follows the Grade 11 Mathematics textbook, Parts I, II and III (Educational Publications Department, Sri Lanka)",
+  "parts": [
+    {
+      "title": "Part I",
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Real Numbers",
+          "questions": [
+            { "t": "multi", "q": "Which of these numbers are irrational?", "o": ["$\\sqrt{2}$", "$\\frac{3}{4}$", "$\\pi$", "$0.5$", "$\\sqrt{9}$"], "a": [0, 2] },
+            { "t": "tf", "q": "The recurring decimal $0.333…$ is a rational number.", "a": true },
+            { "t": "num", "q": "Write $0.272727…$ as a fraction in its simplest form.", "a": "3/11", "e": "$0.\\overline{27} = \\frac{27}{99} = \\frac{3}{11}$." },
+            { "t": "tf", "q": "$\\sqrt{16}$ is a rational number.", "a": true },
+            { "t": "num", "q": "Simplify $\\sqrt{2} \\times \\sqrt{8}$.", "a": "4" },
+            { "t": "num", "q": "Simplify $(\\sqrt{3})^2$.", "a": "3", "d": "E" },
+            { "t": "tf", "q": "Every integer is a rational number.", "a": true },
+            { "t": "tf", "q": "The sum of two irrational numbers is always irrational.", "a": false, "d": "H", "e": "For example, $\\sqrt{2} + (-\\sqrt{2}) = 0$." }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Indices and Logarithms I",
+          "questions": [
+            { "t": "expr", "q": "Simplify $(a^3)^2 \\times a^{-4}$.", "a": "a^2" },
+            { "t": "num", "q": "Find the value of $8^{\\frac{2}{3}}$.", "a": "4" },
+            { "t": "num", "q": "Find the value of $27^{-\\frac{1}{3}}$.", "a": "1/3" },
+            { "t": "num", "q": "Solve $2^x = 32$.", "a": "5" },
+            { "t": "num", "q": "Solve $3^{x + 1} = 81$.", "a": "3" },
+            { "t": "num", "q": "Find the value of $\\log_2 8 + \\log_2 4$.", "a": "5" },
+            { "t": "num", "q": "Find the value of $\\log_{10} 5 + \\log_{10} 20$.", "a": "2" },
+            { "t": "num", "q": "Solve $\\log_2 x = 3$.", "a": "8" }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Indices and Logarithms II",
+          "questions": [
+            { "t": "num", "q": "What is the characteristic of $\\log 3200$?", "a": "3" },
+            { "t": "num", "q": "What is the characteristic of $\\log 0.045$ (the number is the bar number, for example $\\bar{2}$ is $-2$)?", "a": "-2", "e": "$0.045 = 4.5 \\times 10^{-2}$." },
+            { "t": "num", "q": "What is the characteristic of $\\log 0.6$?", "a": "-1" },
+            { "t": "num", "q": "Given $\\log 5 = 0.6990$, find $\\log 50$.", "a": "1.699" },
+            { "t": "num", "q": "Given $\\log 2 = 0.3010$, find $\\log 2^{10}$.", "a": "3.01" },
+            { "t": "num", "q": "Given $\\log 2 = 0.3010$, find $\\log 0.002$ as a decimal.", "a": "-2.699", "d": "H", "e": "$\\log 0.002 = \\log 2 - 3 = 0.3010 - 3 = -2.699$." },
+            { "t": "num", "q": "Use a calculator to find $\\sqrt{0.04}$.", "a": "0.2" }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Surface Area of Solids",
+          "questions": [
+            { "t": "num", "q": "A square-based pyramid has base side 6 cm and slant height 5 cm on each face. Find its total surface area in cm².", "a": "96" },
+            { "t": "num", "q": "A square-based pyramid has base side 10 cm and height 12 cm. Find the slant height of a triangular face in cm.", "a": "13" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the curved surface area in cm² of a cone with radius 7 cm and slant height 25 cm.", "a": "550" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the total surface area in cm² of a cone with radius 7 cm and slant height 25 cm.", "a": "704" },
+            { "t": "num", "q": "A cone has radius 7 cm and height 24 cm. Find its slant height in cm.", "a": "25" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the surface area in cm² of a sphere of radius 7 cm.", "a": "616" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the surface area in cm² of a sphere of radius 21 cm.", "a": "5544" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the total surface area in cm² of a solid hemisphere of radius 7 cm.", "a": "462", "d": "H", "e": "Curved part $2\\pi r^2 = 308$, flat base $\\pi r^2 = 154$; total 462." }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Volume of Solids",
+          "questions": [
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the volume in cm³ of a cone with radius 7 cm and height 15 cm.", "a": "770" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the volume in cm³ of a sphere of radius 21 cm.", "a": "38808" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the volume in cm³ of a hemisphere of radius 21 cm.", "a": "19404" },
+            { "t": "num", "q": "Find the volume in cm³ of a square-based pyramid with base side 6 cm and height 7 cm.", "a": "84" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the volume in cm³ of a cone with radius 14 cm and height 6 cm.", "a": "1232" },
+            { "t": "tf", "q": "The volume of a cone is one third of the volume of a cylinder with the same base and height.", "a": true },
+            { "t": "num", "q": "A cone and a cylinder have equal bases and equal heights. The cylinder's volume is 300 cm³. Find the cone's volume in cm³.", "a": "100" }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Binomial Expressions",
+          "questions": [
+            { "t": "expr", "q": "Expand $(x + 2)^3$.", "a": "x^3+6x^2+12x+8" },
+            { "t": "expr", "q": "Expand $(x - 3)^3$.", "a": "x^3-9x^2+27x-27" },
+            { "t": "expr", "q": "Expand $(2a + 1)^3$.", "a": "8a^3+12a^2+6a+1" },
+            { "t": "expr", "q": "Expand $(3 - y)^3$.", "a": "27-27y+9y^2-y^3" },
+            { "t": "num", "q": "Use $(10 + 1)^3$ to find the value of $11^3$.", "a": "1331", "d": "E" },
+            { "t": "num", "q": "Use $(100 - 1)^3$ to find the value of $99^3$.", "a": "970299", "d": "H" },
+            { "t": "num", "q": "Find the coefficient of $x^2$ in the expansion of $(x + 4)^3$.", "a": "12" }
+          ]
+        },
+        {
+          "n": 7,
+          "title": "Algebraic Fractions",
+          "questions": [
+            { "t": "expr", "q": "Simplify $\\frac{x^2 - 4}{x + 2}$.", "a": "x-2" },
+            { "t": "expr", "q": "Simplify $\\frac{x^2 + 5x + 6}{x^2 - 9}$.", "a": "(x+2)/(x-3)" },
+            { "t": "expr", "q": "Simplify $\\frac{2x}{3} \\times \\frac{9}{x^2}$.", "a": "6/x" },
+            { "t": "expr", "q": "Simplify $\\frac{x}{x + 1} \\div \\frac{x^2}{x^2 - 1}$.", "a": "(x-1)/x", "d": "H" },
+            { "t": "expr", "q": "Simplify $\\frac{1}{x - 2} - \\frac{1}{x + 2}$.", "a": "4/((x-2)(x+2))" },
+            { "t": "expr", "q": "Simplify $\\frac{a^2 - b^2}{a + b}$.", "a": "a-b" },
+            { "t": "num", "q": "Solve $\\frac{x}{3} + \\frac{x - 1}{2} = 2$.", "a": "3" }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Areas of Plane Figures between Parallel Lines",
+          "questions": [
+            { "t": "num", "q": "Triangles $ABC$ and $DBC$ stand on the same base $BC$ and lie between the same parallel lines. The area of $ABC$ is 24 cm². Find the area of $DBC$ in cm².", "a": "24" },
+            { "t": "num", "q": "Parallelogram $ABCD$ and triangle $ABE$ stand on the same base $AB$ and lie between the same parallels. The area of the parallelogram is 60 cm². Find the area of the triangle in cm².", "a": "30" },
+            { "t": "tf", "q": "Parallelograms on the same base and between the same parallel lines have equal areas.", "a": true },
+            { "t": "num", "q": "In triangle $ABC$, $D$ is the midpoint of $BC$. The area of $ABC$ is 40 cm². Find the area of $ABD$ in cm².", "a": "20" },
+            { "t": "tf", "q": "Triangles on equal bases and between the same parallels have equal areas.", "a": true },
+            { "t": "num", "q": "$E$ lies on $CD$ of parallelogram $ABCD$ whose area is 48 cm². Find the area of triangle $ABE$ in cm².", "a": "24", "d": "H" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Part II",
+      "chapters": [
+        {
+          "n": 9,
+          "title": "Percentages",
+          "questions": [
+            { "t": "num", "q": "Find the compound interest in rupees on Rs. 10 000 at 10% per annum for 2 years.", "a": "2100" },
+            { "t": "num", "q": "Find the amount in rupees when Rs. 20 000 is invested for 2 years at 5% per annum compound interest.", "a": "22050" },
+            { "t": "num", "q": "Find the amount in rupees after 3 years when Rs. 1 000 is invested at 10% per annum compound interest.", "a": "1331" },
+            { "t": "num", "q": "Find the compound interest in rupees on Rs. 8 000 at 5% per annum for 2 years.", "a": "820" },
+            { "t": "num", "q": "A loan of Rs. 10 000 carries interest of 12% per annum on the reducing balance. Find the interest in rupees for the first month.", "a": "100" },
+            { "t": "num", "q": "A loan of Rs. 24 000 carries interest of 18% per annum on the reducing balance. Find the interest in rupees for the first month.", "a": "360" },
+            { "t": "num", "q": "A loan of Rs. 10 000 has first-month interest Rs. 100 and a monthly instalment of Rs. 2 000. What balance in rupees remains owing after the first instalment?", "a": "8100", "d": "H" }
+          ]
+        },
+        {
+          "n": 10,
+          "title": "Share Market",
+          "questions": [
+            { "t": "num", "q": "A company pays a dividend of Rs. 4 per share. How many rupees does a person with 500 shares receive?", "a": "2000" },
+            { "t": "num", "q": "A share costs Rs. 80 and pays a dividend of Rs. 6. Find the dividend yield (%).", "a": "7.5" },
+            { "t": "num", "q": "How many shares can be bought with Rs. 50 000 when each costs Rs. 250?", "a": "200" },
+            { "t": "num", "q": "Rs. 25 000 is invested in shares with a dividend yield of 8%. Find the annual dividend in rupees.", "a": "2000" },
+            { "t": "num", "q": "100 shares are bought at Rs. 120 and sold at Rs. 135. Find the gain in rupees (ignore charges).", "a": "1500" },
+            { "t": "mcq", "q": "The price at which a share is bought and sold in the share market is called its", "o": ["market price", "nominal value", "dividend", "interest"], "a": 0 },
+            { "t": "num", "q": "A company declares a dividend of Rs. 3.50 per share. How many rupees does a person with 800 shares receive?", "a": "2800" }
+          ]
+        },
+        {
+          "n": 11,
+          "title": "The Midpoint Theorem",
+          "questions": [
+            { "t": "num", "q": "$D$ and $E$ are the midpoints of $AB$ and $AC$ in triangle $ABC$. If $BC = 14$ cm, find $DE$ in cm.", "a": "7" },
+            { "t": "num", "q": "$D$ and $E$ are the midpoints of $AB$ and $AC$. If $DE = 9$ cm, find $BC$ in cm.", "a": "18" },
+            { "t": "tf", "q": "The line joining the midpoints of two sides of a triangle is parallel to the third side.", "a": true },
+            { "t": "tf", "q": "In triangle $ABC$, if $D$ is the midpoint of $AB$ and $DE \\parallel BC$, then $E$ is the midpoint of $AC$.", "a": true },
+            { "t": "num", "q": "The perimeter of triangle $ABC$ is 40 cm. Find the perimeter in cm of the triangle formed by joining the midpoints of its sides.", "a": "20" },
+            { "t": "num", "q": "$D$ and $E$ are the midpoints of $AB$ and $AC$ and $\\hat{ADE} = 65°$. Find $\\hat{ABC}$ in degrees.", "a": "65" },
+            { "t": "num", "q": "$P$ and $Q$ are the midpoints of $AB$ and $AC$ of triangle $ABC$ whose area is 48 cm². Find the area of triangle $APQ$ in cm².", "a": "12", "d": "H" }
+          ]
+        },
+        {
+          "n": 12,
+          "title": "Graphs",
+          "questions": [
+            { "t": "multi", "q": "At which values of $x$ does $y = x^2 - 4x + 3$ cut the $x$-axis?", "o": ["1", "3", "-1", "-3"], "a": [0, 1] },
+            { "t": "mcq", "q": "What is the turning point of $y = x^2 - 4x + 3$?", "o": ["$(2, -1)$", "$(2, 1)$", "$(-2, -1)$", "$(1, 0)$"], "a": 0 },
+            { "t": "num", "q": "Find the maximum value of $y = -x^2 + 2x + 3$.", "a": "4" },
+            { "t": "num", "q": "The lines $y = x + 1$ and $y = 2x - 1$ meet at a point. Find its $x$-coordinate.", "a": "2" },
+            { "t": "num", "q": "Find the equation of the axis of symmetry of $y = x^2 - 6x + 5$ by giving the value of $x$.", "a": "3" },
+            { "t": "num", "q": "Find the $y$-intercept of $y = x^2 + 5x - 6$.", "a": "-6" },
+            { "t": "tf", "q": "The graph of $y = x^2 - 2x - 3$ passes through $(-1, 0)$.", "a": true }
+          ]
+        },
+        {
+          "n": 13,
+          "title": "Equations",
+          "questions": [
+            { "t": "num", "q": "Solve $\\frac{x}{2} + \\frac{y}{3} = 4$ and $\\frac{x}{3} - \\frac{y}{3} = 1$. Find $x$.", "a": "6" },
+            { "t": "multi", "q": "Which values satisfy $x^2 - 7x + 12 = 0$?", "o": ["3", "4", "-3", "-4"], "a": [0, 1] },
+            { "t": "multi", "q": "Which values satisfy $x^2 - 4x - 5 = 0$?", "o": ["5", "-1", "-5", "1"], "a": [0, 1] },
+            { "t": "multi", "q": "Which values satisfy $2x^2 - 3x - 2 = 0$?", "o": ["2", "$-\\frac{1}{2}$", "-2", "$\\frac{1}{2}$"], "a": [0, 1] },
+            { "t": "num", "q": "Find the value of $b^2 - 4ac$ for $x^2 - 6x + 9 = 0$.", "a": "0" },
+            { "t": "num", "q": "Find the positive solution of $x^2 + x - 12 = 0$.", "a": "3" },
+            { "t": "num", "q": "The product of two consecutive positive integers is 72. Find the smaller one.", "a": "8", "d": "H" }
+          ]
+        },
+        {
+          "n": 14,
+          "title": "Equiangular Triangles",
+          "questions": [
+            { "t": "num", "q": "In triangle $ABC$, $DE \\parallel BC$ with $D$ on $AB$ and $E$ on $AC$. $AD = 4$, $DB = 6$ and $AE = 6$. Find $EC$.", "a": "9" },
+            { "t": "num", "q": "Triangles $ABC$ and $PQR$ are equiangular with $AB = 6$, $PQ = 9$ and $BC = 8$. Find $QR$.", "a": "12" },
+            { "t": "tf", "q": "Equiangular triangles are similar.", "a": true },
+            { "t": "tf", "q": "All squares are similar to each other.", "a": true },
+            { "t": "num", "q": "The sides of two similar triangles are in the ratio 2 : 3. Find the ratio of their areas as a fraction (smaller to larger).", "a": "4/9" },
+            { "t": "num", "q": "In triangle $ABC$, $D$ is on $AB$ with $DE \\parallel BC$. $AD = 3$, $AB = 9$ and $DE = 5$. Find $BC$.", "a": "15" },
+            { "t": "num", "q": "A pole 3 m tall casts a shadow 2 m long. At the same time a tree casts a shadow 10 m long. Find the height of the tree in metres.", "a": "15" }
+          ]
+        },
+        {
+          "n": 15,
+          "title": "Data Representation and Interpretation",
+          "questions": [
+            { "t": "mcq", "q": "The class 10–19 (whole numbers) has class boundaries", "o": ["9.5 – 19.5", "10 – 19", "9 – 20", "10.5 – 19.5"], "a": 0 },
+            { "t": "num", "q": "Frequencies of four classes are 5, 7, 8 and 4. What is the cumulative frequency after the third class?", "a": "20" },
+            { "t": "num", "q": "A cumulative frequency curve has 40 values. At which position (value number) is the lower quartile $Q_1$?", "a": "10" },
+            { "t": "num", "q": "A cumulative frequency curve has 40 values. At which position is the upper quartile $Q_3$?", "a": "30" },
+            { "t": "num", "q": "$Q_1 = 12$ and $Q_3 = 30$. Find the inter-quartile range.", "a": "18" },
+            { "t": "mcq", "q": "A frequency polygon is drawn by joining points plotted at the", "o": ["midpoints of the classes", "lower boundaries of the classes", "upper boundaries of the classes", "class widths"], "a": 0 },
+            { "t": "tf", "q": "In a histogram with equal class widths, the height of each bar is proportional to the frequency.", "a": true }
+          ]
+        },
+        {
+          "n": 16,
+          "title": "Geometric Progressions",
+          "questions": [
+            { "t": "num", "q": "Find the common ratio of 2, 6, 18, 54, …", "a": "3" },
+            { "t": "num", "q": "Find the 10th term of 2, 4, 8, …", "a": "1024" },
+            { "t": "num", "q": "Find the sum of the first 5 terms of 3, 6, 12, …", "a": "93" },
+            { "t": "expr", "q": "Write the $n$th term of 5, 10, 20, 40, …", "a": "5*2^(n-1)" },
+            { "t": "num", "q": "Which term of 3, 6, 12, … is 192?", "a": "7" },
+            { "t": "num", "q": "Find the common ratio of 81, 27, 9, …", "a": "1/3" },
+            { "t": "num", "q": "Find the sum of the first 4 terms of $1, \\frac{1}{2}, \\frac{1}{4}, …$", "a": "15/8", "d": "H" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Part III",
+      "chapters": [
+        {
+          "n": 17,
+          "title": "Pythagoras' Theorem",
+          "questions": [
+            { "t": "mcq", "q": "Which of these is a Pythagorean triple?", "o": ["5, 12, 13", "4, 5, 6", "6, 7, 8", "7, 8, 9"], "a": 0 },
+            { "t": "num", "q": "Find the hypotenuse in cm of a right-angled triangle with legs 9 cm and 12 cm.", "a": "15" },
+            { "t": "num", "q": "Find the length in cm of the diagonal of a rectangle 20 cm by 21 cm.", "a": "29" },
+            { "t": "num", "q": "The hypotenuse of a right-angled triangle is 25 cm and one leg is 7 cm. Find the other leg in cm.", "a": "24" },
+            { "t": "num", "q": "An isosceles triangle has sides 13 cm, 13 cm and 10 cm. Find its height in cm from the apex to the base.", "a": "12" },
+            { "t": "tf", "q": "A triangle with sides 8 cm, 15 cm and 17 cm is right-angled.", "a": true },
+            { "t": "num", "q": "A 13 m ladder leans on a wall with its foot 5 m from the wall. How high up the wall does it reach, in metres?", "a": "12" },
+            { "t": "num", "q": "The diagonals of a rhombus are 16 cm and 12 cm. Find the length of a side in cm.", "a": "10", "d": "H" }
+          ]
+        },
+        {
+          "n": 18,
+          "title": "Trigonometry",
+          "questions": [
+            { "t": "num", "q": "In a right-angled triangle the side opposite $\\theta$ is 3, the adjacent side is 4 and the hypotenuse is 5. Find $\\sin\\theta$.", "a": "3/5" },
+            { "t": "num", "q": "In the same triangle (opposite 3, adjacent 4, hypotenuse 5), find $\\tan\\theta$.", "a": "3/4" },
+            { "t": "num", "q": "What is the value of $\\tan 45°$?", "a": "1" },
+            { "t": "num", "q": "What is the value of $\\sin 30°$?", "a": "1/2" },
+            { "t": "num", "q": "If $\\sin\\theta = \\frac{5}{13}$ for an acute angle $\\theta$, find $\\cos\\theta$.", "a": "12/13" },
+            { "t": "num", "q": "In a right-angled triangle the hypotenuse is 10 cm and one angle is 30°. Find the side opposite that angle in cm.", "a": "5" },
+            { "t": "num", "q": "If $\\tan\\theta = \\frac{3}{4}$ for an acute angle $\\theta$, find $\\sin\\theta$.", "a": "3/5", "d": "H" },
+            { "t": "num", "q": "Find the value of $\\sin^2\\theta + \\cos^2\\theta$.", "a": "1" }
+          ]
+        },
+        {
+          "n": 19,
+          "title": "Matrices",
+          "questions": [
+            { "t": "mcq", "q": "What is the order of the matrix with rows (1, 2, 3) and (4, 5, 6)?", "o": ["$2 \\times 3$", "$3 \\times 2$", "$2 \\times 2$", "$3 \\times 3$"], "a": 0 },
+            { "t": "num", "q": "$A = \\begin{pmatrix}1 & 2\\\\3 & 4\\end{pmatrix}$ and $B = \\begin{pmatrix}5 & 6\\\\7 & 8\\end{pmatrix}$. What is the element in row 1, column 2 of $A + B$?", "a": "8" },
+            { "t": "num", "q": "What is the element in row 1, column 2 of $2\\begin{pmatrix}1 & 3\\\\0 & -2\\end{pmatrix}$?", "a": "6" },
+            { "t": "num", "q": "$A = \\begin{pmatrix}1 & 2\\\\3 & 4\\end{pmatrix}$ and $B = \\begin{pmatrix}5 & 6\\\\7 & 8\\end{pmatrix}$. What is the element in row 2, column 1 of $AB$?", "a": "43" },
+            { "t": "mcq", "q": "$A$ is a $2 \\times 3$ matrix and $B$ is a $3 \\times 4$ matrix. What is the order of $AB$?", "o": ["$2 \\times 4$", "$3 \\times 3$", "$4 \\times 2$", "$2 \\times 3$"], "a": 0 },
+            { "t": "tf", "q": "Two $2 \\times 3$ matrices can be multiplied together.", "a": false },
+            { "t": "num", "q": "Find the product $\\begin{pmatrix}2 & 3\\end{pmatrix}\\begin{pmatrix}4\\\\5\\end{pmatrix}$.", "a": "23" },
+            { "t": "num", "q": "$A = \\begin{pmatrix}2 & 1\\\\0 & 3\\end{pmatrix}$ and $B = \\begin{pmatrix}1 & 0\\\\4 & 2\\end{pmatrix}$. What is the element in row 1, column 1 of $AB$?", "a": "6", "d": "H" }
+          ]
+        },
+        {
+          "n": 20,
+          "title": "Inequalities",
+          "questions": [
+            { "t": "mcq", "q": "Solve $3x + 2 > x + 8$.", "o": ["$x > 3$", "$x < 3$", "$x > 5$", "$x > 1$"], "a": 0 },
+            { "t": "mcq", "q": "Solve $5x - 3 \\leq 2x + 9$.", "o": ["$x \\leq 4$", "$x \\geq 4$", "$x \\leq 2$", "$x \\leq 12$"], "a": 0 },
+            { "t": "num", "q": "What is the largest integer that satisfies $4x - 7 < 2x + 5$?", "a": "5" },
+            { "t": "num", "q": "What is the smallest integer that satisfies $3x + 1 \\geq x + 10$?", "a": "5" },
+            { "t": "num", "q": "A taxi charges Rs. 100 plus Rs. 50 per km. What is the greatest whole number of km that can be travelled with Rs. 600?", "a": "10" },
+            { "t": "num", "q": "How many integers satisfy both $2x - 1 < 9$ and $x + 3 \\geq 0$?", "a": "8", "d": "H" },
+            { "t": "mcq", "q": "Solve $-2x + 4 > 10$.", "o": ["$x < -3$", "$x > -3$", "$x < 3$", "$x > 3$"], "a": 0 }
+          ]
+        },
+        {
+          "n": 21,
+          "title": "Cyclic Quadrilaterals",
+          "questions": [
+            { "t": "tf", "q": "The opposite angles of a cyclic quadrilateral are supplementary.", "a": true },
+            { "t": "num", "q": "In cyclic quadrilateral $ABCD$, $\\hat{A} = 110°$. Find $\\hat{C}$ in degrees.", "a": "70" },
+            { "t": "num", "q": "In cyclic quadrilateral $ABCD$, $AB$ is produced to $E$ and $\\hat{CBE} = 82°$. Find $\\hat{ADC}$ in degrees.", "a": "82" },
+            { "t": "num", "q": "In cyclic quadrilateral $ABCD$, $\\hat{B} = 95°$. Find $\\hat{D}$ in degrees.", "a": "85" },
+            { "t": "tf", "q": "A quadrilateral in which the opposite angles add up to 180° is cyclic.", "a": true },
+            { "t": "num", "q": "In cyclic quadrilateral $ABCD$, $\\hat{ABC} = 2x°$ and $\\hat{ADC} = (x + 60)°$. Find $x$.", "a": "40", "d": "H" },
+            { "t": "tf", "q": "Every rectangle is a cyclic quadrilateral.", "a": true },
+            { "t": "tf", "q": "A parallelogram that is not a rectangle is a cyclic quadrilateral.", "a": false }
+          ]
+        },
+        {
+          "n": 22,
+          "title": "Tangents",
+          "questions": [
+            { "t": "tf", "q": "A tangent to a circle is perpendicular to the radius drawn to the point of contact.", "a": true },
+            { "t": "num", "q": "Tangents $PA$ and $PB$ are drawn from an external point $P$ to a circle. If $PA = 12$ cm, find $PB$ in cm.", "a": "12" },
+            { "t": "num", "q": "$O$ is the centre of a circle of radius 5 cm and $OP = 13$ cm where $P$ is outside the circle. Find the length in cm of the tangent from $P$.", "a": "12" },
+            { "t": "num", "q": "The angle between a tangent and a chord is 40°. Find the angle in the alternate segment in degrees.", "a": "40" },
+            { "t": "num", "q": "Tangents $PA$ and $PB$ from $P$ touch a circle with centre $O$ at $A$ and $B$. If $\\hat{APB} = 50°$, find $\\hat{AOB}$ in degrees.", "a": "130" },
+            { "t": "num", "q": "$PT$ is a tangent from $P$ to a circle with centre $O$. $PT = 15$ cm and $OP = 17$ cm. Find the radius in cm.", "a": "8", "d": "H" },
+            { "t": "tf", "q": "A tangent touches a circle at exactly one point.", "a": true, "d": "E" }
+          ]
+        },
+        {
+          "n": 23,
+          "title": "Constructions",
+          "questions": [
+            { "t": "mcq", "q": "Which point of a triangle is equidistant from all three vertices?", "o": ["The circumcentre", "The incentre", "The centroid of the sides", "The foot of an altitude"], "a": 0 },
+            { "t": "mcq", "q": "Which point of a triangle is equidistant from all three sides?", "o": ["The incentre", "The circumcentre", "A vertex", "The midpoint of a side"], "a": 0 },
+            { "t": "tf", "q": "The circumcentre is found where the perpendicular bisectors of the sides meet.", "a": true },
+            { "t": "tf", "q": "The incentre is found where the bisectors of the angles meet.", "a": true },
+            { "t": "num", "q": "By bisecting a right angle, you construct an angle of how many degrees?", "a": "45" },
+            { "t": "tf", "q": "A tangent can be constructed at a point on a circle by drawing a line through the point perpendicular to the radius.", "a": true },
+            { "t": "num", "q": "By bisecting a 60° angle and then bisecting the result, you construct an angle of how many degrees?", "a": "15" }
+          ]
+        },
+        {
+          "n": 24,
+          "title": "Sets",
+          "questions": [
+            { "t": "num", "q": "$n(A) = 20$, $n(B) = 15$, $n(C) = 10$, $n(A \\cap B) = 5$, $n(B \\cap C) = 3$, $n(A \\cap C) = 4$ and $n(A \\cap B \\cap C) = 2$. Find $n(A \\cup B \\cup C)$.", "a": "35" },
+            { "t": "num", "q": "$n(\\varepsilon) = 60$ and $n(A \\cup B \\cup C) = 45$. Find the number of elements in none of the three sets.", "a": "15" },
+            { "t": "num", "q": "$n(A) = 20$, $n(A \\cap B) = 5$, $n(A \\cap C) = 4$ and $n(A \\cap B \\cap C) = 2$. Find the number of elements in $A$ only.", "a": "13" },
+            { "t": "num", "q": "$n(A \\cap B) = 5$ and $n(A \\cap B \\cap C) = 2$. Find the number of elements in $A \\cap B$ but not in $C$.", "a": "3" },
+            { "t": "mcq", "q": "Which expression describes the region in $A$ and $B$ but not in $C$?", "o": ["$A \\cap B \\cap C'$", "$A \\cup B \\cup C'$", "$A' \\cap B \\cap C$", "$A \\cap B' \\cap C'$"], "a": 0 },
+            { "t": "num", "q": "In a class, 22 study maths, 18 science and 14 English. 8 study maths and science, 6 science and English, 5 maths and English, and 3 study all three. How many study at least one of the three?", "a": "38", "d": "H" }
+          ]
+        },
+        {
+          "n": 25,
+          "title": "Probability",
+          "questions": [
+            { "t": "num", "q": "A coin is tossed and then a die is rolled. Find the probability of a head and a 6.", "a": "1/12" },
+            { "t": "num", "q": "A bag has 4 red and 6 blue balls. Two are drawn without replacement. Find the probability that both are blue.", "a": "1/3" },
+            { "t": "num", "q": "A bag has 4 red and 6 blue balls. Two are drawn with replacement. Find the probability of red first and blue second.", "a": "6/25" },
+            { "t": "num", "q": "A bag has 4 red and 6 blue balls. Two are drawn without replacement. Find the probability of one red and one blue ball (in either order).", "a": "8/15", "d": "H" },
+            { "t": "num", "q": "Two dice are rolled. Find the probability that the sum is less than 4.", "a": "1/12" },
+            { "t": "num", "q": "A coin is tossed 3 times. Find the probability of exactly 2 heads.", "a": "3/8" }
+          ]
+        }
+      ]
+    }
+  ]
+}

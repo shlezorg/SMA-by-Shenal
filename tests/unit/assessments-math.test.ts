@@ -14,6 +14,10 @@ describe("maths answers", () => {
     ["sqrt(x)+1", "√x+1"],
     ["a−b", "-(b-a)"],
     ["3÷4", "0.75"],
+    ["sqrt(y-3)", "(y-3)^0.5"],
+    ["a(x+y)", "ax+ay"],
+    ["3m(2m-3)", "6m^2-9m"],
+    ["2ab(a+2b-3)", "2a^2*b+4a*b^2-6ab"],
   ])("%s is the same as %s", (a, b) => expect(equivalent(a, b)).toBe(true));
 
   it.each([
@@ -30,7 +34,7 @@ describe("maths answers", () => {
     expect(() => numericValue("2x")).toThrow(MathInputError);
   });
 
-  it.each(["import(1)", "x=2", "[1,2]", "foo(2)", '"a"', "x.y", "f(x)=2"])("refuses %s", (bad) => {
+  it.each(["import(1)", "x=2", "[1,2]", "max(1,2)", '"a"', "x.y", "f(x)=2"])("refuses %s", (bad) => {
     expect(() => parseAnswer(bad)).toThrow(MathInputError);
   });
 

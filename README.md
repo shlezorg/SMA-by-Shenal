@@ -8,7 +8,9 @@ parents.
 question bank per course (multiple choice, true/false, number and maths
 expression questions) and build timed or untimed quizzes from it; students
 take them and are marked on the server straight away, with equivalent algebra
-accepted (2(x+3) = 2x+6). Students, teachers and linked parents see results.
+accepted (2(x+3) = 2x+6). Students, teachers and linked parents see results. Admins can import
+ready-made question banks for Grades 6 to 11 (English medium), written to follow the
+government textbooks chapter by chapter, as draft quizzes to review and publish.
 Parents register with their
 child's student code and name; the academy approves each link before the
 parent can follow the child's courses and progress. Administrators manage
@@ -37,6 +39,7 @@ KaTeX · mathjs · Better Auth · Vitest · Playwright. Planned: PayHere, Zoom A
 - [Admin portal](docs/admin-portal.md)
 - [Parent portal](docs/parent-portal.md)
 - [Quizzes and maths marking](docs/assessments.md)
+- [Textbook question banks, Grades 6–11](docs/textbook-question-banks.md)
 - [Architecture decision records](docs/adr/README.md)
 
 ## Quick start

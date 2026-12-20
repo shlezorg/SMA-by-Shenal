@@ -46,6 +46,21 @@ function splitSymbol(name: string): MathNode {
   return parts.slice(1).reduce<MathNode>((acc, p) => new math.OperatorNode("*", "multiply", [acc, new math.SymbolNode(p)]), new math.SymbolNode(parts[0]!));
 }
 
+/**
+ * "a(x+y)" and "3m(2m-3)" mean a·(x+y) and 3m·(2m−3) in school algebra, but
+ * mathjs reads a letter before a bracket as a function call. Turn calls of
+ * short names (1 to 3 letters) that aren't allowed functions back into products.
+ */
+function bracketsAsProducts(node: MathNode): MathNode {
+  return node.transform((n) => {
+    if (n.type !== "FunctionNode") return n;
+    const f = n as unknown as { fn: MathNode & { name?: string }; args: MathNode[] };
+    const name = f.fn.name;
+    if (!name || FUNCTIONS.has(name) || !/^[a-z]{1,3}$/i.test(name) || f.args.length !== 1) return n;
+    return new math.OperatorNode("*", "multiply", [new math.SymbolNode(name), new math.ParenthesisNode(bracketsAsProducts(f.args[0]!))]);
+  });
+}
+
 function check(node: MathNode): void {
   node.traverse((n, _path, parent) => {
     switch (n.type) {
@@ -89,6 +104,7 @@ export function parseAnswer(input: string): MathNode {
   } catch {
     throw new MathInputError("Check the brackets and symbols.");
   }
+  node = bracketsAsProducts(node);
   check(node);
   return node.transform((n, _p, parent) => {
     const isFnName = parent?.type === "FunctionNode" && (parent as unknown as { fn: MathNode }).fn === n;
@@ -148,7 +164,12 @@ function points(vars: string[], count: number): Record<string, number>[] {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-  return Array.from({ length: count }, () => Object.fromEntries(vars.map((v) => [v, Math.round((next() * 6 - 3) * 1000) / 1000 + 0.0137])));
+  // Two thirds of the points are small positive numbers up to 15 so that answers
+  // involving roots or logs (√(y−3), ln x) are defined at enough points; the rest
+  // include negatives.
+  return Array.from({ length: count }, (_, i) =>
+    Object.fromEntries(vars.map((v) => [v, (i % 3 === 0 ? Math.round((next() * 6 - 3) * 1000) / 1000 : Math.round((0.05 + next() * 15) * 1000) / 1000) + 0.0137])),
+  );
 }
 
 /**

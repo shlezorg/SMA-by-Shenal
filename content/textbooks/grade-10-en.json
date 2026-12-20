@@ -1,0 +1,440 @@
+{
+  "id": "grade-10-en",
+  "grade": 10,
+  "medium": "ENGLISH",
+  "title": "Grade 10 Mathematics",
+  "source": "Follows the Grade 10 Mathematics textbook, Parts I and II (Educational Publications Department, Sri Lanka)",
+  "parts": [
+    {
+      "title": "Part I",
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Perimeter",
+          "questions": [
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the perimeter in cm of a sector of radius 14 cm and angle 90°.", "a": "50", "e": "Arc $= \\frac{90}{360} \\times 2 \\times \\frac{22}{7} \\times 14 = 22$ cm; perimeter $= 22 + 14 + 14 = 50$ cm." },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the perimeter in cm of a sector of radius 21 cm and angle 120°.", "a": "86" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the perimeter in cm of a semicircle of radius 7 cm.", "a": "36" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the perimeter in cm of a quadrant (a quarter circle) of radius 28 cm.", "a": "100" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, a sector of radius 14 cm has an arc length of 22 cm. Find the angle of the sector in degrees.", "a": "90", "d": "H" },
+            { "t": "num", "q": "Using $\\pi = 3.14$, find the perimeter in cm of a quadrant of radius 10 cm.", "a": "35.7" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the perimeter in cm of a sector of radius 21 cm and angle 60°.", "a": "64" }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Square Root",
+          "questions": [
+            { "t": "mcq", "q": "Between which two consecutive whole numbers does $\\sqrt{40}$ lie?", "o": ["6 and 7", "5 and 6", "7 and 8", "4 and 5"], "a": 0, "e": "$6^2 = 36 < 40 < 49 = 7^2$." },
+            { "t": "mcq", "q": "Between which two consecutive whole numbers does $\\sqrt{90}$ lie?", "o": ["9 and 10", "8 and 9", "10 and 11", "7 and 8"], "a": 0 },
+            { "t": "num", "q": "Find $\\sqrt{6.25}$.", "a": "2.5" },
+            { "t": "num", "q": "Find $\\sqrt{0.49}$.", "a": "0.7" },
+            { "t": "num", "q": "Find $\\sqrt{50}$ correct to 1 decimal place.", "a": "7.1" },
+            { "t": "num", "q": "Find $\\sqrt{15}$ correct to 2 decimal places.", "a": "3.87" },
+            { "t": "num", "q": "Find $\\sqrt{200}$ correct to 1 decimal place.", "a": "14.1", "d": "H" }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Fractions",
+          "questions": [
+            { "t": "num", "q": "A man spends $\\frac{2}{5}$ of his money on rent and $\\frac{1}{3}$ of the rest on food. What fraction of his money is left?", "a": "2/5" },
+            { "t": "num", "q": "A tank is $\\frac{3}{4}$ full. After $\\frac{1}{3}$ of the water in it is used, what fraction of the tank is full?", "a": "1/2" },
+            { "t": "num", "q": "One pipe fills a tank in 4 hours and another in 6 hours. What fraction of the tank do both pipes fill together in 1 hour?", "a": "5/12" },
+            { "t": "num", "q": "Of Rs. 2 400, $\\frac{1}{4}$ is given to charity and $\\frac{2}{3}$ of the rest is saved. How many rupees are saved?", "a": "1200" },
+            { "t": "num", "q": "Find $3\\frac{1}{2} \\div \\frac{7}{8}$.", "a": "4" },
+            { "t": "num", "q": "A ribbon $9\\frac{3}{4}$ m long is cut into pieces each $\\frac{3}{4}$ m long. How many pieces are there?", "a": "13" },
+            { "t": "num", "q": "Nimal read $\\frac{3}{8}$ of a book on Monday and $\\frac{2}{5}$ of the remainder on Tuesday. What fraction of the book is still unread?", "a": "3/8", "d": "H" }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Binomial Expressions",
+          "questions": [
+            { "t": "expr", "q": "Expand $(2x + 1)(x + 4)$.", "a": "2x^2+9x+4" },
+            { "t": "expr", "q": "Expand $(3x - 2)(2x + 5)$.", "a": "6x^2+11x-10" },
+            { "t": "expr", "q": "Expand $(x + 4)^2$.", "a": "x^2+8x+16" },
+            { "t": "expr", "q": "Expand $(2a - 3)^2$.", "a": "4a^2-12a+9" },
+            { "t": "expr", "q": "Expand $(3x + 2y)^2$.", "a": "9x^2+12x*y+4y^2" },
+            { "t": "expr", "q": "Expand $(2x - 1)(2x + 1)$.", "a": "4x^2-1" },
+            { "t": "num", "q": "Use $(100 + 1)^2$ to find the value of $101^2$.", "a": "10201", "d": "E" }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Congruence of Triangles",
+          "questions": [
+            { "t": "mcq", "q": "Which of these is NOT a sufficient condition for two triangles to be congruent?", "o": ["Three angles equal (AAA)", "Three sides equal (SSS)", "Two sides and the included angle equal (SAS)", "Right angle, hypotenuse and a side equal (RHS)"], "a": 0 },
+            { "t": "mcq", "q": "In triangles $ABC$ and $PQR$, $AB = PQ$, $BC = QR$ and $\\hat{B} = \\hat{Q}$. The triangles are congruent by", "o": ["SAS", "SSS", "ASA", "RHS"], "a": 0 },
+            { "t": "mcq", "q": "In triangles $ABC$ and $PQR$, $AB = PQ$, $\\hat{A} = \\hat{P}$ and $\\hat{B} = \\hat{Q}$. The triangles are congruent by", "o": ["ASA", "SAS", "SSS", "RHS"], "a": 0 },
+            { "t": "tf", "q": "Congruent figures have the same shape and the same size.", "a": true, "d": "E" },
+            { "t": "tf", "q": "Two right-angled triangles with equal hypotenuses and one pair of equal sides are congruent.", "a": true },
+            { "t": "tf", "q": "Two sides and a non-included angle (SSA) is always enough to show two triangles are congruent.", "a": false },
+            { "t": "num", "q": "Triangle $ABC$ is congruent to triangle $PQR$ with $A \\to P$, $B \\to Q$, $C \\to R$. If $AB = 7$ cm, find $PQ$ in cm.", "a": "7" }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Area",
+          "questions": [
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the area in cm² of a sector of radius 14 cm and angle 90°.", "a": "154" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the area in cm² of a sector of radius 21 cm and angle 120°.", "a": "462" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the area in cm² of a sector of radius 28 cm and angle 45°.", "a": "308" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the area in cm² of a semicircle of radius 7 cm.", "a": "77" },
+            { "t": "num", "q": "A quarter circle of radius 14 cm is cut from a square of side 14 cm. Taking $\\pi = \\frac{22}{7}$, find the area in cm² of the part of the square that remains.", "a": "42" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the area in cm² of a sector of radius 21 cm and angle 60°.", "a": "231" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, a sector of radius 14 cm has area 154 cm². Find its angle in degrees.", "a": "90", "d": "H" }
+          ]
+        },
+        {
+          "n": 7,
+          "title": "Factors of Quadratic Expressions",
+          "questions": [
+            { "t": "expr", "q": "Factorise $x^2 + 9x + 20$.", "a": "(x+4)(x+5)" },
+            { "t": "expr", "q": "Factorise $x^2 - x - 12$.", "a": "(x-4)(x+3)" },
+            { "t": "expr", "q": "Factorise $x^2 - 8x + 15$.", "a": "(x-3)(x-5)" },
+            { "t": "expr", "q": "Factorise $2x^2 + 7x + 3$.", "a": "(2x+1)(x+3)" },
+            { "t": "expr", "q": "Factorise $3x^2 - 10x + 8$.", "a": "(3x-4)(x-2)" },
+            { "t": "expr", "q": "Factorise $4x^2 - 25$.", "a": "(2x-5)(2x+5)" },
+            { "t": "expr", "q": "Factorise $9a^2 - 16b^2$.", "a": "(3a-4b)(3a+4b)" },
+            { "t": "expr", "q": "Factorise $x^2 - 6x + 9$.", "a": "(x-3)^2" }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Triangles I",
+          "questions": [
+            { "t": "num", "q": "In triangle $ABC$, $\\hat{A} = 50°$ and $\\hat{B} = 60°$. $BC$ is extended to $D$. Find $\\hat{ACD}$ in degrees.", "a": "110" },
+            { "t": "num", "q": "An exterior angle of a triangle is 125° and one interior opposite angle is 70°. Find the other interior opposite angle in degrees.", "a": "55" },
+            { "t": "num", "q": "In triangle $ABC$, $AB = AC$ and $\\hat{A} = 80°$. $BC$ is extended to $D$. Find $\\hat{ACD}$ in degrees.", "a": "130" },
+            { "t": "num", "q": "The bisectors of $\\hat{B}$ and $\\hat{C}$ of triangle $ABC$ meet at $I$. If $\\hat{A} = 70°$, find $\\hat{BIC}$ in degrees.", "a": "125", "d": "H", "e": "$\\hat{BIC} = 180° - \\frac{1}{2}(\\hat{B} + \\hat{C}) = 180° - \\frac{1}{2}(110°) = 125°$." },
+            { "t": "num", "q": "The two interior opposite angles of an exterior angle of 110° are $x$ and $x + 30°$. Find $x$ in degrees.", "a": "40" },
+            { "t": "num", "q": "The angles of a triangle are $3x$, $4x$ and $5x$. Find the smallest angle in degrees.", "a": "45" },
+            { "t": "tf", "q": "An exterior angle of a triangle is greater than either of its interior opposite angles.", "a": true }
+          ]
+        },
+        {
+          "n": 9,
+          "title": "Triangles II",
+          "questions": [
+            { "t": "num", "q": "In triangle $ABC$, $AB = AC$ and $\\hat{B} = 65°$. Find $\\hat{A}$ in degrees.", "a": "50" },
+            { "t": "num", "q": "In triangle $ABC$, $AB = AC$ and $\\hat{A} = 36°$. Find $\\hat{B}$ in degrees.", "a": "72" },
+            { "t": "tf", "q": "If two angles of a triangle are equal, the sides opposite them are equal.", "a": true },
+            { "t": "num", "q": "In triangle $PQR$, $\\hat{Q} = \\hat{R} = 50°$ and $PQ = 8$ cm. Find $PR$ in cm.", "a": "8" },
+            { "t": "num", "q": "In triangle $ABC$, $AB = AC$ and $D$ is the midpoint of $BC$. If $\\hat{BAD} = 25°$, find $\\hat{BAC}$ in degrees.", "a": "50" },
+            { "t": "num", "q": "In triangle $ABC$, $AB = AC$ and $D$ is the midpoint of $BC$. Find $\\hat{ADB}$ in degrees.", "a": "90", "d": "H" },
+            { "t": "tf", "q": "The angles opposite the equal sides of an isosceles triangle are equal.", "a": true, "d": "E" }
+          ]
+        },
+        {
+          "n": 10,
+          "title": "Inverse Proportions",
+          "questions": [
+            { "t": "num", "q": "6 workers finish a job in 12 days. How many days will 9 workers take?", "a": "8" },
+            { "t": "num", "q": "4 pipes fill a tank in 15 hours. How many hours will 6 pipes take?", "a": "10" },
+            { "t": "num", "q": "A car takes 5 hours at 60 km/h. How many hours does it take at 75 km/h?", "a": "4" },
+            { "t": "num", "q": "$y$ is inversely proportional to $x$, and $y = 12$ when $x = 5$. Find $y$ when $x = 15$.", "a": "4" },
+            { "t": "num", "q": "15 men build a wall in 8 days. How many men are needed to build it in 5 days?", "a": "24" },
+            { "t": "num", "q": "Food for 30 students lasts 20 days. After 10 days, 10 more students join. For how many more days does the food last?", "a": "7.5", "d": "H" },
+            { "t": "tf", "q": "If two quantities are inversely proportional, their product is constant.", "a": true }
+          ]
+        },
+        {
+          "n": 11,
+          "title": "Data Representation",
+          "questions": [
+            { "t": "num", "q": "In a survey of 240 students, 60 chose cricket. What angle in degrees represents cricket on a pie chart?", "a": "90" },
+            { "t": "num", "q": "On a pie chart for 80 students, the sector for football is 135°. How many students chose football?", "a": "30" },
+            { "t": "num", "q": "Sector angles of a pie chart are 120°, 90°, 100° and $x$. Find $x$ in degrees.", "a": "50" },
+            { "t": "num", "q": "Total expenditure is Rs. 48 000. The sector for rent is 150°. How many rupees were spent on rent?", "a": "20000" },
+            { "t": "num", "q": "What percentage of the total does a sector of 72° represent?", "a": "20" },
+            { "t": "num", "q": "A pie chart shows 360 students. How many degrees represent each student?", "a": "1" },
+            { "t": "num", "q": "On a pie chart for 45 students, a sector of 120° shows those who walk to school. How many walk?", "a": "15" }
+          ]
+        },
+        {
+          "n": 12,
+          "title": "Least Common Multiple of Algebraic Expressions",
+          "questions": [
+            { "t": "expr", "q": "Find the LCM of $2a$ and $3a^2$.", "a": "6a^2" },
+            { "t": "expr", "q": "Find the LCM of $4x^2 y$ and $6xy^2$.", "a": "12x^2*y^2" },
+            { "t": "expr", "q": "Find the LCM of $(x + 1)$ and $(x - 1)$.", "a": "(x+1)(x-1)" },
+            { "t": "expr", "q": "Find the LCM of $x^2 - 1$ and $x + 1$.", "a": "(x-1)(x+1)" },
+            { "t": "expr", "q": "Find the LCM of $3x + 6$ and $x^2 - 4$.", "a": "3(x+2)(x-2)" },
+            { "t": "expr", "q": "Find the LCM of $x^2 - 4$ and $x^2 + 3x + 2$.", "a": "(x-2)(x+2)(x+1)", "d": "H" },
+            { "t": "expr", "q": "Find the LCM of $5ab$, $10a^2b^2$ and $15b$.", "a": "30a^2*b^2" }
+          ]
+        },
+        {
+          "n": 13,
+          "title": "Algebraic Fractions",
+          "questions": [
+            { "t": "expr", "q": "Simplify $\\frac{1}{x} + \\frac{1}{y}$.", "a": "(x+y)/(x*y)" },
+            { "t": "expr", "q": "Simplify $\\frac{3}{2a} + \\frac{5}{3a}$.", "a": "19/(6a)" },
+            { "t": "expr", "q": "Simplify $\\frac{1}{2x} - \\frac{1}{3x}$.", "a": "1/(6x)" },
+            { "t": "expr", "q": "Simplify $\\frac{1}{x - 1} + \\frac{1}{x + 1}$.", "a": "2x/((x-1)(x+1))" },
+            { "t": "expr", "q": "Simplify $\\frac{2}{x + 2} - \\frac{1}{x - 2}$.", "a": "(x-6)/((x+2)(x-2))" },
+            { "t": "expr", "q": "Simplify $\\frac{3}{x + 1} + \\frac{2}{x^2 - 1}$.", "a": "(3x-1)/((x-1)(x+1))", "d": "H" },
+            { "t": "expr", "q": "Simplify $\\frac{a}{b} - \\frac{b}{a}$.", "a": "(a^2-b^2)/(a*b)" }
+          ]
+        },
+        {
+          "n": 14,
+          "title": "Percentages",
+          "questions": [
+            { "t": "num", "q": "Find the simple interest in rupees on Rs. 20 000 at 8% per annum for 3 years.", "a": "4800" },
+            { "t": "num", "q": "Find the total amount in rupees when Rs. 5 000 is invested at 6% simple interest per annum for 2 years.", "a": "5600" },
+            { "t": "num", "q": "Rs. 10 000 earns Rs. 1 500 simple interest at 5% per annum. For how many years was it invested?", "a": "3" },
+            { "t": "num", "q": "Rs. 12 000 earns Rs. 2 160 simple interest in 3 years. Find the rate of interest per annum (%).", "a": "6" },
+            { "t": "num", "q": "A tax of 15% is added to a price of Rs. 2 000. Find the price with tax, in rupees.", "a": "2300" },
+            { "t": "num", "q": "Rates are charged at 6% of the annual value Rs. 80 000 each year. How many rupees are paid per quarter (three months)?", "a": "1200", "d": "H" },
+            { "t": "num", "q": "The first Rs. 100 000 of an income is tax-free and the rest is taxed at 10%. Find the tax in rupees on an income of Rs. 340 000.", "a": "24000" }
+          ]
+        },
+        {
+          "n": 15,
+          "title": "Equations",
+          "questions": [
+            { "t": "num", "q": "Solve $\\frac{x}{2} - \\frac{x}{3} = 1$.", "a": "6" },
+            { "t": "num", "q": "Solve $\\frac{6}{x + 2} = 2$.", "a": "1" },
+            { "t": "num", "q": "Solve $3x + 2y = 16$ and $x - y = 2$. Find $x$.", "a": "4" },
+            { "t": "num", "q": "Solve $2x + y = 7$ and $x + 3y = 11$. Find $y$.", "a": "3" },
+            { "t": "multi", "q": "Which values of $x$ satisfy $x^2 - 5x + 6 = 0$?", "o": ["2", "3", "-2", "-3"], "a": [0, 1] },
+            { "t": "multi", "q": "Which values of $x$ satisfy $x^2 = 9x$?", "o": ["0", "9", "3", "-9"], "a": [0, 1] },
+            { "t": "num", "q": "The sum of two numbers is 20 and their difference is 6. Find the larger number.", "a": "13" },
+            { "t": "multi", "q": "Which values of $x$ satisfy $x^2 - 49 = 0$?", "o": ["7", "-7", "49", "0"], "a": [0, 1] }
+          ]
+        },
+        {
+          "n": 16,
+          "title": "Parallelograms I",
+          "questions": [
+            { "t": "tf", "q": "The opposite angles of a parallelogram are equal.", "a": true, "d": "E" },
+            { "t": "num", "q": "In parallelogram $ABCD$, $\\hat{A} = 70°$. Find $\\hat{B}$ in degrees.", "a": "110" },
+            { "t": "tf", "q": "The diagonals of a parallelogram bisect each other.", "a": true },
+            { "t": "num", "q": "In parallelogram $ABCD$, $AB = 8$ cm and the perimeter is 30 cm. Find $BC$ in cm.", "a": "7" },
+            { "t": "num", "q": "The diagonals $AC = 10$ cm and $BD = 8$ cm of a parallelogram meet at $O$. Find $OC$ in cm.", "a": "5" },
+            { "t": "num", "q": "In parallelogram $ABCD$, $\\hat{A} = (2x + 10)°$ and $\\hat{C} = (3x - 20)°$. Find $x$.", "a": "30", "d": "H" },
+            { "t": "tf", "q": "The diagonals of every parallelogram are equal in length.", "a": false }
+          ]
+        },
+        {
+          "n": 17,
+          "title": "Parallelograms II",
+          "questions": [
+            { "t": "mcq", "q": "A quadrilateral is a parallelogram if", "o": ["both pairs of opposite sides are equal", "one pair of opposite sides is equal", "its diagonals are equal", "one angle is a right angle"], "a": 0 },
+            { "t": "tf", "q": "A quadrilateral with one pair of opposite sides equal and parallel is a parallelogram.", "a": true },
+            { "t": "tf", "q": "Every quadrilateral with equal diagonals is a parallelogram.", "a": false },
+            { "t": "tf", "q": "A quadrilateral whose diagonals bisect each other is a parallelogram.", "a": true },
+            { "t": "num", "q": "In quadrilateral $ABCD$, $\\hat{A} = \\hat{C} = 80°$ and $\\hat{B} = \\hat{D}$. Find $\\hat{B}$ in degrees.", "a": "100" },
+            { "t": "tf", "q": "Every rhombus is a parallelogram.", "a": true, "d": "E" },
+            { "t": "tf", "q": "Joining the midpoints of the sides of any quadrilateral in order gives a parallelogram.", "a": true, "d": "H" }
+          ]
+        },
+        {
+          "n": 18,
+          "title": "Sets",
+          "questions": [
+            { "t": "num", "q": "$n(A) = 12$, $n(B) = 9$ and $n(A \\cap B) = 4$. Find $n(A \\cup B)$.", "a": "17" },
+            { "t": "num", "q": "$n(A \\cup B) = 30$, $n(A) = 18$ and $n(B) = 20$. Find $n(A \\cap B)$.", "a": "8" },
+            { "t": "num", "q": "Of 40 students, 25 like cricket, 20 like football and 5 like neither. How many like both?", "a": "10" },
+            { "t": "num", "q": "In the same group of 40 (25 cricket, 20 football, 5 neither), how many like cricket only?", "a": "15" },
+            { "t": "num", "q": "$n(\\varepsilon) = 50$, $n(A) = 28$, $n(B) = 20$ and $n(A \\cup B) = 40$. Find $n((A \\cup B)')$.", "a": "10" },
+            { "t": "num", "q": "$A = \\{x : x$ is a prime number less than 12$\\}$. Find $n(A)$.", "a": "5" },
+            { "t": "num", "q": "$A \\subset B$, $n(B) = 15$ and $n(A) = 9$. Find $n(A \\cup B)$.", "a": "15" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Part II",
+      "chapters": [
+        {
+          "n": 19,
+          "title": "Logarithms I",
+          "questions": [
+            { "t": "num", "q": "Find $\\log_{10} 1000$.", "a": "3", "d": "E" },
+            { "t": "num", "q": "$2^5 = 32$. Write the value of $\\log_2 32$.", "a": "5" },
+            { "t": "num", "q": "Find $\\log_3 81$.", "a": "4" },
+            { "t": "num", "q": "Find $\\log_{10} 0.01$.", "a": "-2" },
+            { "t": "num", "q": "Find $x$ if $\\log_2 x = 6$.", "a": "64" },
+            { "t": "num", "q": "Find the value of $\\log_{10} 2 + \\log_{10} 5$.", "a": "1", "e": "$\\log 2 + \\log 5 = \\log 10 = 1$." },
+            { "t": "num", "q": "Simplify $\\log_{10} 8 + \\log_{10} 125$.", "a": "3", "d": "H" },
+            { "t": "mcq", "q": "What is the value of $\\log_a 1$ (for any base $a > 0$, $a \\neq 1$)?", "o": ["0", "1", "$a$", "$-1$"], "a": 0 }
+          ]
+        },
+        {
+          "n": 20,
+          "title": "Logarithms II",
+          "questions": [
+            { "t": "num", "q": "Given $\\log 2 = 0.3010$ and $\\log 3 = 0.4771$, find $\\log 6$.", "a": "0.7781" },
+            { "t": "num", "q": "Given $\\log 2 = 0.3010$, find $\\log 8$.", "a": "0.903" },
+            { "t": "num", "q": "Given $\\log 2 = 0.3010$ and $\\log 3 = 0.4771$, find $\\log 1.5$.", "a": "0.1761" },
+            { "t": "num", "q": "Given $\\log 2 = 0.3010$ and $\\log 3 = 0.4771$, find $\\log 12$.", "a": "1.0791" },
+            { "t": "num", "q": "Given $\\log 2 = 0.3010$, find $\\log 5$ using $5 = 10 \\div 2$.", "a": "0.699" },
+            { "t": "num", "q": "What is the characteristic of $\\log 450$?", "a": "2" },
+            { "t": "num", "q": "Given $\\log 2 = 0.3010$ and $\\log 3 = 0.4771$, find $\\log 18$.", "a": "1.2552", "d": "H" }
+          ]
+        },
+        {
+          "n": 21,
+          "title": "Graphs",
+          "questions": [
+            { "t": "mcq", "q": "What is the turning point of the graph of $y = x^2 + 3$?", "o": ["$(0, 3)$", "$(3, 0)$", "$(0, -3)$", "$(-3, 0)$"], "a": 0 },
+            { "t": "multi", "q": "At which values of $x$ does the graph of $y = x^2 - 4$ cut the $x$-axis?", "o": ["2", "-2", "4", "0"], "a": [0, 1] },
+            { "t": "num", "q": "Find the value of $y$ when $x = 3$ on the graph of $y = 2x^2$.", "a": "18" },
+            { "t": "num", "q": "Find the gradient of the line through $(1, 2)$ and $(3, 8)$.", "a": "3" },
+            { "t": "num", "q": "Find the gradient of the line through $(-1, 5)$ and $(2, -1)$.", "a": "-2" },
+            { "t": "num", "q": "What is the maximum value of $y = -x^2 + 9$?", "a": "9" },
+            { "t": "num", "q": "The point $(3, k)$ lies on $y = x^2 - 1$. Find $k$.", "a": "8" },
+            { "t": "mcq", "q": "What is the axis of symmetry of $y = x^2 + 2$?", "o": ["the $y$-axis", "the $x$-axis", "the line $y = 2$", "the line $x = 2$"], "a": 0 }
+          ]
+        },
+        {
+          "n": 22,
+          "title": "Rate",
+          "questions": [
+            { "t": "num", "q": "A car travels 150 km in 2.5 hours. Find its average speed in km/h.", "a": "60" },
+            { "t": "num", "q": "A bus travels at 45 km/h for 2 hours 20 minutes. Find the distance in km.", "a": "105" },
+            { "t": "num", "q": "How many minutes does a car take to travel 90 km at 60 km/h?", "a": "90" },
+            { "t": "num", "q": "A man cycles 60 km at 30 km/h and then another 60 km at 60 km/h. Find his average speed for the whole journey in km/h.", "a": "40", "d": "H" },
+            { "t": "num", "q": "A tap fills 12 litres a minute. How many minutes does it take to fill a 300 litre tank?", "a": "25" },
+            { "t": "num", "q": "Convert 72 km/h to metres per second.", "a": "20" },
+            { "t": "num", "q": "Water flows into a tank at 30 litres per minute. How many minutes will it take to put in 1.8 m³?", "a": "60" }
+          ]
+        },
+        {
+          "n": 23,
+          "title": "Formulae",
+          "questions": [
+            { "t": "expr", "q": "Make $x$ the subject of $y = x^2 + 3$ (take $x > 0$).", "a": "sqrt(y-3)" },
+            { "t": "expr", "q": "Make $s$ the subject of $v^2 = u^2 + 2as$.", "a": "(v^2-u^2)/(2a)" },
+            { "t": "expr", "q": "Make $r$ the subject of $A = \\pi r^2$ (take $r > 0$).", "a": "sqrt(A/pi)" },
+            { "t": "expr", "q": "Make $l$ the subject of $T = 2\\pi\\sqrt{\\frac{l}{g}}$.", "a": "g*T^2/(4*pi^2)", "d": "H" },
+            { "t": "num", "q": "Using $v^2 = u^2 + 2as$, find $v$ (positive) when $u = 3$, $a = 2$ and $s = 4$.", "a": "5" },
+            { "t": "num", "q": "Using $E = \\frac{1}{2}mv^2$, find $E$ when $m = 4$ and $v = 3$.", "a": "18" },
+            { "t": "expr", "q": "Make $a$ the subject of $s = ut + \\frac{1}{2}at^2$.", "a": "2(s-u*t)/t^2", "d": "H" }
+          ]
+        },
+        {
+          "n": 24,
+          "title": "Arithmetic Progressions",
+          "questions": [
+            { "t": "num", "q": "Find the 10th term of the arithmetic progression 3, 7, 11, …", "a": "39" },
+            { "t": "num", "q": "Find the common difference of 20, 17, 14, …", "a": "-3" },
+            { "t": "num", "q": "Find the sum of the first 10 terms of 2, 5, 8, …", "a": "155" },
+            { "t": "expr", "q": "Write the $n$th term of 5, 9, 13, …", "a": "4n+1" },
+            { "t": "num", "q": "Which term of 7, 12, 17, … is 102?", "a": "20" },
+            { "t": "num", "q": "Find the sum of the first 20 natural numbers.", "a": "210" },
+            { "t": "num", "q": "The 4th term of an AP is 14 and the 9th term is 29. Find the common difference.", "a": "3", "d": "H" },
+            { "t": "tf", "q": "100 is a term of the progression 4, 10, 16, …", "a": true, "d": "H", "e": "$4 + 6(n - 1) = 100$ gives $n = 17$." }
+          ]
+        },
+        {
+          "n": 25,
+          "title": "Algebraic Inequalities",
+          "questions": [
+            { "t": "mcq", "q": "Solve $3x - 5 < 7$.", "o": ["$x < 4$", "$x > 4$", "$x < 2$", "$x < \\frac{2}{3}$"], "a": 0 },
+            { "t": "mcq", "q": "Solve $5 - 2x \\geq 1$.", "o": ["$x \\leq 2$", "$x \\geq 2$", "$x \\leq 3$", "$x \\geq -2$"], "a": 0 },
+            { "t": "num", "q": "How many integers satisfy $-3 \\leq x < 2$?", "a": "5" },
+            { "t": "mcq", "q": "Which point satisfies $y > 2x$?", "o": ["$(1, 3)$", "$(2, 1)$", "$(3, 2)$", "$(2, 4)$"], "a": 0 },
+            { "t": "num", "q": "What is the largest integer that satisfies $2x + 3 < 15$?", "a": "5" },
+            { "t": "mcq", "q": "Solve $\\frac{x + 1}{2} > 3$.", "o": ["$x > 5$", "$x > 2$", "$x < 5$", "$x > 7$"], "a": 0 },
+            { "t": "mcq", "q": "Solve $-\\frac{x}{3} \\leq 2$.", "o": ["$x \\geq -6$", "$x \\leq -6$", "$x \\geq 6$", "$x \\leq 6$"], "a": 0, "d": "H" }
+          ]
+        },
+        {
+          "n": 26,
+          "title": "Frequency Distributions",
+          "questions": [
+            { "t": "num", "q": "Classes 0–10 (frequency 2), 10–20 (5) and 20–30 (3). Find the mean using the class midpoints.", "a": "16" },
+            { "t": "num", "q": "What is the midpoint of the class 20–30?", "a": "25", "d": "E" },
+            { "t": "num", "q": "Classes 10–20 (frequency 4), 20–30 (6) and 30–40 (10). Find the mean using the class midpoints.", "a": "28" },
+            { "t": "num", "q": "Classes 0–4 (frequency 3), 5–9 (4) and 10–14 (3). Find the mean using the class midpoints (use 2, 7 and 12).", "a": "7" },
+            { "t": "mcq", "q": "Classes 10–20 (4), 20–30 (6) and 30–40 (10). Which is the modal class?", "o": ["30–40", "20–30", "10–20"], "a": 0 },
+            { "t": "num", "q": "What is the total frequency in the table 10–20 (4), 20–30 (6), 30–40 (10)?", "a": "20" },
+            { "t": "num", "q": "Classes 0–10 (3), 10–20 (7), 20–30 (10). Find the mean using the class midpoints.", "a": "18.5", "d": "H" }
+          ]
+        },
+        {
+          "n": 27,
+          "title": "Chords of a Circle",
+          "questions": [
+            { "t": "num", "q": "A chord $AB$ of length 16 cm is in a circle of radius 10 cm. Find the distance in cm from the centre to the chord.", "a": "6" },
+            { "t": "num", "q": "A chord of length 10 cm is 12 cm from the centre of a circle. Find the radius in cm.", "a": "13" },
+            { "t": "num", "q": "A circle has radius 17 cm and a chord 30 cm long. Find the distance in cm from the centre to the chord.", "a": "8" },
+            { "t": "tf", "q": "The perpendicular drawn from the centre of a circle to a chord bisects the chord.", "a": true },
+            { "t": "tf", "q": "The line joining the midpoint of a chord to the centre is perpendicular to the chord.", "a": true },
+            { "t": "tf", "q": "Equal chords of a circle are equally distant from the centre.", "a": true },
+            { "t": "num", "q": "A circle has radius 5 cm and a chord 6 cm long. Find the distance in cm from the centre to the chord.", "a": "4" }
+          ]
+        },
+        {
+          "n": 28,
+          "title": "Constructions",
+          "questions": [
+            { "t": "mcq", "q": "The locus of points equidistant from two parallel lines is", "o": ["a line parallel to both, midway between them", "a circle", "a perpendicular bisector", "a single point"], "a": 0 },
+            { "t": "mcq", "q": "The locus of points 3 cm from a fixed point is", "o": ["a circle of radius 3 cm", "a straight line", "a pair of parallel lines", "a square"], "a": 0, "d": "E" },
+            { "t": "tf", "q": "A triangle can be constructed with sides 3 cm, 4 cm and 9 cm.", "a": false },
+            { "t": "tf", "q": "A triangle can be constructed when two sides and the angle between them are given.", "a": true },
+            { "t": "tf", "q": "A triangle can be constructed when two angles and one side are given.", "a": true },
+            { "t": "tf", "q": "Three angles alone are enough to construct one unique triangle.", "a": false },
+            { "t": "mcq", "q": "Which instruments are needed to construct the perpendicular bisector of a line segment?", "o": ["A straight edge and a pair of compasses", "A protractor only", "A calculator", "A set square only"], "a": 0 }
+          ]
+        },
+        {
+          "n": 29,
+          "title": "Surface Area and Volume",
+          "questions": [
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the volume in cm³ of a cylinder with radius 7 cm and height 10 cm.", "a": "1540" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the curved surface area in cm² of a cylinder with radius 7 cm and height 10 cm.", "a": "440" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the total surface area in cm² of a closed cylinder with radius 7 cm and height 10 cm.", "a": "748" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, a cylinder of radius 14 cm has volume 3 080 cm³. Find its height in cm.", "a": "5" },
+            { "t": "num", "q": "A triangular prism has a cross-section that is a triangle with base 6 cm and height 4 cm. Its length is 10 cm. Find its volume in cm³.", "a": "120" },
+            { "t": "num", "q": "A right-angled triangular prism has end triangle sides 3 cm, 4 cm and 5 cm, and length 10 cm. Find its total surface area in cm².", "a": "132", "d": "H", "e": "Two ends: $2 \\times 6 = 12$; rectangles: $(3 + 4 + 5) \\times 10 = 120$; total 132." },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, how many litres of water does a cylinder with radius 7 cm and height 10 cm hold?", "a": "1.54" }
+          ]
+        },
+        {
+          "n": 30,
+          "title": "Probability",
+          "questions": [
+            { "t": "num", "q": "Two dice are rolled. What is the probability that the sum is 7?", "a": "1/6" },
+            { "t": "num", "q": "Two dice are rolled. What is the probability that the sum is 12?", "a": "1/36" },
+            { "t": "num", "q": "$P(A) = 0.4$, $P(B) = 0.5$ and $P(A \\cap B) = 0.2$. Find $P(A \\cup B)$.", "a": "0.7" },
+            { "t": "num", "q": "A bag has 3 red and 2 blue balls. Two balls are drawn one after the other with replacement. Find the probability that both are red.", "a": "9/25" },
+            { "t": "num", "q": "From the same bag (3 red, 2 blue), two balls are drawn without replacement. Find the probability that both are red.", "a": "3/10" },
+            { "t": "num", "q": "A coin is tossed and a die is rolled. How many outcomes are in the sample space?", "a": "12" },
+            { "t": "num", "q": "A coin is tossed 3 times. Find the probability of getting at least one head.", "a": "7/8", "d": "H" }
+          ]
+        },
+        {
+          "n": 31,
+          "title": "Angles in a Circle",
+          "questions": [
+            { "t": "num", "q": "The angle at the centre of a circle standing on an arc is 100°. Find the angle at the circumference on the same arc in degrees.", "a": "50" },
+            { "t": "num", "q": "What is the angle in a semicircle, in degrees?", "a": "90", "d": "E" },
+            { "t": "num", "q": "In a cyclic quadrilateral $ABCD$, $\\hat{A} = 75°$. Find the opposite angle $\\hat{C}$ in degrees.", "a": "105" },
+            { "t": "tf", "q": "Angles in the same segment of a circle are equal.", "a": true },
+            { "t": "num", "q": "An angle at the circumference is 35°. Find the angle at the centre standing on the same arc in degrees.", "a": "70" },
+            { "t": "num", "q": "$AB$ is a diameter and $C$ is a point on the circle. If $\\hat{CAB} = 32°$, find $\\hat{ABC}$ in degrees.", "a": "58" },
+            { "t": "tf", "q": "The angle at the centre is double the angle at the circumference standing on the same arc.", "a": true }
+          ]
+        },
+        {
+          "n": 32,
+          "title": "Scale Diagrams",
+          "questions": [
+            { "t": "num", "q": "From a point 30 m from the foot of a tower, the angle of elevation of the top is 45°. Find the height of the tower in metres.", "a": "30" },
+            { "t": "num", "q": "From the top of a 40 m building, the angle of depression of a car on the ground is 45°. Find the horizontal distance from the building to the car in metres.", "a": "40" },
+            { "t": "mcq", "q": "The angle of elevation is measured", "o": ["upward from the horizontal", "downward from the horizontal", "from the vertical", "from north"], "a": 0, "d": "E" },
+            { "t": "num", "q": "On a scale diagram, 1 cm represents 5 m. A pole is drawn 4.5 cm tall. Find its actual height in metres.", "a": "22.5" },
+            { "t": "tf", "q": "The angle of depression of $A$ from $B$ equals the angle of elevation of $B$ from $A$.", "a": true },
+            { "t": "num", "q": "A ramp rises 3 m over a horizontal distance of 4 m. Find the length of the ramp in metres.", "a": "5" },
+            { "t": "num", "q": "On a scale diagram with 1 cm for 10 m, a cliff is drawn 6.5 cm tall. Find its height in metres.", "a": "65" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -77,7 +77,7 @@ export const questionSchema = z
 export type QuestionInput = z.input<typeof questionSchema>;
 
 /** Turns validated form data into the stored answer key and options. */
-function toRecord(v: z.infer<typeof questionSchema>) {
+export function toRecord(v: z.infer<typeof questionSchema>) {
   let options: { content: string; isCorrect: boolean }[] = [];
   let answerSpec: Prisma.InputJsonValue | undefined;
   switch (v.type) {
