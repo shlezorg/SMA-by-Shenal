@@ -4,7 +4,12 @@ A mathematics learning management system for Sri Lankan school students,
 with a public website and portals for students, teachers, academy admins and
 parents.
 
-**Status:** Stage 9 of 12 (parent portal). Parents register with their
+**Status:** Stage 10 of 12 (mathematics assessment engine). Teachers keep a
+question bank per course (multiple choice, true/false, number and maths
+expression questions) and build timed or untimed quizzes from it; students
+take them and are marked on the server straight away, with equivalent algebra
+accepted (2(x+3) = 2x+6). Students, teachers and linked parents see results.
+Parents register with their
 child's student code and name; the academy approves each link before the
 parent can follow the child's courses and progress. Administrators manage
 grades, courses, teacher assignment, fee plans, user accounts and roles,
@@ -15,7 +20,7 @@ study and track progress. The mathematics assessment engine follows in Stage 10.
 ## Stack
 
 Next.js 16 (App Router) · TypeScript · PostgreSQL · Prisma 7 · Tailwind CSS 4 ·
-KaTeX · Better Auth · Vitest · Playwright. Planned: MathLive, PayHere, Zoom API.
+KaTeX · mathjs · Better Auth · Vitest · Playwright. Planned: PayHere, Zoom API.
 
 ## Documentation
 
@@ -31,6 +36,7 @@ KaTeX · Better Auth · Vitest · Playwright. Planned: MathLive, PayHere, Zoom A
 - [Teacher portal](docs/teacher-portal.md)
 - [Admin portal](docs/admin-portal.md)
 - [Parent portal](docs/parent-portal.md)
+- [Quizzes and maths marking](docs/assessments.md)
 - [Architecture decision records](docs/adr/README.md)
 
 ## Quick start
@@ -52,7 +58,7 @@ npm run dev
 6. Student portal ✓
 7. Teacher portal ✓
 8. Admin portal ✓
-9. Parent portal ← current
-10. Mathematics assessment engine
+9. Parent portal ✓
+10. Mathematics assessment engine ← current
 11. Payments and live classes
 12. Analytics, testing, security and deployment

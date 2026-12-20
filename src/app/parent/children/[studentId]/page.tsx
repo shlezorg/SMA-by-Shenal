@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { ArrowLeft, BookOpen, CheckCircle2, Eye } from "lucide-react";
+import { ArrowLeft, BookOpen, CheckCircle2, ClipboardCheck, Eye } from "lucide-react";
 import { EnrolmentBadge } from "@/components/admin/status-badge";
 import { RolePortal } from "@/components/layout/role-portal";
 import { Alert } from "@/components/ui/alert";
@@ -12,6 +12,7 @@ import { Progress } from "@/components/ui/progress";
 import { Stat } from "@/components/ui/stat";
 import { db } from "@/lib/db";
 import { getChildOverview } from "@/modules/accounts/parents";
+import { listResultsForStudent } from "@/modules/assessments/attempts";
 import { UUID_RE } from "@/modules/teaching/page-helpers";
 
 /** Rendered per request: reads the session, search params or live data. */
@@ -32,6 +33,7 @@ export default async function ChildPage({ params }: PageProps<"/parent/children/
         // Returns null unless this parent has an approved link to the student.
         const child = await getChildOverview(db, user, studentId);
         if (!child) notFound();
+        const results = (await listResultsForStudent(db, user, studentId)) ?? [];
         const active = child.courses.filter((c) => c.hasAccess);
         const done = active.reduce((n, c) => n + c.completed, 0);
         const total = active.reduce((n, c) => n + c.totalLessons, 0);
@@ -104,7 +106,35 @@ export default async function ChildPage({ params }: PageProps<"/parent/children/
                 )}
               </CardBody>
             </Card>
-            <p className="text-sm text-ink-500">Quiz results, attendance and payments will appear here as those parts of the platform open.</p>
+            <Card>
+              <CardHeader>
+                <CardTitle>Quiz results</CardTitle>
+              </CardHeader>
+              <CardBody>
+                {results.length === 0 ? (
+                  <EmptyState icon={ClipboardCheck} title="No quizzes taken yet" description="Marks from quizzes and exams your child submits will show here." />
+                ) : (
+                  <ul className="flex flex-col divide-y divide-ink-100">
+                    {results.map((r) => (
+                      <li key={r.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2.5 text-sm">
+                        <Link href={`/parent/attempts/${r.id}`} className="font-semibold text-ink-900 hover:text-brand-700">
+                          {r.assessment?.title}
+                        </Link>
+                        <span className="text-ink-500">{r.assessment?.course.title}</span>
+                        <span className="font-semibold text-ink-900 tabular-nums">{Math.round(Number(r.percent ?? 0))}%</span>
+                        {r.assessment?.passPercent != null && (
+                          <span className={Number(r.percent ?? 0) >= r.assessment.passPercent ? "font-semibold text-success-700" : "text-warning-700"}>
+                            {Number(r.percent ?? 0) >= r.assessment.passPercent ? "Passed" : `Pass mark ${r.assessment.passPercent}%`}
+                          </span>
+                        )}
+                        {r.submittedAt && <span className="text-ink-500 tabular-nums">{dateTimeFmt.format(r.submittedAt)}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </CardBody>
+            </Card>
+            <p className="text-sm text-ink-500">Attendance and payments will appear here as those parts of the platform open.</p>
           </div>
         );
       }}
