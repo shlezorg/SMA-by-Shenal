@@ -1,4 +1,5 @@
 import type { PrismaClient } from "@/generated/prisma/client";
+import { sendAccountEmail } from "./account-emails";
 import { ForbiddenError, requirePermission, type Viewer } from "@/lib/auth/permissions";
 
 type Db = Pick<PrismaClient, "$transaction" | "user">;
@@ -37,10 +38,13 @@ async function decide(db: Db, viewer: Viewer | null, userId: string, decision: "
   requirePermission(viewer, "users.manage");
   if (viewer.id === userId) throw new ForbiddenError("You cannot decide on your own account.");
 
-  return db.$transaction(async (tx) => {
-    const user = await tx.user.findUnique({ where: { id: userId }, select: { status: true } });
+  const result = await db.$transaction(async (tx) => {
+    const user = await tx.user.findUnique({
+      where: { id: userId },
+      select: { status: true, name: true, email: true, studentProfile: { select: { guardianEmail: true } } },
+    });
     if (!user) throw new NotFoundError("Registration not found.");
-    if (user.status !== "PENDING") return { changed: false as const, status: user.status };
+    if (user.status !== "PENDING") return { changed: false as const, status: user.status, user };
 
     const status = decision === "approve" ? "ACTIVE" : "DEACTIVATED";
     await tx.user.update({ where: { id: userId }, data: { status } });
@@ -66,8 +70,16 @@ async function decide(db: Db, viewer: Viewer | null, userId: string, decision: "
         after: { status },
       },
     });
-    return { changed: true as const, status };
+    return { changed: true as const, status, user };
   });
+
+  const { user, ...outcome } = result;
+  if (outcome.changed) {
+    await sendAccountEmail([user.email, user.studentProfile?.guardianEmail], decision === "approve" ? "student-approved" : "student-rejected", {
+      name: user.name,
+    });
+  }
+  return outcome;
 }
 
 export const approveRegistration = (db: Db, viewer: Viewer | null, userId: string) => decide(db, viewer, userId, "approve");

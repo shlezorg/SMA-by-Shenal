@@ -43,6 +43,7 @@ export async function sendEmail(message: EmailMessage): Promise<void> {
     method: "POST",
     headers: { Authorization: `Bearer ${e.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({ from: e.EMAIL_FROM, to: [message.to], subject: message.subject, text: message.text }),
+    signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok) {
     throw new Error(`Email provider rejected the message (HTTP ${res.status}).`);

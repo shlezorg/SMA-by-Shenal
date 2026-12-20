@@ -1,3 +1,4 @@
+import { sendAccountEmail } from "./account-emails";
 import { randomInt } from "node:crypto";
 import { z } from "zod";
 import { POLICY_VERSION } from "@/config/legal";
@@ -195,5 +196,6 @@ export async function registerStudent(
     throw err;
   }
 
+  await sendAccountEmail([input.email, input.guardianEmail], "student-registered", { name: input.name });
   return { ok: true, userId };
 }
