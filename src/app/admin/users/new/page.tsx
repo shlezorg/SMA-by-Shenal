@@ -28,7 +28,7 @@ export default async function NewStaffPage({ searchParams }: PageProps<"/admin/u
           </p>
           {!emailConfigured() && (
             <Alert tone="warning" title="Email isn’t set up on this site yet">
-              The account will be created, but the password email can’t be sent until RESEND_API_KEY and EMAIL_FROM are added.
+              The account will be created, but the password email can’t be sent until Gmail (SMTP_USER and SMTP_PASSWORD) or Resend is set up in Vercel.
             </Alert>
           )}
           <form action={createStaffAction} className="flex flex-col gap-4">

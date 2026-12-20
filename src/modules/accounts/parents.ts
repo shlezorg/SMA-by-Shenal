@@ -3,6 +3,7 @@ import { POLICY_VERSION } from "@/config/legal";
 import type { Prisma, PrismaClient } from "@/generated/prisma/client";
 import { ForbiddenError, hasPermission, requirePermission, type Viewer } from "@/lib/auth/permissions";
 import { activeEnrolmentWhere, canReadStudent } from "@/lib/auth/scope";
+import { sendAccountEmail } from "./account-emails";
 import { firstErrors, phoneSchema, type SignUp } from "./registration";
 
 /**
@@ -97,6 +98,7 @@ export async function registerParent(db: Db, signUp: SignUp, raw: unknown, meta:
     await db.user.delete({ where: { id: userId } }).catch(() => undefined);
     throw err;
   }
+  await sendAccountEmail([input.email], "parent-registered", { name: input.name, childName: input.studentName });
   return { ok: true as const, userId };
 }
 
@@ -165,15 +167,21 @@ export async function listPendingParentLinks(db: Db, viewer: Viewer | null) {
 
 export async function decideParentLink(db: Db, viewer: Viewer | null, linkId: string, decision: "approve" | "reject") {
   requirePermission(viewer, "parentLinks.manage");
-  return db.$transaction(async (tx) => {
+  const approve = decision === "approve";
+  const result = await db.$transaction(async (tx) => {
     const l = await tx.parentStudentLink.findUnique({
       where: { id: linkId },
-      select: { status: true, parentId: true, studentId: true, parent: { select: { status: true } }, student: { select: { name: true } } },
+      select: {
+        status: true,
+        parentId: true,
+        studentId: true,
+        parent: { select: { status: true, name: true, email: true } },
+        student: { select: { name: true } },
+      },
     });
     if (!l) throw new ForbiddenError("Link request not found.");
     if (l.parentId === viewer.id || l.studentId === viewer.id) throw new ForbiddenError("You can't decide on a link to your own account.");
-    if (l.status !== "PENDING") return { changed: false };
-    const approve = decision === "approve";
+    if (l.status !== "PENDING") return { changed: false, l };
     await tx.parentStudentLink.update({
       where: { id: linkId },
       data: { status: approve ? "ACTIVE" : "REVOKED", verifiedById: viewer.id, verifiedAt: new Date() },
@@ -198,8 +206,13 @@ export async function decideParentLink(db: Db, viewer: Viewer | null, linkId: st
     await tx.auditLog.create({
       data: { actorId: viewer.id, action: approve ? "parentLink.approve" : "parentLink.reject", entityType: "parentLink", entityId: linkId, before: { status: "PENDING" }, after: { status: approve ? "ACTIVE" : "REVOKED" } },
     });
-    return { changed: true };
+    return { changed: true, l };
   });
+  if (result.changed) {
+    const { parent, student } = result.l;
+    await sendAccountEmail([parent.email], approve ? "link-approved" : "link-rejected", { name: parent.name, childName: student.name });
+  }
+  return { changed: result.changed };
 }
 
 /** Ends an approved link; the parent immediately loses access to the child's records. */
