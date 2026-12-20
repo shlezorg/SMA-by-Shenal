@@ -9,9 +9,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { db } from "@/lib/db";
+import { listCourseAssessmentsForStudent } from "@/modules/assessments/attempts";
+import { KIND_LABEL } from "@/modules/assessments/labels";
 import { getStudentCourse, NotFoundError } from "@/modules/learning/lessons";
 import { MEDIUM_LABEL } from "@/modules/public/catalogue";
 import { joinCourseAction } from "../../actions";
+import { startQuizAction } from "../../quiz-actions";
+
+const dateFmt = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Colombo" });
 
 /** Rendered per request: reads the session, search params or live data. */
 export const instant = false;
@@ -32,6 +37,7 @@ export default async function StudentCoursePage({ params, searchParams }: PagePr
           if (e instanceof NotFoundError) notFound();
           throw e;
         }
+        const quizzes = course.enrolled ? await listCourseAssessmentsForStudent(db, user, course.id) : [];
         return (
           <div className="flex flex-col gap-6">
             {sp.joined && <Alert tone="success" title="You’re in. Start with the first lesson below." />}
@@ -78,6 +84,57 @@ export default async function StudentCoursePage({ params, searchParams }: PagePr
                 </form>
               )}
             </header>
+
+            {course.enrolled && (
+              <section id="quizzes" aria-labelledby="quizzes-title" className="flex flex-col gap-4">
+                <h3 id="quizzes-title" className="text-lg">Quizzes</h3>
+                {typeof sp.quizError === "string" && <Alert tone="warning" title={sp.quizError.slice(0, 200)} />}
+                {quizzes.length === 0 ? (
+                  <p className="text-ink-600">No quizzes have been set for this course yet.</p>
+                ) : (
+                  <ul className="flex flex-col gap-3">
+                    {quizzes.map((q) => (
+                      <li key={q.id} className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-ink-200 bg-white p-4 sm:flex-row sm:items-center">
+                        <div className="flex flex-1 flex-col gap-1">
+                          <p className="font-bold text-ink-900">
+                            {q.title} <span className="text-sm font-normal text-ink-600">· {KIND_LABEL[q.type]}</span>
+                          </p>
+                          <p className="text-sm text-ink-600">
+                            {q._count.questions} question{q._count.questions === 1 ? "" : "s"}
+                            {q.timeLimitSec ? ` · ${Math.round(q.timeLimitSec / 60)} minutes` : " · no time limit"}
+                            {q.window === "not-open" && q.opensAt && ` · opens ${dateFmt.format(q.opensAt)}`}
+                            {q.window === "open" && q.closesAt && ` · closes ${dateFmt.format(q.closesAt)}`}
+                            {q.window === "closed" && " · closed"}
+                            {` · attempt${q.maxAttempts === 1 ? "" : "s"} used: ${q.attemptsUsed} of ${q.maxAttempts}`}
+                            {q.best !== null && ` · best ${Math.round(q.best)}%`}
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {q.lastAttemptId && (
+                            <ButtonLink href={`/student/attempts/${q.lastAttemptId}`} variant="ghost" size="sm">
+                              See result
+                            </ButtonLink>
+                          )}
+                          {q.inProgressId ? (
+                            <ButtonLink href={`/student/attempts/${q.inProgressId}`} size="sm">
+                              Continue
+                            </ButtonLink>
+                          ) : q.canStart ? (
+                            <form action={startQuizAction}>
+                              <input type="hidden" name="assessmentId" value={q.id} />
+                              <input type="hidden" name="slug" value={course.slug} />
+                              <Button type="submit" size="sm">
+                                {q.attemptsUsed === 0 ? "Start" : "Try again"}
+                              </Button>
+                            </form>
+                          ) : null}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            )}
 
             <section aria-labelledby="outline" className="flex flex-col gap-4">
               <h3 id="outline" className="text-lg">Lessons</h3>

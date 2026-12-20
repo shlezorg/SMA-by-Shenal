@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Eye, Paperclip, Users } from "lucide-react";
+import { ArrowLeft, ClipboardCheck, Eye, ListChecks, Paperclip, Users } from "lucide-react";
 import { RolePortal } from "@/components/layout/role-portal";
 import { AddForm, DeleteForm, MoveButtons, RenameForm } from "@/components/teaching/outline-controls";
 import { Alert } from "@/components/ui/alert";
@@ -60,10 +60,20 @@ export default async function CourseOutlinePage({ params, searchParams }: PagePr
                 </div>
                 <h2 className="text-2xl">{course.title}</h2>
               </div>
-              <ButtonLink href={`${back}/students`} variant="secondary" size="sm">
-                <Users aria-hidden="true" />
-                Students and progress
-              </ButtonLink>
+              <div className="flex flex-wrap gap-2">
+                <ButtonLink href={`${back}/questions`} variant="secondary" size="sm">
+                  <ListChecks aria-hidden="true" />
+                  Question bank
+                </ButtonLink>
+                <ButtonLink href={`${back}/assessments`} variant="secondary" size="sm">
+                  <ClipboardCheck aria-hidden="true" />
+                  Quizzes
+                </ButtonLink>
+                <ButtonLink href={`${back}/students`} variant="secondary" size="sm">
+                  <Users aria-hidden="true" />
+                  Students and progress
+                </ButtonLink>
+              </div>
             </header>
 
             {error && <Alert tone="danger" title={error} />}
