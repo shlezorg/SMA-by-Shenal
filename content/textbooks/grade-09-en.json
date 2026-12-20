@@ -1,0 +1,388 @@
+{
+  "id": "grade-09-en",
+  "grade": 9,
+  "medium": "ENGLISH",
+  "title": "Grade 9 Mathematics",
+  "source": "Follows the Grade 9 Mathematics textbook, Parts I, II and III (Educational Publications Department, Sri Lanka)",
+  "parts": [
+    {
+      "title": "Part I",
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Number Patterns",
+          "questions": [
+            { "t": "expr", "q": "Find the general term $T_n$ of the pattern 7, 10, 13, 16, …", "a": "3n+4" },
+            { "t": "expr", "q": "Find the general term of the pattern 2, 7, 12, 17, …", "a": "5n-3" },
+            { "t": "expr", "q": "Find the general term of the pattern 20, 18, 16, 14, …", "a": "22-2n" },
+            { "t": "num", "q": "The general term of a pattern is $T_n = 4n - 1$. Find the 15th term.", "a": "59" },
+            { "t": "num", "q": "For $T_n = 6n + 5$, which term is 101?", "a": "16" },
+            { "t": "tf", "q": "83 is a term of the pattern whose general term is $T_n = 4n + 3$.", "a": true, "e": "$4n + 3 = 83$ gives $n = 20$, a whole number." },
+            { "t": "num", "q": "Chairs are arranged in rows: 12 in the first row, 15 in the second, 18 in the third, and so on. How many chairs are in the 10th row?", "a": "39", "d": "H" }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Binary Numbers",
+          "questions": [
+            { "t": "num", "q": "Convert the binary number $1011_2$ to a decimal number.", "a": "11" },
+            { "t": "num", "q": "Convert $11010_2$ to a decimal number.", "a": "26" },
+            { "t": "num", "q": "Convert 13 to a binary number (type the digits only).", "a": "1101" },
+            { "t": "num", "q": "Convert 20 to a binary number (type the digits only).", "a": "10100" },
+            { "t": "num", "q": "Find $101_2 + 11_2$ in binary (type the digits only).", "a": "1000", "e": "$5 + 3 = 8 = 1000_2$." },
+            { "t": "num", "q": "Find $1101_2 - 110_2$ in binary (type the digits only).", "a": "111", "e": "$13 - 6 = 7 = 111_2$." },
+            { "t": "num", "q": "What is the largest decimal number that can be written with 4 binary digits?", "a": "15", "d": "H" }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Fractions",
+          "questions": [
+            { "t": "num", "q": "Simplify $\\frac{2}{3}$ of $\\frac{9}{10}$.", "a": "3/5" },
+            { "t": "num", "q": "Simplify $\\frac{1}{2} + \\frac{1}{3} \\times \\frac{3}{4}$.", "a": "3/4", "e": "Multiply first: $\\frac{1}{4}$; then $\\frac{1}{2} + \\frac{1}{4} = \\frac{3}{4}$." },
+            { "t": "num", "q": "Simplify $\\left(\\frac{1}{2} + \\frac{1}{3}\\right) \\times \\frac{3}{5}$.", "a": "1/2" },
+            { "t": "num", "q": "Simplify $\\frac{3}{4} \\div \\frac{1}{2}$ of $\\frac{3}{4}$.", "a": "2", "d": "H", "e": "“Of” is done first: $\\frac{1}{2}$ of $\\frac{3}{4} = \\frac{3}{8}$; then $\\frac{3}{4} \\div \\frac{3}{8} = 2$." },
+            { "t": "num", "q": "Simplify $1\\frac{1}{2} - \\frac{1}{4} \\times 2$.", "a": "1" },
+            { "t": "num", "q": "A man spent $\\frac{1}{4}$ of his salary on food and $\\frac{1}{3}$ of the rest on rent. What fraction of his salary is left?", "a": "1/2", "d": "H" },
+            { "t": "num", "q": "Simplify $\\left(2 - \\frac{2}{3}\\right) \\div \\frac{4}{9}$.", "a": "3" }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Percentages",
+          "questions": [
+            { "t": "num", "q": "An item bought for Rs. 800 is sold for Rs. 1 000. Find the profit percentage.", "a": "25" },
+            { "t": "num", "q": "An item bought for Rs. 1 500 is sold for Rs. 1 200. Find the loss percentage.", "a": "20" },
+            { "t": "num", "q": "A trader buys a radio for Rs. 2 400 and sells it at a profit of 15%. Find the selling price in rupees.", "a": "2760" },
+            { "t": "num", "q": "A shop gives a 10% discount on a marked price of Rs. 3 500. How much does the customer pay in rupees?", "a": "3150" },
+            { "t": "num", "q": "An agent earns a 3% commission on sales. How many rupees does he earn on a sale of Rs. 250 000?", "a": "7500" },
+            { "t": "num", "q": "After a 20% discount a bag costs Rs. 2 000. What was the marked price in rupees?", "a": "2500", "d": "H" },
+            { "t": "num", "q": "A broker received Rs. 12 000 as a 2% commission on selling a land. Find the selling price of the land in rupees.", "a": "600000", "d": "H" }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Algebraic Expressions",
+          "questions": [
+            { "t": "num", "q": "Find the value of $3x - 2y$ when $x = -2$ and $y = -5$.", "a": "4" },
+            { "t": "expr", "q": "Expand $(x + 3)(x + 5)$.", "a": "x^2+8x+15" },
+            { "t": "expr", "q": "Expand $(x - 4)(x + 2)$.", "a": "x^2-2x-8" },
+            { "t": "expr", "q": "Expand $(a - 3)(a - 7)$.", "a": "a^2-10a+21" },
+            { "t": "expr", "q": "Expand $(y + 6)(y - 6)$.", "a": "y^2-36" },
+            { "t": "num", "q": "Find the value of $x^2 - 3x$ when $x = -4$.", "a": "28" },
+            { "t": "expr", "q": "A rectangle has sides $(x + 4)$ cm and $(x - 1)$ cm. Write an expanded expression for its area.", "a": "x^2+3x-4", "d": "H" }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Factors of Algebraic Expressions",
+          "questions": [
+            { "t": "expr", "q": "Factorise $x^2 + 7x + 12$.", "a": "(x+3)(x+4)" },
+            { "t": "expr", "q": "Factorise $x^2 - 5x + 6$.", "a": "(x-2)(x-3)" },
+            { "t": "expr", "q": "Factorise $x^2 + 2x - 15$.", "a": "(x+5)(x-3)" },
+            { "t": "expr", "q": "Factorise $a^2 - 49$.", "a": "(a-7)(a+7)" },
+            { "t": "expr", "q": "Factorise $ax + ay + bx + by$.", "a": "(a+b)(x+y)" },
+            { "t": "expr", "q": "Factorise $x^2 - 3x + xy - 3y$.", "a": "(x-3)(x+y)" },
+            { "t": "num", "q": "Use the difference of two squares to find $53^2 - 47^2$.", "a": "600", "d": "H", "e": "$(53 - 47)(53 + 47) = 6 \\times 100$." }
+          ]
+        },
+        {
+          "n": 7,
+          "title": "Axioms",
+          "questions": [
+            { "t": "num", "q": "If $a = b$ and $b = 7$, what is $a$? (Things equal to the same thing are equal to one another.)", "a": "7", "d": "E" },
+            { "t": "num", "q": "$x = y$. If 5 is added to both, and $x + 5 = 12$, what is $y + 5$?", "a": "12" },
+            { "t": "tf", "q": "The whole is greater than any of its parts.", "a": true },
+            { "t": "num", "q": "Two line segments $AB = CD$. Each is extended by 3 cm. If $AB$ becomes 11 cm, how long does $CD$ become in cm?", "a": "11" },
+            { "t": "num", "q": "$\\hat{P} = \\hat{Q}$ and both are halved. If half of $\\hat{P}$ is 35°, find half of $\\hat{Q}$ in degrees.", "a": "35" },
+            { "t": "tf", "q": "If equals are subtracted from equals, the remainders are equal.", "a": true },
+            { "t": "num", "q": "$AB = CD$ and $AB$ is twice $EF$. If $EF = 4$ cm, find $CD$ in cm.", "a": "8", "d": "H" }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Angles related to Straight Lines and Parallel Lines",
+          "questions": [
+            { "t": "num", "q": "A transversal cuts two parallel lines. One corresponding angle is 65°. Find the other corresponding angle in degrees.", "a": "65" },
+            { "t": "num", "q": "A transversal cuts two parallel lines. One alternate angle is 48°. Find the other in degrees.", "a": "48" },
+            { "t": "num", "q": "A transversal cuts two parallel lines. One of a pair of allied (co-interior) angles is 110°. Find the other in degrees.", "a": "70" },
+            { "t": "tf", "q": "If a pair of alternate angles are equal, the two lines are parallel.", "a": true },
+            { "t": "num", "q": "Two lines intersect. One angle is $3x$ and its vertically opposite angle is 84°. Find $x$.", "a": "28" },
+            { "t": "num", "q": "Allied angles between two parallel lines are $2x + 10$ and $3x - 5$ (in degrees). Find $x$.", "a": "35", "d": "H" },
+            { "t": "tf", "q": "Allied angles between two parallel lines are always equal.", "a": false, "e": "Allied angles add up to 180°." }
+          ]
+        },
+        {
+          "n": 9,
+          "title": "Liquid Measurements",
+          "questions": [
+            { "t": "num", "q": "How many cubic centimetres equal 1 ml?", "a": "1", "d": "E" },
+            { "t": "num", "q": "How many cm³ equal 1 litre?", "a": "1000" },
+            { "t": "num", "q": "How many litres equal 1 m³?", "a": "1000" },
+            { "t": "num", "q": "A tank 1.5 m × 1 m × 0.8 m is full of water. How many litres does it hold?", "a": "1200" },
+            { "t": "num", "q": "Write 2.4 m³ in litres.", "a": "2400" },
+            { "t": "num", "q": "A container 20 cm × 15 cm × 10 cm is filled with water. How many litres does it hold?", "a": "3" },
+            { "t": "num", "q": "Water flows into an empty tank at 25 litres per minute. The tank is 2 m × 1.5 m × 1 m. How many minutes does it take to fill?", "a": "120", "d": "H" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Part II",
+      "chapters": [
+        {
+          "n": 10,
+          "title": "Direct Proportion",
+          "questions": [
+            { "t": "num", "q": "5 exercise books cost Rs. 350. How many rupees do 8 cost?", "a": "560" },
+            { "t": "num", "q": "A car travels 180 km on 15 litres of petrol. How many km will it travel on 40 litres?", "a": "480" },
+            { "t": "num", "q": "$y$ is directly proportional to $x$, and $y = 24$ when $x = 6$. Find $k$ in $y = kx$.", "a": "4" },
+            { "t": "num", "q": "$y = kx$ and $y = 15$ when $x = 5$. Find $y$ when $x = 12$.", "a": "36" },
+            { "t": "num", "q": "12 m of cloth costs Rs. 2 160. How many metres can be bought for Rs. 3 600?", "a": "20" },
+            { "t": "tf", "q": "If two quantities are directly proportional, doubling one doubles the other.", "a": true },
+            { "t": "num", "q": "A machine fills 450 bottles in 6 minutes. How many minutes does it need for 1 200 bottles?", "a": "16", "d": "H" }
+          ]
+        },
+        {
+          "n": 11,
+          "title": "The Calculator",
+          "questions": [
+            { "t": "num", "q": "Use a calculator to find $\\sqrt{2209}$.", "a": "47" },
+            { "t": "num", "q": "Use a calculator to find $36.5^2$.", "a": "1332.25" },
+            { "t": "num", "q": "Use a calculator to find 18% of 4 250.", "a": "765" },
+            { "t": "num", "q": "Use a calculator to find $\\frac{457 \\times 28}{14}$.", "a": "914" },
+            { "t": "num", "q": "Use a calculator to find $\\sqrt{17.64}$.", "a": "4.2" },
+            { "t": "num", "q": "Use a calculator to find $(12.5 + 7.3) \\times 4.2$.", "a": "83.16" },
+            { "t": "num", "q": "Use a calculator to find $2.4^2 + 3.2^2$, then the square root of the result.", "a": "4", "d": "H" }
+          ]
+        },
+        {
+          "n": 12,
+          "title": "Indices",
+          "questions": [
+            { "t": "expr", "q": "Simplify $a^3 \\times a^5$.", "a": "a^8" },
+            { "t": "expr", "q": "Simplify $x^9 \\div x^4$.", "a": "x^5" },
+            { "t": "expr", "q": "Simplify $(p^3)^4$.", "a": "p^12" },
+            { "t": "num", "q": "Find the value of $5^0$.", "a": "1" },
+            { "t": "num", "q": "Find the value of $2^{-3}$.", "a": "1/8" },
+            { "t": "expr", "q": "Simplify $\\frac{x^2 \\times x^5}{x^4}$.", "a": "x^3" },
+            { "t": "expr", "q": "Simplify $2a^3 \\times 3a^{-1}$.", "a": "6a^2", "d": "H" }
+          ]
+        },
+        {
+          "n": 13,
+          "title": "Rounding off and Scientific Notation",
+          "questions": [
+            { "t": "mcq", "q": "Write 45 000 in scientific notation.", "o": ["$4.5 \\times 10^4$", "$45 \\times 10^3$", "$4.5 \\times 10^3$", "$0.45 \\times 10^5$"], "a": 0 },
+            { "t": "num", "q": "Write $3.2 \\times 10^5$ in ordinary form.", "a": "320000" },
+            { "t": "num", "q": "Round 3 467 to the nearest hundred.", "a": "3500" },
+            { "t": "num", "q": "Round 72 450 to the nearest thousand.", "a": "72000" },
+            { "t": "num", "q": "Round 5.376 to two decimal places.", "a": "5.38" },
+            { "t": "num", "q": "Round 0.0849 to the nearest hundredth.", "a": "0.08" },
+            { "t": "mcq", "q": "Write 7 800 000 in scientific notation.", "o": ["$7.8 \\times 10^6$", "$78 \\times 10^5$", "$7.8 \\times 10^5$", "$0.78 \\times 10^7$"], "a": 0 }
+          ]
+        },
+        {
+          "n": 14,
+          "title": "Loci and Constructions",
+          "questions": [
+            { "t": "mcq", "q": "The locus of points at a fixed distance from a fixed point is", "o": ["a circle", "a straight line", "a pair of parallel lines", "an angle bisector"], "a": 0 },
+            { "t": "mcq", "q": "The locus of points equidistant from two fixed points $A$ and $B$ is", "o": ["the perpendicular bisector of $AB$", "a circle with diameter $AB$", "the line $AB$", "a line parallel to $AB$"], "a": 0 },
+            { "t": "mcq", "q": "The locus of points equidistant from two intersecting lines is", "o": ["the bisectors of the angles between them", "a circle", "a parallel line", "the perpendicular bisector"], "a": 0 },
+            { "t": "mcq", "q": "The locus of points at a fixed distance from a straight line is", "o": ["a pair of lines parallel to it", "a circle", "a single point", "the perpendicular bisector"], "a": 0 },
+            { "t": "num", "q": "A goat is tied with a 5 m rope to a peg in an open field. What is the greatest distance in metres it can be from the peg?", "a": "5", "d": "E" },
+            { "t": "num", "q": "An angle of 60° is bisected. What is each resulting angle in degrees?", "a": "30" },
+            { "t": "tf", "q": "Every point on the bisector of an angle is equidistant from the two arms of the angle.", "a": true }
+          ]
+        },
+        {
+          "n": 15,
+          "title": "Equations",
+          "questions": [
+            { "t": "num", "q": "Solve $3(x + 2) - 2(x - 1) = 12$.", "a": "4" },
+            { "t": "num", "q": "Solve $\\frac{x}{2} + \\frac{x}{3} = 10$.", "a": "12" },
+            { "t": "num", "q": "Solve $\\frac{x + 1}{4} = \\frac{x - 2}{3}$.", "a": "11" },
+            { "t": "num", "q": "Solve the simultaneous equations $x + y = 10$ and $x - y = 4$. What is $x$?", "a": "7" },
+            { "t": "num", "q": "Solve $x + y = 10$ and $x - y = 4$. What is $y$?", "a": "3" },
+            { "t": "num", "q": "Solve $2a + 3b = 13$ and $2a - b = 5$. What is $b$?", "a": "2" },
+            { "t": "num", "q": "3 pens and 2 pencils cost Rs. 110; 3 pens and 5 pencils cost Rs. 140. Find the price of a pencil in rupees.", "a": "10", "d": "H" }
+          ]
+        },
+        {
+          "n": 16,
+          "title": "Angles of a Triangle",
+          "questions": [
+            { "t": "num", "q": "Two angles of a triangle are 47° and 68°. Find the third angle in degrees.", "a": "65" },
+            { "t": "num", "q": "An exterior angle of a triangle is 130° and one interior opposite angle is 55°. Find the other interior opposite angle in degrees.", "a": "75" },
+            { "t": "num", "q": "The angles of a triangle are $x$, $2x$ and $3x$. Find the largest angle in degrees.", "a": "90" },
+            { "t": "num", "q": "In a right-angled triangle one acute angle is 37°. Find the other acute angle in degrees.", "a": "53" },
+            { "t": "num", "q": "The apex angle of an isosceles triangle is 40°. Find each base angle in degrees.", "a": "70" },
+            { "t": "num", "q": "An exterior angle of a triangle is $5x$ and the interior opposite angles are $2x$ and 60°. Find $x$.", "a": "20", "d": "H" },
+            { "t": "tf", "q": "A triangle can have two obtuse angles.", "a": false }
+          ]
+        },
+        {
+          "n": 17,
+          "title": "Formulae",
+          "questions": [
+            { "t": "expr", "q": "Make $x$ the subject of $y = x + 7$.", "a": "y-7" },
+            { "t": "expr", "q": "Make $r$ the subject of $C = 2\\pi r$.", "a": "C/(2*pi)" },
+            { "t": "expr", "q": "Make $a$ the subject of $v = u + at$.", "a": "(v-u)/t" },
+            { "t": "expr", "q": "Make $b$ the subject of $P = 2(a + b)$.", "a": "P/2-a" },
+            { "t": "num", "q": "Using $A = \\frac{1}{2}bh$, find $h$ when $A = 30$ and $b = 12$.", "a": "5" },
+            { "t": "num", "q": "Using $S = \\frac{n}{2}(a + l)$, find $S$ when $n = 10$, $a = 3$ and $l = 21$.", "a": "120" },
+            { "t": "expr", "q": "Make $x$ the subject of $y = \\frac{3x - 2}{5}$.", "a": "(5y+2)/3", "d": "H" }
+          ]
+        },
+        {
+          "n": 18,
+          "title": "Circumference of a Circle",
+          "questions": [
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the circumference in cm of a circle with diameter 14 cm.", "a": "44" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the circumference in cm of a circle with radius 21 cm.", "a": "132" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, a circle has circumference 88 cm. Find its radius in cm.", "a": "14" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the perimeter in cm of a semicircle with diameter 14 cm.", "a": "36", "e": "Curved part $\\frac{1}{2} \\times 44 = 22$ cm, plus the diameter 14 cm." },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, a wheel of diameter 70 cm turns 100 times. How many metres does it travel?", "a": "220" },
+            { "t": "num", "q": "Using $\\pi = 3.14$, find the circumference in cm of a circle with diameter 10 cm.", "a": "31.4" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, a wire 66 cm long is bent into a circle. Find its diameter in cm.", "a": "21", "d": "H" }
+          ]
+        },
+        {
+          "n": 19,
+          "title": "Pythagorean Relation",
+          "questions": [
+            { "t": "num", "q": "A right-angled triangle has legs 6 cm and 8 cm. Find the hypotenuse in cm.", "a": "10" },
+            { "t": "num", "q": "A right-angled triangle has legs 5 cm and 12 cm. Find the hypotenuse in cm.", "a": "13" },
+            { "t": "num", "q": "The hypotenuse is 17 cm and one leg is 8 cm. Find the other leg in cm.", "a": "15" },
+            { "t": "tf", "q": "A triangle with sides 7, 24 and 25 is right-angled.", "a": true, "e": "$7^2 + 24^2 = 49 + 576 = 625 = 25^2$." },
+            { "t": "tf", "q": "A triangle with sides 4, 5 and 6 is right-angled.", "a": false },
+            { "t": "num", "q": "A 10 m ladder reaches 8 m up a vertical wall. How far in metres is its foot from the wall?", "a": "6" },
+            { "t": "num", "q": "Find the length in cm of the diagonal of a rectangle 9 cm by 12 cm.", "a": "15", "d": "H" }
+          ]
+        },
+        {
+          "n": 20,
+          "title": "Graphs",
+          "questions": [
+            { "t": "num", "q": "What is the gradient of the line $y = 3x + 2$?", "a": "3" },
+            { "t": "num", "q": "What is the intercept on the y-axis of $y = 3x + 2$?", "a": "2" },
+            { "t": "num", "q": "What is the gradient of $y = -2x + 5$?", "a": "-2" },
+            { "t": "tf", "q": "The graph of $y = 4x$ passes through the origin.", "a": true },
+            { "t": "num", "q": "Find the gradient of the line $2x + y = 6$.", "a": "-2", "e": "Rewrite as $y = -2x + 6$." },
+            { "t": "num", "q": "The point $(2, k)$ lies on $y = 5x - 3$. Find $k$.", "a": "7" },
+            { "t": "tf", "q": "The lines $y = 2x + 1$ and $y = 2x - 4$ are parallel.", "a": true, "d": "H", "e": "They have the same gradient, 2." }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Part III",
+      "chapters": [
+        {
+          "n": 21,
+          "title": "Inequalities",
+          "questions": [
+            { "t": "mcq", "q": "Solve $x + 5 > 9$.", "o": ["$x > 4$", "$x < 4$", "$x > 14$", "$x = 4$"], "a": 0 },
+            { "t": "mcq", "q": "Solve $3x \\leq 18$.", "o": ["$x \\leq 6$", "$x \\geq 6$", "$x < 6$", "$x \\leq 15$"], "a": 0 },
+            { "t": "mcq", "q": "Solve $x - 3 < 2$.", "o": ["$x < 5$", "$x < -1$", "$x > 5$", "$x \\leq 5$"], "a": 0 },
+            { "t": "num", "q": "What is the smallest integer that satisfies $2x > 7$?", "a": "4" },
+            { "t": "num", "q": "What is the largest integer that satisfies $x + 4 \\leq 10$?", "a": "6" },
+            { "t": "num", "q": "How many positive integers satisfy $4x < 20$?", "a": "4" },
+            { "t": "mcq", "q": "Solve $-2x < 6$.", "o": ["$x > -3$", "$x < -3$", "$x > 3$", "$x < 3$"], "a": 0, "d": "H", "e": "Dividing by a negative number reverses the inequality sign." }
+          ]
+        },
+        {
+          "n": 22,
+          "title": "Sets",
+          "questions": [
+            { "t": "tf", "q": "The set of whole numbers is an infinite set.", "a": true },
+            { "t": "num", "q": "How many subsets does $\\{a, b, c\\}$ have (including the null set and itself)?", "a": "8", "e": "A set with $n$ elements has $2^n$ subsets." },
+            { "t": "num", "q": "$A = \\{1, 2, 3, 4\\}$ and $B = \\{3, 4, 5\\}$. Find $n(A \\cap B)$.", "a": "2" },
+            { "t": "num", "q": "$A = \\{1, 2, 3, 4\\}$ and $B = \\{3, 4, 5\\}$. Find $n(A \\cup B)$.", "a": "5" },
+            { "t": "tf", "q": "$\\{1, 3, 5\\}$ and $\\{2, 4, 6\\}$ are disjoint sets.", "a": true },
+            { "t": "num", "q": "$\\varepsilon = \\{1, 2, …, 10\\}$ and $A = \\{$even numbers in $\\varepsilon\\}$. Find $n(A')$.", "a": "5" },
+            { "t": "tf", "q": "$\\{1, 2, 3\\}$ and $\\{a, b, c\\}$ are equivalent sets.", "a": true, "d": "H", "e": "Equivalent sets have the same number of elements." }
+          ]
+        },
+        {
+          "n": 23,
+          "title": "Area",
+          "questions": [
+            { "t": "num", "q": "Find the area in cm² of a parallelogram with base 12 cm and perpendicular height 7 cm.", "a": "84" },
+            { "t": "num", "q": "Find the area in cm² of a trapezium with parallel sides 8 cm and 14 cm and height 5 cm.", "a": "55" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the area in cm² of a circle with radius 7 cm.", "a": "154" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the area in cm² of a circle with diameter 28 cm.", "a": "616" },
+            { "t": "num", "q": "A parallelogram has area 72 cm² and base 9 cm. Find its height in cm.", "a": "8" },
+            { "t": "num", "q": "Taking $\\pi = \\frac{22}{7}$, find the area in cm² of a semicircle with radius 14 cm.", "a": "308" },
+            { "t": "num", "q": "A trapezium has area 60 cm², height 6 cm and one parallel side 8 cm. Find the other parallel side in cm.", "a": "12", "d": "H" }
+          ]
+        },
+        {
+          "n": 24,
+          "title": "Probability",
+          "questions": [
+            { "t": "num", "q": "How many outcomes are in the sample space when two coins are tossed?", "a": "4" },
+            { "t": "num", "q": "Two coins are tossed. What is the probability of getting two heads?", "a": "1/4" },
+            { "t": "num", "q": "A card is picked from cards numbered 1 to 20. What is the probability it is a multiple of 5?", "a": "1/5" },
+            { "t": "num", "q": "A bag has 4 red, 5 green and 3 yellow beads. One is picked at random. What is the probability it is green?", "a": "5/12" },
+            { "t": "num", "q": "With the same bag (4 red, 5 green, 3 yellow), what is the probability the bead is not red?", "a": "2/3" },
+            { "t": "num", "q": "A die is rolled. What is the probability of a number less than 3?", "a": "1/3" },
+            { "t": "num", "q": "Two coins are tossed. What is the probability of getting at least one tail?", "a": "3/4", "d": "H" }
+          ]
+        },
+        {
+          "n": 25,
+          "title": "Angles of a Polygon",
+          "questions": [
+            { "t": "num", "q": "Find the sum of the interior angles of a pentagon in degrees.", "a": "540" },
+            { "t": "num", "q": "Find the sum of the interior angles of a hexagon in degrees.", "a": "720" },
+            { "t": "num", "q": "Find each exterior angle of a regular octagon in degrees.", "a": "45" },
+            { "t": "num", "q": "Find each interior angle of a regular decagon in degrees.", "a": "144" },
+            { "t": "num", "q": "Each exterior angle of a regular polygon is 30°. How many sides does it have?", "a": "12" },
+            { "t": "num", "q": "What is the sum of the exterior angles of any convex polygon in degrees?", "a": "360" },
+            { "t": "num", "q": "The interior angle of a regular polygon is 156°. How many sides does it have?", "a": "15", "d": "H", "e": "Exterior angle $= 180 - 156 = 24$°; $360 \\div 24 = 15$." }
+          ]
+        },
+        {
+          "n": 26,
+          "title": "Algebraic Fractions",
+          "questions": [
+            { "t": "expr", "q": "Simplify $\\frac{x}{3} + \\frac{x}{3}$.", "a": "2x/3" },
+            { "t": "expr", "q": "Simplify $\\frac{x}{2} + \\frac{x}{5}$.", "a": "7x/10" },
+            { "t": "expr", "q": "Simplify $\\frac{2a}{3} - \\frac{a}{4}$.", "a": "5a/12" },
+            { "t": "expr", "q": "Simplify $\\frac{x + 1}{2} + \\frac{x - 1}{3}$.", "a": "(5x+1)/6" },
+            { "t": "expr", "q": "Simplify $\\frac{3}{x} + \\frac{5}{x}$.", "a": "8/x" },
+            { "t": "expr", "q": "Simplify $\\frac{7}{2y} - \\frac{3}{2y}$.", "a": "2/y" },
+            { "t": "expr", "q": "Simplify $\\frac{x + 3}{4} - \\frac{x - 2}{6}$.", "a": "(x+13)/12", "d": "H" }
+          ]
+        },
+        {
+          "n": 27,
+          "title": "Scale Diagrams",
+          "questions": [
+            { "t": "mcq", "q": "A bearing is measured", "o": ["clockwise from north", "anticlockwise from north", "clockwise from east", "from south"], "a": 0 },
+            { "t": "mcq", "q": "Write the direction east as a bearing.", "o": ["090°", "180°", "270°", "045°"], "a": 0 },
+            { "t": "mcq", "q": "Write the direction south-west as a bearing.", "o": ["225°", "135°", "315°", "045°"], "a": 0 },
+            { "t": "num", "q": "The bearing of $B$ from $A$ is 070°. What is the bearing of $A$ from $B$, in degrees?", "a": "250", "d": "H" },
+            { "t": "num", "q": "On a scale diagram, 1 cm represents 50 m. Two points are 6.4 cm apart. What is the actual distance in metres?", "a": "320" },
+            { "t": "num", "q": "A ship sails 4 km due north and then 3 km due east. Find its distance from the start in km.", "a": "5" },
+            { "t": "tf", "q": "Bearings are written with three digits, such as 045°.", "a": true }
+          ]
+        },
+        {
+          "n": 28,
+          "title": "Data Representation and Interpretation",
+          "questions": [
+            { "t": "num", "q": "Marks: 5 (frequency 2), 6 (3), 7 (4), 8 (1). What is the mode?", "a": "7" },
+            { "t": "num", "q": "Marks: 5 (2), 6 (3), 7 (4), 8 (1). How many students are there?", "a": "10" },
+            { "t": "num", "q": "Marks: 5 (2), 6 (3), 7 (4), 8 (1). Find the mean mark.", "a": "6.4", "e": "$(10 + 18 + 28 + 8) \\div 10 = 6.4$." },
+            { "t": "num", "q": "Marks: 5 (2), 6 (3), 7 (4), 8 (1). Find the median mark.", "a": "6.5", "d": "H", "e": "The 5th value is 6 and the 6th is 7, so the median is 6.5." },
+            { "t": "mcq", "q": "Classes: 0–9 (4), 10–19 (7), 20–29 (12), 30–39 (5). Which is the modal class?", "o": ["20–29", "10–19", "30–39", "0–9"], "a": 0 },
+            { "t": "num", "q": "Classes: 0–9 (4), 10–19 (7), 20–29 (12), 30–39 (5). What is the total frequency?", "a": "28" },
+            { "t": "num", "q": "What is the class width of the class 10–19 (whole numbers)?", "a": "10" }
+          ]
+        }
+      ]
+    }
+  ]
+}

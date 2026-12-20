@@ -62,6 +62,7 @@ export const PACKS: Record<string, () => Promise<unknown>> = {
   "grade-06-en": () => import("../../../content/textbooks/grade-06-en.json"),
   "grade-07-en": () => import("../../../content/textbooks/grade-07-en.json"),
   "grade-08-en": () => import("../../../content/textbooks/grade-08-en.json"),
+  "grade-09-en": () => import("../../../content/textbooks/grade-09-en.json"),
 };
 
 export const DIFFICULTY = { E: "EASY", M: "MEDIUM", H: "HARD", C: "CHALLENGE" } as const;
