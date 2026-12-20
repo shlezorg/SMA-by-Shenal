@@ -164,7 +164,12 @@ function points(vars: string[], count: number): Record<string, number>[] {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-  return Array.from({ length: count }, () => Object.fromEntries(vars.map((v) => [v, Math.round((next() * 6 - 3) * 1000) / 1000 + 0.0137])));
+  // Two thirds of the points are small positive numbers up to 15 so that answers
+  // involving roots or logs (√(y−3), ln x) are defined at enough points; the rest
+  // include negatives.
+  return Array.from({ length: count }, (_, i) =>
+    Object.fromEntries(vars.map((v) => [v, (i % 3 === 0 ? Math.round((next() * 6 - 3) * 1000) / 1000 : Math.round((0.05 + next() * 15) * 1000) / 1000) + 0.0137])),
+  );
 }
 
 /**
