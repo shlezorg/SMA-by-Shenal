@@ -1,0 +1,409 @@
+{
+  "id": "grade-08-en",
+  "grade": 8,
+  "medium": "ENGLISH",
+  "title": "Grade 8 Mathematics",
+  "source": "Follows the Grade 8 Mathematics textbook, Parts I and II (Educational Publications Department, Sri Lanka)",
+  "parts": [
+    {
+      "title": "Part I",
+      "chapters": [
+        {
+          "n": 1,
+          "title": "Number Patterns",
+          "questions": [
+            { "t": "num", "q": "The $n$th term of a pattern is $3n + 2$. Find the 5th term.", "a": "17" },
+            { "t": "num", "q": "The $n$th term of a pattern is $2n - 1$. Find the 20th term.", "a": "39" },
+            { "t": "expr", "q": "Write the $n$th term of the pattern 4, 8, 12, 16, …", "a": "4n" },
+            { "t": "expr", "q": "Write the $n$th term of the pattern 5, 8, 11, 14, …", "a": "3n+2", "e": "The terms go up by 3, so start with $3n$; the first term is $3 + 2$." },
+            { "t": "expr", "q": "Write the $n$th term of the pattern 1, 4, 9, 16, …", "a": "n^2" },
+            { "t": "num", "q": "The $n$th term of a pattern is $n^2 + 1$. Find the 6th term.", "a": "37" },
+            { "t": "num", "q": "In the pattern with $n$th term $5n - 3$, which term equals 47?", "a": "10", "d": "H", "e": "$5n - 3 = 47$ gives $5n = 50$, so $n = 10$." }
+          ]
+        },
+        {
+          "n": 2,
+          "title": "Perimeter",
+          "questions": [
+            { "t": "num", "q": "Find the perimeter in cm of an isosceles triangle whose equal sides are 8 cm and whose base is 5 cm.", "a": "21" },
+            { "t": "num", "q": "Find the perimeter in cm of a rectangle 9 cm by 4 cm.", "a": "26", "d": "E" },
+            { "t": "num", "q": "An equilateral triangle of side 6 cm is placed on top of a square of side 6 cm so that one side of the triangle is a side of the square. Find the perimeter of the composite figure in cm.", "a": "30", "e": "The shared side is inside the figure, so it is not counted: 3 sides of the square and 2 of the triangle, $5 \\times 6 = 30$ cm." },
+            { "t": "num", "q": "Two rectangles, each 10 cm by 4 cm, are joined along a 4 cm side to make a longer rectangle. Find the perimeter of the new figure in cm.", "a": "48" },
+            { "t": "num", "q": "Two squares of side 5 cm are joined along a full side. Find the perimeter of the figure in cm.", "a": "30" },
+            { "t": "num", "q": "A rectangular garden 20 m by 12 m is fenced with 3 rounds of wire. How many metres of wire are needed?", "a": "192", "d": "H" },
+            { "t": "num", "q": "A square has the same perimeter as a rectangle 14 cm by 6 cm. Find the side of the square in cm.", "a": "10", "d": "H" }
+          ]
+        },
+        {
+          "n": 3,
+          "title": "Angles",
+          "questions": [
+            { "t": "num", "q": "Find the complement of 35°, in degrees.", "a": "55", "e": "Complementary angles add up to 90°." },
+            { "t": "num", "q": "Find the supplement of 112°, in degrees.", "a": "68", "e": "Supplementary angles add up to 180°." },
+            { "t": "num", "q": "Two straight lines intersect. One of the angles formed is 74°. What is the vertically opposite angle in degrees?", "a": "74" },
+            { "t": "num", "q": "Two straight lines intersect and one angle is 74°. Find an adjacent angle in degrees.", "a": "106" },
+            { "t": "num", "q": "Three angles around a point are 120°, 95° and $x$. Find $x$ in degrees.", "a": "145" },
+            { "t": "num", "q": "Angles on one side of a straight line are $x$, $2x$ and $3x$. Find $x$ in degrees.", "a": "30", "d": "H" },
+            { "t": "tf", "q": "Two acute angles can be supplementary.", "a": false, "d": "H", "e": "Two acute angles add up to less than 180°." }
+          ]
+        },
+        {
+          "n": 4,
+          "title": "Directed Numbers",
+          "questions": [
+            { "t": "num", "q": "Find $(+5) - (-3)$.", "a": "8", "e": "Subtracting $-3$ is the same as adding $+3$." },
+            { "t": "num", "q": "Find $(-7) - (+4)$.", "a": "-11" },
+            { "t": "num", "q": "Find $(-6) - (-9)$.", "a": "3" },
+            { "t": "num", "q": "Find $(-4) \\times (+6)$.", "a": "-24" },
+            { "t": "num", "q": "Find $(-5) \\times (-8)$.", "a": "40" },
+            { "t": "num", "q": "Find $(-36) \\div (+9)$.", "a": "-4" },
+            { "t": "num", "q": "Find $(-2) \\times (-3) \\times (-5)$.", "a": "-30", "d": "H" }
+          ]
+        },
+        {
+          "n": 5,
+          "title": "Algebraic Expressions",
+          "questions": [
+            { "t": "expr", "q": "Simplify $3(2x + 5)$.", "a": "6x+15" },
+            { "t": "expr", "q": "Simplify $-2(a - 4)$.", "a": "-2a+8" },
+            { "t": "expr", "q": "Simplify $x(x + 3)$.", "a": "x^2+3x" },
+            { "t": "expr", "q": "Simplify $2(a + b) + 3(a - b)$.", "a": "5a-b" },
+            { "t": "expr", "q": "Simplify $4x + 2y - z - x + 3z$.", "a": "3x+2y+2z" },
+            { "t": "num", "q": "Find the value of $2a - 3b + c$ when $a = 4$, $b = -1$ and $c = -5$.", "a": "6", "e": "$8 + 3 - 5 = 6$." },
+            { "t": "expr", "q": "Simplify $5p(2 - q) + 3pq$.", "a": "10p-2p*q", "d": "H" }
+          ]
+        },
+        {
+          "n": 6,
+          "title": "Solids",
+          "questions": [
+            { "t": "num", "q": "How many faces does a regular octahedron have?", "a": "8" },
+            { "t": "num", "q": "How many faces does a regular dodecahedron have?", "a": "12" },
+            { "t": "num", "q": "How many faces does a regular icosahedron have?", "a": "20" },
+            { "t": "mcq", "q": "What shape are the faces of a regular dodecahedron?", "o": ["Regular pentagons", "Equilateral triangles", "Squares", "Regular hexagons"], "a": 0 },
+            { "t": "num", "q": "How many platonic solids are there?", "a": "5" },
+            { "t": "num", "q": "A regular octahedron has 8 faces and 6 vertices. Use Euler's relationship to find the number of edges.", "a": "12" },
+            { "t": "num", "q": "A regular icosahedron has 20 faces and 30 edges. How many vertices does it have?", "a": "12", "d": "H", "e": "$F + V = E + 2$: $20 + V = 32$, so $V = 12$." }
+          ]
+        },
+        {
+          "n": 7,
+          "title": "Factors",
+          "questions": [
+            { "t": "expr", "q": "Find the HCF of $6x$ and $9x$.", "a": "3x" },
+            { "t": "expr", "q": "Find the HCF of $4a^2$, $6ab$ and $10a$.", "a": "2a" },
+            { "t": "expr", "q": "Factorise $5x + 15$.", "a": "5(x+3)" },
+            { "t": "expr", "q": "Factorise $ax + ay$.", "a": "a(x+y)" },
+            { "t": "expr", "q": "Factorise $6m^2 - 9m$.", "a": "3m(2m-3)" },
+            { "t": "expr", "q": "Factorise $12xy - 8x$.", "a": "4x(3y-2)" },
+            { "t": "expr", "q": "Factorise $2a^2b + 4ab^2 - 6ab$.", "a": "2ab(a+2b-3)", "d": "H" }
+          ]
+        },
+        {
+          "n": 8,
+          "title": "Square Root",
+          "questions": [
+            { "t": "num", "q": "Find $\\sqrt{144}$.", "a": "12", "d": "E" },
+            { "t": "num", "q": "Find $\\sqrt{324}$.", "a": "18" },
+            { "t": "num", "q": "Find the square of 17.", "a": "289" },
+            { "t": "tf", "q": "200 is a perfect square.", "a": false },
+            { "t": "num", "q": "Using prime factors, $576 = 2^6 \\times 3^2$. Find $\\sqrt{576}$.", "a": "24", "e": "$\\sqrt{2^6 \\times 3^2} = 2^3 \\times 3 = 24$." },
+            { "t": "num", "q": "A square floor has area 625 m². Find the length of one side in metres.", "a": "25" },
+            { "t": "num", "q": "What is the smallest whole number that 72 must be multiplied by to give a perfect square?", "a": "2", "d": "H", "e": "$72 = 2^3 \\times 3^2$; one more factor 2 makes $2^4 \\times 3^2 = 144$." }
+          ]
+        },
+        {
+          "n": 9,
+          "title": "Mass",
+          "questions": [
+            { "t": "num", "q": "How many kilogrammes are there in 1 metric ton?", "a": "1000", "d": "E" },
+            { "t": "num", "q": "Write 3.5 metric tons in kilogrammes.", "a": "3500" },
+            { "t": "num", "q": "Write 2 750 kg in metric tons.", "a": "2.75" },
+            { "t": "num", "q": "A lorry carries 4 t 300 kg of rice and another carries 2 t 850 kg. How many kilogrammes do they carry together?", "a": "7150" },
+            { "t": "num", "q": "A lorry can carry 5 t. How many 50 kg bags of cement can it carry?", "a": "100" },
+            { "t": "num", "q": "A farmer harvested 6 t 400 kg of paddy and sold 3 t 750 kg. How many kilogrammes are left?", "a": "2650" },
+            { "t": "num", "q": "Each of 8 lorries carries 3 t 250 kg. How many metric tons do they carry altogether?", "a": "26", "d": "H" }
+          ]
+        },
+        {
+          "n": 10,
+          "title": "Indices",
+          "questions": [
+            { "t": "expr", "q": "Write $(ab)^3$ as a product of powers.", "a": "a^3*b^3" },
+            { "t": "expr", "q": "Write $(2x)^4$ without brackets.", "a": "16x^4" },
+            { "t": "expr", "q": "Write $x^2 y^2$ as a power of a product.", "a": "(x*y)^2" },
+            { "t": "num", "q": "Find the value of $(-3)^2$.", "a": "9" },
+            { "t": "num", "q": "Find the value of $(-2)^3$.", "a": "-8" },
+            { "t": "num", "q": "Find the value of $(-1)^{7}$.", "a": "-1" },
+            { "t": "num", "q": "Find the value of $2^3 \\times 5^3$ by writing it as a power of a product.", "a": "1000", "d": "H", "e": "$2^3 \\times 5^3 = (2 \\times 5)^3 = 10^3$." }
+          ]
+        },
+        {
+          "n": 11,
+          "title": "Symmetry",
+          "questions": [
+            { "t": "num", "q": "What is the order of rotational symmetry of a square?", "a": "4" },
+            { "t": "num", "q": "What is the order of rotational symmetry of an equilateral triangle?", "a": "3" },
+            { "t": "num", "q": "What is the order of rotational symmetry of a rectangle (not a square)?", "a": "2" },
+            { "t": "num", "q": "What is the order of rotational symmetry of a regular hexagon?", "a": "6" },
+            { "t": "tf", "q": "A parallelogram that is not a rectangle or rhombus has rotational symmetry of order 2 but no axes of symmetry.", "a": true, "d": "H" },
+            { "t": "tf", "q": "For a regular polygon, the number of axes of symmetry equals the order of rotational symmetry.", "a": true },
+            { "t": "num", "q": "A figure has rotational symmetry of order 5. Through how many degrees must it be turned to fit onto itself for the first time?", "a": "72", "d": "H" }
+          ]
+        },
+        {
+          "n": 12,
+          "title": "Triangles and Quadrilaterals",
+          "questions": [
+            { "t": "num", "q": "Two angles of a triangle are 50° and 65°. Find the third angle in degrees.", "a": "65" },
+            { "t": "num", "q": "Three angles of a quadrilateral are 80°, 95° and 110°. Find the fourth angle in degrees.", "a": "75" },
+            { "t": "num", "q": "What is the sum of the interior angles of a quadrilateral, in degrees?", "a": "360", "d": "E" },
+            { "t": "num", "q": "What is the sum of the exterior angles of a triangle (one at each vertex), in degrees?", "a": "360" },
+            { "t": "num", "q": "An exterior angle of a triangle is 120°. One interior opposite angle is 45°. Find the other interior opposite angle in degrees.", "a": "75" },
+            { "t": "num", "q": "Each base angle of an isosceles triangle is 70°. Find the angle at the apex in degrees.", "a": "40" },
+            { "t": "num", "q": "The angles of a quadrilateral are $x$, $2x$, $3x$ and $4x$. Find $x$ in degrees.", "a": "36", "d": "H" }
+          ]
+        },
+        {
+          "n": 13,
+          "title": "Fractions (Part I)",
+          "questions": [
+            { "t": "num", "q": "Find $\\frac{2}{5} \\times 15$.", "a": "6" },
+            { "t": "num", "q": "Find $\\frac{3}{4} \\times \\frac{2}{9}$.", "a": "1/6" },
+            { "t": "num", "q": "Find $\\frac{5}{6} \\times 1\\frac{1}{5}$.", "a": "1", "e": "$1\\frac{1}{5} = \\frac{6}{5}$, so $\\frac{5}{6} \\times \\frac{6}{5} = 1$." },
+            { "t": "num", "q": "Find $1\\frac{1}{2} \\times 2\\frac{2}{3}$.", "a": "4" },
+            { "t": "num", "q": "Find $\\frac{2}{3}$ of 45.", "a": "30" },
+            { "t": "num", "q": "Find $2\\frac{1}{4} \\times 1\\frac{1}{3}$.", "a": "3" },
+            { "t": "num", "q": "A tank holds 240 litres. It is $\\frac{3}{8}$ full. How many litres are in it?", "a": "90" }
+          ]
+        },
+        {
+          "n": 14,
+          "title": "Fractions (Part II)",
+          "questions": [
+            { "t": "num", "q": "Write the reciprocal of $\\frac{3}{7}$.", "a": "7/3" },
+            { "t": "num", "q": "Find $\\frac{4}{5} \\div 2$.", "a": "2/5" },
+            { "t": "num", "q": "Find $6 \\div \\frac{3}{4}$.", "a": "8" },
+            { "t": "num", "q": "Find $\\frac{5}{8} \\div \\frac{5}{16}$.", "a": "2" },
+            { "t": "num", "q": "Find $3\\frac{1}{3} \\div 5$.", "a": "2/3" },
+            { "t": "num", "q": "Find $2\\frac{1}{4} \\div 1\\frac{1}{2}$.", "a": "3/2" },
+            { "t": "num", "q": "How many pieces of ribbon $\\frac{3}{4}$ m long can be cut from a 9 m ribbon?", "a": "12", "d": "H" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Part II",
+      "chapters": [
+        {
+          "n": 15,
+          "title": "Decimal Numbers",
+          "questions": [
+            { "t": "num", "q": "Find $12 \\times 0.4$.", "a": "4.8" },
+            { "t": "num", "q": "Find $2.5 \\times 1.4$.", "a": "3.5" },
+            { "t": "num", "q": "Find $0.3 \\times 0.02$.", "a": "0.006" },
+            { "t": "num", "q": "Find $6 \\div 0.2$.", "a": "30" },
+            { "t": "num", "q": "Find $4.8 \\div 0.6$.", "a": "8" },
+            { "t": "num", "q": "Find $0.144 \\div 1.2$.", "a": "0.12" },
+            { "t": "num", "q": "1 kg of sugar costs Rs. 245.50. Find the cost in rupees of 2.4 kg.", "a": "589.2", "d": "H" }
+          ]
+        },
+        {
+          "n": 16,
+          "title": "Ratios",
+          "questions": [
+            { "t": "num", "q": "The ratio of $A$ to $B$ is 3 : 5. Write $\\frac{A}{B}$ as a fraction.", "a": "3/5" },
+            { "t": "mcq", "q": "$a : b = 2 : 3$ and $b : c = 3 : 4$. Find $a : b : c$.", "o": ["2 : 3 : 4", "2 : 9 : 4", "6 : 9 : 12", "3 : 2 : 4"], "a": 0 },
+            { "t": "mcq", "q": "$a : b = 1 : 2$ and $b : c = 3 : 5$. Find $a : b : c$.", "o": ["3 : 6 : 10", "1 : 2 : 5", "1 : 6 : 5", "3 : 2 : 5"], "a": 0, "e": "Make $b$ the same: $a : b = 3 : 6$ and $b : c = 6 : 10$." },
+            { "t": "num", "q": "Rs. 1 800 is shared among three people in the ratio 2 : 3 : 4. How many rupees does the person with the largest share get?", "a": "800" },
+            { "t": "num", "q": "The angles of a triangle are in the ratio 2 : 3 : 4. Find the largest angle in degrees.", "a": "80" },
+            { "t": "num", "q": "A concrete mix uses cement, sand and metal in the ratio 1 : 2 : 4. How many kg of metal are needed with 30 kg of cement?", "a": "120" },
+            { "t": "num", "q": "The ratio of Nimal's age to Saman's is 3 : 4 and Saman's to Kamal's is 2 : 3. Nimal is 9 years old. How old is Kamal?", "a": "18", "d": "H", "e": "$N : S : K = 3 : 4 : 6$; one part is $9 \\div 3 = 3$, so Kamal is $6 \\times 3 = 18$." }
+          ]
+        },
+        {
+          "n": 17,
+          "title": "Equations",
+          "questions": [
+            { "t": "num", "q": "Solve $\\frac{x}{3} + 2 = 7$.", "a": "15" },
+            { "t": "num", "q": "Solve $\\frac{2x}{5} = 4$.", "a": "10" },
+            { "t": "num", "q": "Solve $3(x - 2) = 12$.", "a": "6" },
+            { "t": "num", "q": "Solve $2(x + 5) - 3 = 15$.", "a": "4" },
+            { "t": "num", "q": "Solve $\\frac{1}{4}(y + 6) = 5$.", "a": "14" },
+            { "t": "num", "q": "Solve $5 - 2(a - 1) = 1$.", "a": "3" },
+            { "t": "num", "q": "Half of a number, plus 8, equals 20. What is the number?", "a": "24", "d": "H" }
+          ]
+        },
+        {
+          "n": 18,
+          "title": "Percentages",
+          "questions": [
+            { "t": "num", "q": "Find 15% of 400.", "a": "60" },
+            { "t": "num", "q": "Write 35% as a fraction in its simplest form.", "a": "7/20" },
+            { "t": "num", "q": "Write the ratio 3 : 5 as a percentage of the whole (the first part out of the total).", "a": "37.5", "d": "H", "e": "$\\frac{3}{8} \\times 100\\% = 37.5\\%$." },
+            { "t": "num", "q": "20% of a number is 36. Find the number.", "a": "180" },
+            { "t": "num", "q": "A student got 45 marks out of 60. What percentage is that?", "a": "75" },
+            { "t": "num", "q": "In a village, 30% of the 1 200 people are children. How many are children?", "a": "360" },
+            { "t": "num", "q": "A school spent 40% of its funds, which was Rs. 18 000. Find the total funds in rupees.", "a": "45000" }
+          ]
+        },
+        {
+          "n": 19,
+          "title": "Sets",
+          "questions": [
+            { "t": "tf", "q": "If $A = \\{2, 4, 6\\}$, then $4 \\in A$.", "a": true, "d": "E" },
+            { "t": "tf", "q": "If $A = \\{2, 4, 6\\}$, then $5 \\in A$.", "a": false },
+            { "t": "num", "q": "$P = \\{$prime numbers less than 20$\\}$. Find $n(P)$.", "a": "8", "e": "2, 3, 5, 7, 11, 13, 17, 19." },
+            { "t": "mcq", "q": "Which symbol denotes the null (empty) set?", "o": ["$\\emptyset$", "$\\in$", "$\\notin$", "$n$"], "a": 0 },
+            { "t": "num", "q": "$B = \\{$even numbers between 1 and 3$\\}$. Find $n(B)$.", "a": "1" },
+            { "t": "tf", "q": "The set of whole numbers between 4 and 5 is a null set.", "a": true },
+            { "t": "num", "q": "$C = \\{$multiples of 6 less than 50$\\}$. Find $n(C)$ (do not count 0).", "a": "8", "d": "H" }
+          ]
+        },
+        {
+          "n": 20,
+          "title": "Area",
+          "questions": [
+            { "t": "num", "q": "Find the area in cm² of a triangle with base 10 cm and height 6 cm.", "a": "30" },
+            { "t": "num", "q": "A triangle has area 42 cm² and base 12 cm. Find its height in cm.", "a": "7" },
+            { "t": "num", "q": "Find the total surface area in cm² of a cube of edge 5 cm.", "a": "150" },
+            { "t": "num", "q": "Find the total surface area in cm² of a cuboid 6 cm × 4 cm × 3 cm.", "a": "108", "e": "$2(6 \\times 4 + 6 \\times 3 + 4 \\times 3) = 2(24 + 18 + 12) = 108$." },
+            { "t": "num", "q": "A right-angled triangle has the two sides next to the right angle 8 cm and 5 cm. Find its area in cm².", "a": "20" },
+            { "t": "num", "q": "A figure is a rectangle 10 cm by 6 cm with a triangle of base 6 cm and height 4 cm on one short side. Find its area in cm².", "a": "72" },
+            { "t": "num", "q": "A cube has total surface area 96 cm². Find the length of its edge in cm.", "a": "4", "d": "H" }
+          ]
+        },
+        {
+          "n": 21,
+          "title": "Time",
+          "questions": [
+            { "t": "num", "q": "The Earth turns 360° in 24 hours. How many degrees does it turn in 1 hour?", "a": "15" },
+            { "t": "num", "q": "How many minutes of time correspond to 1° of longitude?", "a": "4", "e": "1 hour (60 minutes) for 15°, so 4 minutes per degree." },
+            { "t": "mcq", "q": "Sri Lanka's standard time is GMT + 5:30. When it is 12:00 noon GMT, what time is it in Sri Lanka?", "o": ["5:30 p.m.", "6:30 a.m.", "12:00 midnight", "7:30 a.m."], "a": 0 },
+            { "t": "mcq", "q": "It is 10:00 a.m. in Sri Lanka (GMT + 5:30). What is the GMT time?", "o": ["4:30 a.m.", "3:30 p.m.", "5:30 a.m.", "4:30 p.m."], "a": 0 },
+            { "t": "tf", "q": "When you cross the International Date Line travelling west, the date moves forward by one day.", "a": true, "d": "H" },
+            { "t": "num", "q": "Place A is at longitude 30° E and place B at 75° E. How many hours ahead is B's local time?", "a": "3" },
+            { "t": "tf", "q": "Places east of Greenwich have local times ahead of Greenwich time.", "a": true }
+          ]
+        },
+        {
+          "n": 22,
+          "title": "Volume and Capacity",
+          "questions": [
+            { "t": "num", "q": "Find the volume in cm³ of a cuboid 8 cm × 5 cm × 4 cm.", "a": "160" },
+            { "t": "num", "q": "Find the volume in cm³ of a cube with edge 6 cm.", "a": "216" },
+            { "t": "num", "q": "How many millilitres of water does a 1 000 cm³ container hold when full?", "a": "1000", "e": "1 cm³ holds 1 ml." },
+            { "t": "num", "q": "A tank 1 m × 80 cm × 50 cm is full of water. How many litres does it hold?", "a": "400", "e": "$100 \\times 80 \\times 50 = 400\\,000$ cm³ $= 400$ l." },
+            { "t": "num", "q": "A cuboid has volume 360 cm³, length 10 cm and width 6 cm. Find its height in cm.", "a": "6" },
+            { "t": "num", "q": "How many cubes of edge 2 cm can be packed into a box 10 cm × 6 cm × 4 cm?", "a": "30" },
+            { "t": "num", "q": "A tank 2 m long and 1.5 m wide holds 4 500 l of water. How deep is the water in metres?", "a": "1.5", "d": "H" }
+          ]
+        },
+        {
+          "n": 23,
+          "title": "Circles",
+          "questions": [
+            { "t": "mcq", "q": "A straight line segment joining two points on a circle is called", "o": ["a chord", "a radius", "an arc", "a sector"], "a": 0 },
+            { "t": "mcq", "q": "The region between a chord and its arc is called", "o": ["a segment", "a sector", "a radius", "a diameter"], "a": 0 },
+            { "t": "mcq", "q": "The region bounded by two radii and an arc is called", "o": ["a sector", "a segment", "a chord", "a tangent"], "a": 0 },
+            { "t": "tf", "q": "A diameter is a chord.", "a": true },
+            { "t": "tf", "q": "A circle has exactly two axes of symmetry.", "a": false, "e": "It has infinitely many: every diameter is one." },
+            { "t": "num", "q": "The longest chord of a circle is 14 cm. What is the radius in cm?", "a": "7" },
+            { "t": "mcq", "q": "A sector of angle 180° is called a", "o": ["semicircle", "quadrant", "chord", "segment"], "a": 0, "d": "H" }
+          ]
+        },
+        {
+          "n": 24,
+          "title": "Location of a Place",
+          "questions": [
+            { "t": "mcq", "q": "The direction “N 40° E” means", "o": ["turn 40° from north towards east", "turn 40° from east towards north", "turn 40° from south towards east", "40 km north-east"], "a": 0 },
+            { "t": "mcq", "q": "North-east can also be written as", "o": ["N 45° E", "N 90° E", "S 45° E", "E 45° N only"], "a": 0 },
+            { "t": "mcq", "q": "What direction is directly opposite to N 30° E?", "o": ["S 30° W", "S 30° E", "N 30° W", "S 60° W"], "a": 0, "d": "H" },
+            { "t": "mcq", "q": "The direction S 60° W lies between", "o": ["south and west", "north and west", "south and east", "north and east"], "a": 0 },
+            { "t": "num", "q": "A man walks 3 km north and then 4 km east. How far in km is he from his starting point?", "a": "5", "d": "H" },
+            { "t": "tf", "q": "In the notation used, angles are measured from north or south, not from east or west.", "a": true },
+            { "t": "num", "q": "A scale drawing uses 1 cm for 2 km. A place 9 km away is drawn how many cm from the starting point?", "a": "4.5" }
+          ]
+        },
+        {
+          "n": 25,
+          "title": "The Number Line and Cartesian Plane",
+          "questions": [
+            { "t": "mcq", "q": "Which is greater?", "o": ["$\\frac{3}{4}$", "$0.7$"], "a": 0, "e": "$\\frac{3}{4} = 0.75 > 0.7$." },
+            { "t": "mcq", "q": "Which whole numbers satisfy $x > 2$ and $x \\leq 5$?", "o": ["3, 4, 5", "2, 3, 4, 5", "3, 4", "2, 3, 4"], "a": 0 },
+            { "t": "num", "q": "How many integers satisfy $-2 < x < 3$?", "a": "4", "e": "$-1, 0, 1, 2$." },
+            { "t": "mcq", "q": "In which quadrant is the point $(-3, 4)$?", "o": ["Second", "First", "Third", "Fourth"], "a": 0 },
+            { "t": "mcq", "q": "In which quadrant is the point $(2, -5)$?", "o": ["Fourth", "First", "Second", "Third"], "a": 0 },
+            { "t": "mcq", "q": "Which point lies on the line $x = 3$?", "o": ["(3, -2)", "(-2, 3)", "(0, 3)", "(2, 2)"], "a": 0 },
+            { "t": "mcq", "q": "Which point lies on the line $y = x$?", "o": ["(-4, -4)", "(4, -4)", "(0, 4)", "(4, 0)"], "a": 0, "d": "H" }
+          ]
+        },
+        {
+          "n": 26,
+          "title": "Construction of Triangles",
+          "questions": [
+            { "t": "tf", "q": "A triangle can be drawn with sides 3 cm, 4 cm and 8 cm.", "a": false, "e": "$3 + 4 = 7$, which is less than 8." },
+            { "t": "tf", "q": "A triangle can be drawn with sides 5 cm, 6 cm and 10 cm.", "a": true },
+            { "t": "tf", "q": "A triangle can be drawn with sides 4 cm, 5 cm and 9 cm.", "a": false, "d": "H", "e": "$4 + 5 = 9$ is not greater than 9, so the points would be in a straight line." },
+            { "t": "mcq", "q": "In any triangle, the sum of the lengths of any two sides is", "o": ["greater than the third side", "equal to the third side", "less than the third side", "twice the third side"], "a": 0 },
+            { "t": "num", "q": "Two sides of a triangle are 6 cm and 9 cm. The third side is a whole number of centimetres. What is its largest possible length in cm?", "a": "14", "d": "H" },
+            { "t": "num", "q": "Two sides of a triangle are 6 cm and 9 cm. The third side is a whole number of centimetres. What is its smallest possible length in cm?", "a": "4", "d": "H" },
+            { "t": "mcq", "q": "To construct a triangle given its three sides, which instruments are used?", "o": ["A straight edge and a pair of compasses", "A protractor only", "A set square only", "A calculator"], "a": 0 }
+          ]
+        },
+        {
+          "n": 27,
+          "title": "Data Representation and Interpretation",
+          "questions": [
+            { "t": "num", "q": "Find the mean of 4, 7, 9, 10, 15.", "a": "9" },
+            { "t": "num", "q": "Find the median of 3, 8, 5, 12, 7.", "a": "7", "e": "In order: 3, 5, 7, 8, 12; the middle value is 7." },
+            { "t": "num", "q": "Find the mode of 2, 5, 5, 6, 7, 5, 8, 6.", "a": "5" },
+            { "t": "num", "q": "Find the range of 23, 41, 17, 35, 29.", "a": "24" },
+            { "t": "num", "q": "Find the median of 10, 4, 8, 6.", "a": "7", "e": "In order: 4, 6, 8, 10; the median is the mean of 6 and 8." },
+            { "t": "num", "q": "In a stem and leaf diagram, stem 3 with leaf 7 stands for 37. Stems and leaves: 2 | 4 8, 3 | 1 5 7, 4 | 0 2. What is the maximum value?", "a": "42" },
+            { "t": "num", "q": "Same diagram: 2 | 4 8, 3 | 1 5 7, 4 | 0 2. What is the range?", "a": "18", "d": "H" }
+          ]
+        },
+        {
+          "n": 28,
+          "title": "Scale Diagrams",
+          "questions": [
+            { "t": "num", "q": "A scale diagram uses 1 : 200. A line is 4.5 cm on the drawing. What is the actual length in metres?", "a": "9" },
+            { "t": "num", "q": "Using a scale of 1 : 500, a 60 m wall is drawn how many cm long?", "a": "12" },
+            { "t": "num", "q": "On a plan with scale 1 cm to 4 m, a room is 3 cm by 2.5 cm. What is the actual area of the room in m²?", "a": "120", "d": "H" },
+            { "t": "num", "q": "A rectangular field 80 m by 50 m is drawn with scale 1 : 1000. How long in cm is the longer side on the drawing?", "a": "8" },
+            { "t": "mcq", "q": "A scale of 1 : 50 000 means 1 cm on the map is", "o": ["500 m", "50 m", "5 km", "50 km"], "a": 0 },
+            { "t": "num", "q": "On a map with scale 1 : 50 000, two places are 7 cm apart. What is the actual distance in km?", "a": "3.5" },
+            { "t": "tf", "q": "The angles in a scale diagram are the same as the real angles.", "a": true }
+          ]
+        },
+        {
+          "n": 29,
+          "title": "Probability",
+          "questions": [
+            { "t": "num", "q": "A fair die is rolled. What is the theoretical probability of getting a 4?", "a": "1/6" },
+            { "t": "num", "q": "A fair die is rolled. What is the probability of getting an even number?", "a": "1/2" },
+            { "t": "num", "q": "A bag has 3 red and 5 blue balls. One is drawn at random. What is the probability it is red?", "a": "3/8" },
+            { "t": "num", "q": "A coin was tossed 50 times and showed heads 22 times. What is the experimental probability of heads?", "a": "11/25" },
+            { "t": "num", "q": "What is the probability of an event that is certain to happen?", "a": "1", "d": "E" },
+            { "t": "num", "q": "A die is rolled. What is the probability of getting a number greater than 6?", "a": "0" },
+            { "t": "num", "q": "The digits 1 to 9 are written on cards and one is picked at random. What is the probability it is a prime number?", "a": "4/9", "d": "H" }
+          ]
+        },
+        {
+          "n": 30,
+          "title": "Tessellation",
+          "questions": [
+            { "t": "mcq", "q": "A tessellation made of one kind of regular polygon, with the same arrangement at every vertex, is", "o": ["a regular tessellation", "a semi-regular tessellation", "not a tessellation", "a net"], "a": 0 },
+            { "t": "num", "q": "How many regular tessellations are there?", "a": "3", "e": "Using equilateral triangles, squares or regular hexagons." },
+            { "t": "num", "q": "Each interior angle of a regular hexagon is how many degrees?", "a": "120" },
+            { "t": "num", "q": "Each interior angle of a regular octagon is how many degrees?", "a": "135" },
+            { "t": "tf", "q": "Two regular octagons and one square can meet at a vertex without gaps.", "a": true, "e": "$135 + 135 + 90 = 360$." },
+            { "t": "tf", "q": "Regular pentagons alone can form a tessellation.", "a": false, "d": "H", "e": "108° does not divide 360° exactly." },
+            { "t": "mcq", "q": "A tessellation using two or more kinds of regular polygons with the same arrangement at every vertex is", "o": ["semi-regular", "regular", "pure", "random"], "a": 0 }
+          ]
+        }
+      ]
+    }
+  ]
+}

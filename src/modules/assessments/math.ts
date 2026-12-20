@@ -46,6 +46,21 @@ function splitSymbol(name: string): MathNode {
   return parts.slice(1).reduce<MathNode>((acc, p) => new math.OperatorNode("*", "multiply", [acc, new math.SymbolNode(p)]), new math.SymbolNode(parts[0]!));
 }
 
+/**
+ * "a(x+y)" and "3m(2m-3)" mean a·(x+y) and 3m·(2m−3) in school algebra, but
+ * mathjs reads a letter before a bracket as a function call. Turn calls of
+ * short names (1 to 3 letters) that aren't allowed functions back into products.
+ */
+function bracketsAsProducts(node: MathNode): MathNode {
+  return node.transform((n) => {
+    if (n.type !== "FunctionNode") return n;
+    const f = n as unknown as { fn: MathNode & { name?: string }; args: MathNode[] };
+    const name = f.fn.name;
+    if (!name || FUNCTIONS.has(name) || !/^[a-z]{1,3}$/i.test(name) || f.args.length !== 1) return n;
+    return new math.OperatorNode("*", "multiply", [new math.SymbolNode(name), new math.ParenthesisNode(bracketsAsProducts(f.args[0]!))]);
+  });
+}
+
 function check(node: MathNode): void {
   node.traverse((n, _path, parent) => {
     switch (n.type) {
@@ -89,6 +104,7 @@ export function parseAnswer(input: string): MathNode {
   } catch {
     throw new MathInputError("Check the brackets and symbols.");
   }
+  node = bracketsAsProducts(node);
   check(node);
   return node.transform((n, _p, parent) => {
     const isFnName = parent?.type === "FunctionNode" && (parent as unknown as { fn: MathNode }).fn === n;
