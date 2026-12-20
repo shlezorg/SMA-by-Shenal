@@ -1,4 +1,5 @@
-import type { PrismaClient } from "@/generated/prisma/client";
+import { randomUUID } from "node:crypto";
+import type { Prisma, PrismaClient } from "@/generated/prisma/client";
 import { requirePermission, type Viewer } from "@/lib/auth/permissions";
 import { slugify, uniqueSlug } from "@/modules/admin/academics";
 import { AssessmentError } from "./errors";
@@ -118,6 +119,8 @@ export async function importTextbookPack(db: Db, viewer: Viewer | null, packId: 
             (await tx.question.findMany({ where: { topicId: topic.id }, select: { id: true, stem: true } })).map((q) => [q.stem.trim(), q.id]),
           );
           const ids: string[] = [];
+          const rows: Prisma.QuestionCreateManyInput[] = [];
+          const optionRows: Prisma.QuestionOptionCreateManyInput[] = [];
           for (const pq of ch.questions) {
             const d = questionSchema.parse(toQuestionInput(pq, topic.id));
             const found = existing.get(d.stem);
@@ -127,25 +130,29 @@ export async function importTextbookPack(db: Db, viewer: Viewer | null, packId: 
               continue;
             }
             const { options, answerSpec } = toRecord(d);
-            const q = await tx.question.create({
-              data: {
-                type: d.type,
-                stem: d.stem,
-                explanation: d.explanation,
-                difficulty: d.difficulty,
-                marks: d.marks,
-                topicId: topic.id,
-                gradeId: grade.id,
-                medium: course.medium,
-                answerSpec,
-                status: "PUBLISHED",
-                createdById: viewer!.id,
-                options: { create: options.map((o, i) => ({ ...o, sortOrder: i })) },
-              },
-              select: { id: true },
+            const id = randomUUID();
+            rows.push({
+              id,
+              type: d.type,
+              stem: d.stem,
+              explanation: d.explanation,
+              difficulty: d.difficulty,
+              marks: d.marks,
+              topicId: topic.id,
+              gradeId: grade.id,
+              medium: course.medium,
+              answerSpec,
+              status: "PUBLISHED",
+              createdById: viewer!.id,
             });
-            ids.push(q.id);
+            options.forEach((o, i) => optionRows.push({ questionId: id, content: o.content, isCorrect: o.isCorrect, sortOrder: i }));
+            ids.push(id);
             r.questions++;
+          }
+          // One insert per table keeps a whole grade fast on a remote database.
+          if (rows.length) {
+            await tx.question.createMany({ data: rows });
+            await tx.questionOption.createMany({ data: optionRows });
           }
           const qt = quizTitle(ch);
           if (await tx.assessment.findFirst({ where: { courseId, title: qt }, select: { id: true } })) {

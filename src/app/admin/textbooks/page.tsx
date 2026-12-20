@@ -61,7 +61,7 @@ export default async function TextbooksPage({ searchParams }: PageProps<"/admin/
               <p>
                 Importing adds one part per textbook part, one topic per chapter, the chapter’s questions to the question bank, and a{" "}
                 <strong>draft</strong> quiz for each chapter. Nothing is shown to students until you publish a quiz. You can run an
-                import again: anything already there is kept as it is.
+                import again: anything already there is kept as it is, so if one is interrupted, just run it again.
               </p>
             </div>
             {packs.length === 0 ? (
