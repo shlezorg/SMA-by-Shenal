@@ -24,6 +24,12 @@ const schema = z
     SMTP_PASSWORD: opt(z.string()),
     SMTP_HOST: opt(z.string()),
     SMTP_PORT: opt(z.coerce.number().int().positive()),
+    // Anthropic API for the teacher's "Generate with AI" question tool. Leave unset to switch it off.
+    ANTHROPIC_API_KEY: opt(z.string().min(20)),
+    /** Model used for question generation. Defaults to claude-opus-5-5. */
+    AI_MODEL: opt(z.string()),
+    /** Questions a teacher may generate per 24 hours (admins are limited too). Default 100. */
+    AI_DAILY_QUESTION_LIMIT: opt(z.coerce.number().int().min(1).max(5000)),
     // Cloudflare R2 (S3-compatible) for lesson files. All four, or none.
     R2_ACCOUNT_ID: opt(z.string().regex(/^[a-f0-9]{32}$/, "must be the 32-character Cloudflare account ID")),
     R2_ACCESS_KEY_ID: opt(z.string()),

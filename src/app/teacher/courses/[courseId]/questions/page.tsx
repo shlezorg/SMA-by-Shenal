@@ -4,21 +4,27 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ListChecks, Plus } from "lucide-react";
 import { AssessmentFlash } from "@/components/assessments/flash";
 import { RolePortal } from "@/components/layout/role-portal";
+import { PendingButton } from "@/components/admin/pending-button";
 import { ConfirmButton } from "@/components/teaching/confirm-button";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Select } from "@/components/ui/input";
+import { Select, Textarea } from "@/components/ui/input";
+import { Alert } from "@/components/ui/alert";
 import { db } from "@/lib/db";
 import { DIFFICULTY_LABEL, marksLabel, QUESTION_TYPE_SHORT, snippet, STATUS_BADGE } from "@/modules/assessments/labels";
+import { aiEnabled, MAX_PER_REQUEST } from "@/modules/assessments/ai-generate";
 import { listCourseTopics, listQuestions } from "@/modules/assessments/questions";
 import { getCourseForStaff } from "@/modules/teaching/content";
 import { loadOr404, UUID_RE } from "@/modules/teaching/page-helpers";
 import { TEACHING_ROLES } from "@/modules/teaching/roles";
-import { deleteQuestionAction, duplicateQuestionAction, setQuestionStatusAction } from "../../../assessment-actions";
+import { deleteQuestionAction, generateQuestionsAction, duplicateQuestionAction, setQuestionStatusAction } from "../../../assessment-actions";
 
 /** Rendered per request: reads the session, search params or live data. */
 export const instant = false;
+
+/** AI generation can take a minute. */
+export const maxDuration = 120;
 
 export const metadata: Metadata = { title: "Question bank" };
 
@@ -53,6 +59,68 @@ export default async function QuestionBankPage({ params, searchParams }: PagePro
               )}
             </header>
             <AssessmentFlash ok={sp.ok} error={sp.error} />
+            {sp.ok === "ai-generated" && (
+              <Alert
+                tone="success"
+                title={`${Number(sp.saved) || 0} draft question${Number(sp.saved) === 1 ? "" : "s"} added${Number(sp.rejected) > 0 ? `; ${Number(sp.rejected)} thrown away because their answer key did not check out` : ""}.`}
+              >
+                Read each one, fix anything wrong, then press Publish. Students see nothing until you do.
+              </Alert>
+            )}
+
+            {topics.length > 0 && aiEnabled() && (
+              <details className="rounded-[var(--radius-card)] border border-ink-200 bg-white p-4">
+                <summary className="cursor-pointer font-semibold text-ink-900">Write draft questions with AI</summary>
+                <form action={generateQuestionsAction} className="mt-4 grid gap-3 sm:grid-cols-3">
+                  <input type="hidden" name="courseId" value={courseId} />
+                  <label className="flex flex-col gap-1 text-sm font-semibold text-ink-800 sm:col-span-3">
+                    Topic
+                    <Select name="topicId" required defaultValue={topicId ?? ""}>
+                      <option value="" disabled>
+                        Choose a topic
+                      </option>
+                      {topics.map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {t.subject.title}: {t.title}
+                        </option>
+                      ))}
+                    </Select>
+                  </label>
+                  <label className="flex flex-col gap-1 text-sm font-semibold text-ink-800">
+                    How many
+                    <Select name="count" defaultValue="5">
+                      {Array.from({ length: MAX_PER_REQUEST }, (_, i) => i + 1).map((n) => (
+                        <option key={n} value={n}>
+                          {n}
+                        </option>
+                      ))}
+                    </Select>
+                  </label>
+                  <label className="flex flex-col gap-1 text-sm font-semibold text-ink-800">
+                    Difficulty
+                    <Select name="difficulty" defaultValue="MIXED">
+                      <option value="MIXED">Mixed</option>
+                      <option value="EASY">Easy</option>
+                      <option value="MEDIUM">Medium</option>
+                      <option value="HARD">Hard</option>
+                      <option value="CHALLENGE">Challenge</option>
+                    </Select>
+                  </label>
+                  <label className="flex flex-col gap-1 text-sm font-semibold text-ink-800 sm:col-span-3">
+                    Notes for the AI (optional)
+                    <Textarea name="focus" rows={2} maxLength={600} placeholder="For example: word problems about bus fares, no decimals" />
+                  </label>
+                  <div className="sm:col-span-3">
+                    <PendingButton pendingText="Writing questions… this can take a minute" size="sm">
+                      Write draft questions
+                    </PendingButton>
+                    <p className="mt-2 text-sm text-ink-600">
+                      Questions are saved as drafts. The AI can make mistakes, so check every answer before you publish. In Sinhala courses, have a Sinhala-speaking teacher read them.
+                    </p>
+                  </div>
+                </form>
+              </details>
+            )}
 
             {topics.length === 0 ? (
               <EmptyState icon={ListChecks} title="Add a topic first" description="Questions belong to a topic. Add subjects and topics on the course outline, then come back." />
