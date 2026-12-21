@@ -11,17 +11,22 @@ import type { Medium } from "@/generated/prisma/enums";
 import { cn } from "@/lib/cn";
 import { db } from "@/lib/db";
 import { listActiveGrades, listPublishedCourses, parseGradeLevel, parseMedium } from "@/modules/public/catalogue";
+import { getT } from "@/i18n/server";
+
+/** Rendered per request: the language comes from the visitor's cookie. */
+export const instant = false;
 
 export const metadata: Metadata = {
   title: "Courses",
   description: "Maths courses by grade and medium at SMA by Shenal.",
 };
 
-export default function CoursesPage({ searchParams }: PageProps<"/courses">) {
+export default async function CoursesPage({ searchParams }: PageProps<"/courses">) {
+  const { t } = await getT();
   return (
     <>
-      <PageIntro eyebrow="Courses" title="Maths courses by grade">
-        Every course follows the school syllabus for its grade, one topic at a time.
+      <PageIntro eyebrow="Courses" title={t("Maths courses by grade")}>
+        {t("Every course follows the school syllabus for its grade, one topic at a time.")}
       </PageIntro>
       <Container className="py-10 sm:py-14">
         <Suspense fallback={<div className="h-64 animate-pulse rounded-[var(--radius-card)] bg-ink-100" aria-hidden="true" />}>
@@ -56,6 +61,7 @@ function FilterChip({ to, active, children }: { to: string; active: boolean; chi
 }
 
 async function CourseList({ searchParams }: { searchParams: PageProps<"/courses">["searchParams"] }) {
+  const { t } = await getT();
   const sp = await searchParams;
   const grade = parseGradeLevel(sp.grade);
   const medium = parseMedium(sp.medium);
@@ -65,25 +71,25 @@ async function CourseList({ searchParams }: { searchParams: PageProps<"/courses"
     <div className="flex flex-col gap-8">
       {grades.length > 0 && (
         <div className="flex flex-col gap-3">
-          <nav aria-label="Filter by grade" className="flex flex-wrap gap-2">
+          <nav aria-label={t("Filter by grade")} className="flex flex-wrap gap-2">
             <FilterChip to={href(undefined, medium)} active={grade === undefined}>
-              All grades
+              {t("All grades")}
             </FilterChip>
             {grades.map((g) => (
               <FilterChip key={g.id} to={href(g.level, medium)} active={grade === g.level}>
-                {g.name}
+                {t(g.name)}
               </FilterChip>
             ))}
           </nav>
-          <nav aria-label="Filter by medium" className="flex flex-wrap gap-2">
+          <nav aria-label={t("Filter by medium")} className="flex flex-wrap gap-2">
             <FilterChip to={href(grade, undefined)} active={!medium}>
-              Both mediums
+              {t("Both mediums")}
             </FilterChip>
             <FilterChip to={href(grade, "SINHALA")} active={medium === "SINHALA"}>
-              Sinhala medium
+              {t("Sinhala medium")}
             </FilterChip>
             <FilterChip to={href(grade, "ENGLISH")} active={medium === "ENGLISH"}>
-              English medium
+              {t("English medium")}
             </FilterChip>
           </nav>
         </div>
@@ -92,11 +98,11 @@ async function CourseList({ searchParams }: { searchParams: PageProps<"/courses"
       {courses.length === 0 ? (
         <EmptyState
           icon={BookOpen}
-          title={grade !== undefined || medium ? "No courses match this choice yet" : "Courses are being prepared"}
-          description="Published courses appear here as soon as the academy opens them. Contact us to ask about the next intake."
+          title={grade !== undefined || medium ? t("No courses match this choice yet") : t("Courses are being prepared")}
+          description={t("Published courses appear here as soon as the academy opens them. Contact us to ask about the next intake.")}
           action={
             <ButtonLink href="/contact" variant="secondary" size="sm">
-              Contact the academy
+              {t("Contact the academy")}
             </ButtonLink>
           }
         />

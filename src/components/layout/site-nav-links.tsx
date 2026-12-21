@@ -12,7 +12,7 @@ export function isActivePath(pathname: string, href: string): boolean {
 
 const styles = {
   desktop:
-    "rounded-lg px-3.5 py-2 text-[0.9375rem] font-medium text-ink-700 transition-colors hover:bg-ink-100 hover:text-ink-900 aria-[current=page]:bg-brand-50 aria-[current=page]:text-brand-700",
+    "rounded-lg px-3 py-2 text-[0.9375rem] font-medium whitespace-nowrap text-ink-700 transition-colors hover:bg-ink-100 hover:text-ink-900 aria-[current=page]:bg-brand-50 aria-[current=page]:text-brand-700",
   mobile: "block rounded-lg px-3 py-2.5 font-medium text-ink-800 hover:bg-ink-100 aria-[current=page]:bg-brand-50 aria-[current=page]:text-brand-700",
 };
 

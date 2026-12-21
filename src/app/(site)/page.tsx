@@ -22,6 +22,10 @@ import { MathText } from "@/components/ui/math";
 import { site } from "@/config/site";
 import { db } from "@/lib/db";
 import { listActiveGrades } from "@/modules/public/catalogue";
+import { getT } from "@/i18n/server";
+
+/** Rendered per request: the language comes from the visitor's cookie. */
+export const instant = false;
 
 export const metadata: Metadata = {
   title: { absolute: "SMA by Shenal | Smart Maths Academy" },
@@ -33,7 +37,7 @@ const promises = [
   { icon: GraduationCap, label: "School curriculum aligned" },
   { icon: BarChart3, label: "Concept to exam mastery" },
   { icon: Laptop, label: "Online and on demand" },
-  { icon: UsersRound, label: `Guided by ${site.educator.name}` },
+  { icon: UsersRound, label: "Guided by {name}" },
 ];
 
 const highlights = [
@@ -85,7 +89,8 @@ const formulas = [
   { tex: "\\pi", className: "right-[1.5%] bottom-[30%] text-5xl" },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { t } = await getT();
   return (
     <>
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-50 to-white">
@@ -100,32 +105,31 @@ export default function HomePage() {
               {site.legalName}
             </span>
             <h1 className="text-4xl leading-[1.08] sm:text-5xl lg:text-[3.5rem]">
-              Master mathematics with{" "}
+              {t("Master mathematics with")}{" "}
               <span className="text-brand-600 underline decoration-brand-300 decoration-4 underline-offset-8">
-                confidence
+                {t("confidence")}
               </span>
             </h1>
             <p className="max-w-xl text-lg leading-relaxed text-ink-600">
-              Step-by-step, concept-focused maths learning for school students. Build a strong foundation, improve
-              problem-solving and reach your academic goals with guidance from{" "}
+              {t("Step-by-step, concept-focused maths learning for school students. Build a strong foundation, improve problem-solving and reach your academic goals with guidance from")}{" "}
               <strong className="text-ink-900">{site.educator.name}</strong>.
             </p>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href="/register" size="lg">
                 <PlayCircle aria-hidden="true" />
-                Start learning
+                {t("Start learning")}
                 <ArrowRight aria-hidden="true" />
               </ButtonLink>
               <ButtonLink href="/courses" size="lg" variant="secondary">
                 <Layers aria-hidden="true" />
-                View courses
+                {t("View courses")}
               </ButtonLink>
             </div>
             <ul className="mt-2 grid w-full grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
               {promises.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-center gap-2.5 text-sm font-medium text-ink-700">
                   <Icon className="size-6 shrink-0 text-brand-600" aria-hidden="true" />
-                  {label}
+                  {t(label, { name: site.educator.name })}
                 </li>
               ))}
             </ul>
@@ -154,8 +158,8 @@ export default function HomePage() {
 
       <section aria-labelledby="grades-heading" className="border-b border-ink-100 py-14">
         <Container className="flex flex-col gap-6">
-          <SectionHeading id="grades-heading" title="Choose your grade">
-            Start with your grade and follow structured, easy-to-follow lessons.
+          <SectionHeading id="grades-heading" title={t("Choose your grade")}>
+            {t("Start with your grade and follow structured, easy-to-follow lessons.")}
           </SectionHeading>
           <Suspense fallback={<GradeSkeleton />}>
             <GradeLinks />
@@ -165,16 +169,16 @@ export default function HomePage() {
 
       <section aria-labelledby="highlights-heading" className="py-14 sm:py-16">
         <Container className="flex flex-col gap-8">
-          <SectionHeading id="highlights-heading" title="How the courses are built">
-            Structured maths courses designed for real understanding and better results.
+          <SectionHeading id="highlights-heading" title={t("How the courses are built")}>
+            {t("Structured maths courses designed for real understanding and better results.")}
           </SectionHeading>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {highlights.map(({ icon: Icon, title, body }) => (
               <li key={title} className="flex gap-4 rounded-[var(--radius-card)] border border-ink-200 bg-white p-5 shadow-[var(--shadow-card)]">
                 <Icon className="mt-0.5 size-8 shrink-0 text-brand-600" aria-hidden="true" strokeWidth={1.75} />
                 <div>
-                  <h3 className="font-bold text-ink-900">{title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-600">{body}</p>
+                  <h3 className="font-bold text-ink-900">{t(title)}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-600">{t(body)}</p>
                 </div>
               </li>
             ))}
@@ -185,7 +189,7 @@ export default function HomePage() {
       <section aria-labelledby="steps-heading" className="bg-brand-800 py-14 text-white sm:py-16">
         <Container className="flex flex-col gap-8">
           <h2 id="steps-heading" className="text-2xl text-white sm:text-[1.75rem]">
-            How joining works
+            {t("How joining works")}
           </h2>
           <ol className="grid gap-6 md:grid-cols-3">
             {steps.map(({ icon: Icon, title, body }, i) => (
@@ -196,17 +200,17 @@ export default function HomePage() {
                   </span>
                   <Icon className="size-6 text-brand-200" aria-hidden="true" />
                 </div>
-                <h3 className="text-lg font-bold text-white">{title}</h3>
-                <p className="text-sm leading-relaxed text-brand-100">{body}</p>
+                <h3 className="text-lg font-bold text-white">{t(title)}</h3>
+                <p className="text-sm leading-relaxed text-brand-100">{t(body)}</p>
               </li>
             ))}
           </ol>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href="/register" className="bg-white text-brand-800 hover:bg-brand-50">
-              Create an account
+              {t("Create an account")}
             </ButtonLink>
             <ButtonLink href="/contact" variant="ghost" className="text-white ring-1 ring-white/40 hover:bg-white/10 hover:text-white">
-              Ask a question first
+              {t("Ask a question first")}
             </ButtonLink>
           </div>
         </Container>
@@ -222,16 +226,15 @@ export default function HomePage() {
             className="size-40 rounded-full object-cover ring-4 ring-brand-100 md:size-48"
           />
           <div className="flex flex-col items-start gap-3">
-            <p className="text-sm font-semibold tracking-wide text-brand-700 uppercase">Your teacher</p>
+            <p className="text-sm font-semibold tracking-wide text-brand-700 uppercase">{t("Your teacher")}</p>
             <h2 id="educator-heading" className="text-2xl sm:text-[1.75rem]">
-              Meet {site.educator.fullName}
+              {t("Meet {name}", { name: site.educator.fullName })}
             </h2>
             <p className="max-w-2xl text-ink-600">
-              {site.educator.fullName} is the founder of Smart Maths Academy. Through SMA, he aims to make mathematics
-              easier to understand through structured lessons, practical learning and examination-focused teaching.
+              {site.educator.fullName} {t("is the founder of Smart Maths Academy. Through SMA, he aims to make mathematics easier to understand through structured lessons, practical learning and examination-focused teaching.")}
             </p>
             <ButtonLink href="/about" variant="subtle">
-              About {site.educator.name}
+              {t("About {name}", { name: site.educator.name })}
               <ArrowRight aria-hidden="true" />
             </ButtonLink>
           </div>
@@ -242,15 +245,16 @@ export default function HomePage() {
 }
 
 async function GradeLinks() {
+  const { t } = await getT();
   const grades = await listActiveGrades(db);
   if (grades.length === 0) {
     return (
       <p className="rounded-[var(--radius-card)] border border-dashed border-ink-300 bg-ink-50/60 px-5 py-6 text-ink-600">
-        Grades for the new term are being set up.{" "}
+        {t("Grades for the new term are being set up.")}{" "}
         <Link href="/contact" className="font-semibold text-brand-700 underline underline-offset-4">
-          Contact the academy
+          {t("Contact the academy")}
         </Link>{" "}
-        to ask about classes.
+        {t("to ask about classes.")}
       </p>
     );
   }
@@ -264,11 +268,11 @@ async function GradeLinks() {
           >
             <GraduationCap className="size-6 text-brand-600" aria-hidden="true" />
             <span className="flex items-center justify-between text-lg font-bold text-ink-900">
-              {g.name}
+              {t(g.name)}
               <ArrowRight className="size-5 text-brand-600 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </span>
             <span className="text-xs text-ink-600">
-              {g.courseCount === 0 ? "Courses coming soon" : `${g.courseCount} ${g.courseCount === 1 ? "course" : "courses"}`}
+              {g.courseCount === 0 ? t("Courses coming soon") : g.courseCount === 1 ? t("1 course") : t("{n} courses", { n: g.courseCount })}
             </span>
           </Link>
         </li>

@@ -18,7 +18,7 @@ export function Logo({ className, inverted = false }: { className?: string; inve
       >
         <Image src="/images/brand/sma-cube.png" alt="" width={208} height={205} className="h-auto w-full" />
       </span>
-      <span className="flex flex-col leading-tight" aria-hidden="true">
+      <span className="flex flex-col leading-tight whitespace-nowrap" aria-hidden="true">
         <span className={cn("text-lg font-extrabold tracking-tight", inverted ? "text-white" : "text-ink-900")}>
           SMA by Shenal
         </span>

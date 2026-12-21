@@ -7,23 +7,28 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { db } from "@/lib/db";
 import { listBookmarks } from "@/modules/learning/lessons";
 import { setBookmarkAction } from "../actions";
+import { getT } from "@/i18n/server";
 
 /** Rendered per request: reads the session, search params or live data. */
 export const instant = false;
 
-export const metadata: Metadata = { title: "Bookmarks" };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  return { title: t("Bookmarks") };
+}
 
 export default function BookmarksPage() {
   return (
     <RolePortal roles={["STUDENT"]} navRole="STUDENT" path="/student/bookmarks" title="Bookmarks">
       {async (user) => {
+  const { t } = await getT();
         const items = await listBookmarks(db, user);
         if (items.length === 0) {
           return (
             <EmptyState
               icon={Bookmark}
-              title="No bookmarks yet"
-              description="Use the Bookmark button on any lesson to keep it here for revision."
+              title={t("No bookmarks yet")}
+              description={t("Use the Bookmark button on any lesson to keep it here for revision.")}
             />
           );
         }
@@ -42,7 +47,7 @@ export default function BookmarksPage() {
                 <form action={setBookmarkAction}>
                   <input type="hidden" name="lessonId" value={b.lessonId} />
                   <input type="hidden" name="on" value="0" />
-                  <Button type="submit" variant="ghost" size="sm">Remove</Button>
+                  <Button type="submit" variant="ghost" size="sm">{t("Remove")}</Button>
                 </form>
               </li>
             ))}

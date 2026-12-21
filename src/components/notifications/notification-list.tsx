@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { cn } from "@/lib/cn";
 import { safeInternalLink } from "@/modules/notifications";
+import { getT } from "@/i18n/server";
 
 const dateFmt = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Colombo" });
 
@@ -17,15 +18,16 @@ export interface NotificationItem {
 }
 
 /** The signed-in person's own notifications, with "mark read" forms. */
-export function NotificationList({ items, markRead, emptyText }: { items: NotificationItem[]; markRead: (form: FormData) => Promise<void>; emptyText: string }) {
-  if (items.length === 0) return <EmptyState icon={Bell} title="No notifications" description={emptyText} />;
+export async function NotificationList({ items, markRead, emptyText }: { items: NotificationItem[]; markRead: (form: FormData) => Promise<void>; emptyText: string }) {
+  const { t } = await getT();
+  if (items.length === 0) return <EmptyState icon={Bell} title={t("No notifications")} description={emptyText} />;
   const unread = items.some((n) => !n.readAt);
   return (
     <div className="flex flex-col gap-4">
       {unread && (
         <form action={markRead} className="self-end">
           <Button type="submit" variant="ghost" size="sm">
-            Mark all as read
+            {t("Mark all as read")}
           </Button>
         </form>
       )}
@@ -42,7 +44,7 @@ export function NotificationList({ items, markRead, emptyText }: { items: Notifi
             >
               <div className="flex flex-col gap-1">
                 <p className="font-semibold text-ink-900">
-                  {!n.readAt && <span className="mr-2 inline-block size-2 rounded-full bg-brand-600 align-middle" aria-label="Unread" />}
+                  {!n.readAt && <span className="mr-2 inline-block size-2 rounded-full bg-brand-600 align-middle" aria-label={t("Unread")} />}
                   {n.title}
                 </p>
                 {n.body && <p className="text-sm text-ink-600">{n.body}</p>}
@@ -51,14 +53,14 @@ export function NotificationList({ items, markRead, emptyText }: { items: Notifi
               <div className="flex items-center gap-2">
                 {link && (
                   <Link href={link} className="text-sm font-semibold text-brand-700 hover:underline">
-                    Open
+                    {t("Open")}
                   </Link>
                 )}
                 {!n.readAt && (
                   <form action={markRead}>
                     <input type="hidden" name="id" value={n.id} />
                     <Button type="submit" variant="ghost" size="sm">
-                      Mark read
+                      {t("Mark read")}
                     </Button>
                   </form>
                 )}

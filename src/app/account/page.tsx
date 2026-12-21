@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LanguageSwitch } from "@/components/layout/language-switch";
 import { Logo } from "@/components/layout/logo";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -8,11 +9,15 @@ import { roleLabel } from "@/config/navigation";
 import { homeFor, requireUser } from "@/lib/auth/viewer";
 import { db } from "@/lib/db";
 import { signOutAction } from "./actions";
+import { getT } from "@/i18n/server";
 
 /** Rendered per request: reads the session, search params or live data. */
 export const instant = false;
 
-export const metadata: Metadata = { title: "Your account" };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  return { title: t("Your account") };
+}
 
 const statusText = {
   PENDING: { tone: "warning", label: "Awaiting approval" },
@@ -22,6 +27,7 @@ const statusText = {
 } as const;
 
 export default async function AccountPage({ searchParams }: PageProps<"/account">) {
+  const { t } = await getT();
   const user = await requireUser("/account");
   const sp = await searchParams;
   const profile = await db.studentProfile.findUnique({
@@ -34,29 +40,29 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
   return (
     <main className="flex flex-1 flex-col items-center bg-ink-50 px-4 py-10">
       <div className="flex w-full max-w-xl flex-col gap-6">
-        <div className="flex justify-center">
+        <div className="flex items-center justify-between gap-3">
           <Logo />
+          <LanguageSwitch />
         </div>
 
         {sp.registered === "parent" && (
-          <Alert tone="success" title="Parent account created">
-            The academy will check your details against your child’s registration and link the accounts. You’ll get a
-            notification when it’s done.
+          <Alert tone="success" title={t("Parent account created")}>
+            {t("The academy will check your details against your child’s registration and link the accounts. You’ll get a notification when it’s done.")}
           </Alert>
         )}
         {sp.registered === "1" && (
-          <Alert tone="success" title="Registration received">
-            The academy will review it and activate the account. You can log in to check the status at any time.
+          <Alert tone="success" title={t("Registration received")}>
+            {t("The academy will review it and activate the account. You can log in to check the status at any time.")}
           </Alert>
         )}
-        {sp.denied === "1" && <Alert tone="danger" title="That area is not available for your account." />}
+        {sp.denied === "1" && <Alert tone="danger" title={t("That area is not available for your account.")} />}
         {user.status === "PENDING" && !sp.registered && (
-          <Alert tone="warning" title="Your account is awaiting approval">
-            The academy reviews new registrations before giving access to classes.
+          <Alert tone="warning" title={t("Your account is awaiting approval")}>
+            {t("The academy reviews new registrations before giving access to classes.")}
           </Alert>
         )}
         {user.status === "SUSPENDED" && (
-          <Alert tone="danger" title="This account is suspended">Please contact the academy.</Alert>
+          <Alert tone="danger" title={t("This account is suspended")}>{t("Please contact the academy.")}</Alert>
         )}
 
         <Card>
@@ -65,22 +71,22 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
           </CardHeader>
           <CardBody>
             <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
-              <dt className="text-ink-500">Email</dt>
+              <dt className="text-ink-500">{t("Email")}</dt>
               <dd className="break-all">{user.email}</dd>
-              <dt className="text-ink-500">Status</dt>
+              <dt className="text-ink-500">{t("Status")}</dt>
               <dd>
-                <Badge tone={status.tone}>{status.label}</Badge>
+                <Badge tone={status.tone}>{t(status.label)}</Badge>
               </dd>
-              <dt className="text-ink-500">Role</dt>
-              <dd>{user.roles.length ? user.roles.map((r) => roleLabel[r]).join(", ") : "None"}</dd>
+              <dt className="text-ink-500">{t("Role")}</dt>
+              <dd>{user.roles.length ? user.roles.map((r) => t(roleLabel[r])).join(", ") : t("None")}</dd>
               {profile && (
                 <>
-                  <dt className="text-ink-500">Student code</dt>
+                  <dt className="text-ink-500">{t("Student code")}</dt>
                   <dd className="font-mono">{profile.studentCode}</dd>
-                  <dt className="text-ink-500">Grade</dt>
+                  <dt className="text-ink-500">{t("Grade")}</dt>
                   <dd>
-                    {profile.grade?.name ?? "Not set"}
-                    {profile.medium && `, ${profile.medium === "SINHALA" ? "Sinhala" : "English"} medium`}
+                    {profile.grade?.name ? t(profile.grade.name) : t("Not set")}
+                    {profile.medium && `, ${profile.medium === "SINHALA" ? t("Sinhala medium") : t("English medium")}`}
                   </dd>
                 </>
               )}
@@ -89,10 +95,10 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
         </Card>
 
         <div className="flex flex-wrap gap-3">
-          {home !== "/account" && <ButtonLink href={home}>Go to dashboard</ButtonLink>}
+          {home !== "/account" && <ButtonLink href={home}>{t("Go to dashboard")}</ButtonLink>}
           <form action={signOutAction}>
             <Button type="submit" variant="secondary">
-              Log out
+              {t("Log out")}
             </Button>
           </form>
         </div>

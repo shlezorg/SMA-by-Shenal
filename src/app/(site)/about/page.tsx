@@ -5,6 +5,10 @@ import { Container } from "@/components/layout/container";
 import { SectionHeading } from "@/components/site/page-intro";
 import { ButtonLink } from "@/components/ui/button";
 import { site } from "@/config/site";
+import { getT } from "@/i18n/server";
+
+/** Rendered per request: the language comes from the visitor's cookie. */
+export const instant = false;
 
 export const metadata: Metadata = {
   title: `About ${site.educator.fullName}`,
@@ -21,13 +25,14 @@ const approach = [
   { icon: ScrollText, title: "Past paper discussions", body: "Working through past examination papers together." },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { t } = await getT();
   return (
     <>
       <section className="border-b border-ink-100 bg-brand-50/60">
         <Container className="grid items-center gap-10 py-12 sm:py-16 md:grid-cols-[1fr_22rem] lg:grid-cols-[1fr_26rem]">
           <div className="flex flex-col items-start gap-4">
-            <p className="text-sm font-semibold tracking-wide text-brand-700 uppercase">About the academy</p>
+            <p className="text-sm font-semibold tracking-wide text-brand-700 uppercase">{t("About the academy")}</p>
             <h1 className="text-3xl leading-tight sm:text-4xl">
               Meet {site.educator.fullName}
               <span className="mt-2 block text-xl font-semibold text-ink-600 sm:text-2xl">
@@ -40,12 +45,11 @@ export default function AboutPage() {
                 (Hons) in Software Engineering at the University of Bedfordshire.
               </p>
               <p>
-                Through SMA, he aims to make mathematics easier to understand through structured lessons, practical
-                learning and examination-focused teaching.
+                {t("Through SMA, he aims to make mathematics easier to understand through structured lessons, practical learning and examination-focused teaching.")}
               </p>
             </div>
             <div className="flex flex-wrap gap-3 pt-2">
-              <ButtonLink href="/courses">View courses</ButtonLink>
+              <ButtonLink href="/courses">{t("View courses")}</ButtonLink>
               <ButtonLink href="/contact" variant="secondary">
                 Contact {site.educator.name}
               </ButtonLink>
@@ -67,8 +71,8 @@ export default function AboutPage() {
 
       <section aria-labelledby="approach-heading" className="py-14 sm:py-16">
         <Container className="flex flex-col gap-8">
-          <SectionHeading id="approach-heading" title="What SMA offers">
-            Smart Maths Academy provides online mathematics education for students from Grade 6 to Grade 11.
+          <SectionHeading id="approach-heading" title={t("What SMA offers")}>
+            {t("Smart Maths Academy provides online mathematics education for students from Grade 6 to Grade 11.")}
           </SectionHeading>
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {approach.map(({ icon: Icon, title, body }) => (
@@ -77,8 +81,8 @@ export default function AboutPage() {
                   <Icon className="size-6" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="font-bold text-ink-900">{title}</h3>
-                  <p className="mt-1 leading-relaxed text-ink-600">{body}</p>
+                  <h3 className="font-bold text-ink-900">{t(title)}</h3>
+                  <p className="mt-1 leading-relaxed text-ink-600">{t(body)}</p>
                 </div>
               </li>
             ))}
@@ -89,11 +93,10 @@ export default function AboutPage() {
       <section aria-labelledby="vision-heading" className="bg-brand-800 py-14 text-white sm:py-16">
         <Container className="flex flex-col gap-4">
           <h2 id="vision-heading" className="text-2xl text-white sm:text-[1.75rem]">
-            Our vision
+            {t("Our vision")}
           </h2>
           <p className="max-w-3xl text-lg leading-relaxed text-brand-100">
-            To create an engaging learning environment where students develop mathematical knowledge, logical thinking
-            and confidence to achieve their academic goals.
+            {t("To create an engaging learning environment where students develop mathematical knowledge, logical thinking and confidence to achieve their academic goals.")}
           </p>
           <p className="text-xl font-extrabold text-white">{site.motto}</p>
         </Container>

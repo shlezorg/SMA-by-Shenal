@@ -20,8 +20,13 @@ const UNIT: Record<Exclude<BillingInterval, "ONE_TIME">, [string, string]> = {
 };
 
 /** "per month", "every 3 months" or "one-time payment". */
-export function describeInterval(interval: BillingInterval, count = 1): string {
-  if (interval === "ONE_TIME") return "one-time payment";
+export function describeInterval(
+  interval: BillingInterval,
+  count = 1,
+  t?: (text: string, vars?: Record<string, string | number>) => string,
+): string {
+  if (interval === "ONE_TIME") return t ? t("one-time payment") : "one-time payment";
   const [one, many] = UNIT[interval];
+  if (t) return count <= 1 ? t("per {unit}", { unit: t(one) }) : t("every {n} {unit}", { n: count, unit: t(many) });
   return count <= 1 ? `per ${one}` : `every ${count} ${many}`;
 }

@@ -14,11 +14,15 @@ import { db } from "@/lib/db";
 import { getChildOverview } from "@/modules/accounts/parents";
 import { listResultsForStudent } from "@/modules/assessments/attempts";
 import { UUID_RE } from "@/modules/teaching/page-helpers";
+import { getT } from "@/i18n/server";
 
 /** Rendered per request: reads the session, search params or live data. */
 export const instant = false;
 
-export const metadata: Metadata = { title: "Child progress" };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  return { title: t("Child progress") };
+}
 
 const dateFmt = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "Asia/Colombo" });
 const dateTimeFmt = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Colombo" });
@@ -29,6 +33,7 @@ export default async function ChildPage({ params }: PageProps<"/parent/children/
   return (
     <RolePortal roles={["PARENT"]} navRole="PARENT" path={`/parent/children/${studentId}`} navPath="/parent" title="Progress">
       {async (user) => {
+  const { t } = await getT();
         await connection();
         // Returns null unless this parent has an approved link to the student.
         const child = await getChildOverview(db, user, studentId);
@@ -41,28 +46,28 @@ export default async function ChildPage({ params }: PageProps<"/parent/children/
           <div className="flex flex-col gap-6">
             <Link href="/parent" className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-brand-700 hover:underline">
               <ArrowLeft className="size-4" aria-hidden="true" />
-              All children
+              {t("All children")}
             </Link>
             <header>
               <h2 className="text-2xl">{child.name}</h2>
-              <p className="text-ink-600">{[child.grade, child.studentCode].filter(Boolean).join(" · ")}</p>
+              <p className="text-ink-600">{[child.grade ? t(child.grade) : null, child.studentCode].filter(Boolean).join(" · ")}</p>
             </header>
-            {child.accountStatus === "PENDING" && <Alert tone="info" title="Your child’s registration is still waiting for the academy’s approval." />}
-            {child.accountStatus === "SUSPENDED" && <Alert tone="warning" title="Your child’s account is paused. Please contact the academy." />}
+            {child.accountStatus === "PENDING" && <Alert tone="info" title={t("Your child’s registration is still waiting for the academy’s approval.")} />}
+            {child.accountStatus === "SUSPENDED" && <Alert tone="warning" title={t("Your child’s account is paused. Please contact the academy.")} />}
 
             <div className="grid gap-4 sm:grid-cols-3">
-              <Stat label="Courses with access" value={active.length} icon={BookOpen} />
-              <Stat label="Lessons completed" value={total ? `${done} of ${total}` : null} icon={CheckCircle2} hint={total ? "Across current courses." : undefined} />
-              <Stat label="Completed in the last 14 days" value={child.completedLast14Days} icon={Eye} />
+              <Stat label={t("Courses with access")} value={active.length} icon={BookOpen} />
+              <Stat label={t("Lessons completed")} value={total ? t("{a} of {b}", { a: done, b: total }) : null} icon={CheckCircle2} hint={total ? t("Across current courses.") : undefined} />
+              <Stat label={t("Completed in the last 14 days")} value={child.completedLast14Days} icon={Eye} />
             </div>
 
             <Card>
               <CardHeader>
-                <CardTitle>Courses</CardTitle>
+                <CardTitle>{t("Courses")}</CardTitle>
               </CardHeader>
               <CardBody>
                 {child.courses.length === 0 ? (
-                  <p className="text-ink-600">{child.name.split(" ")[0]} hasn’t joined a course yet.</p>
+                  <p className="text-ink-600">{t("{name} hasn’t joined a course yet.", { name: child.name.split(" ")[0] })}</p>
                 ) : (
                   <ul className="flex flex-col gap-5">
                     {child.courses.map((c) => (
@@ -70,14 +75,14 @@ export default async function ChildPage({ params }: PageProps<"/parent/children/
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-semibold text-ink-900">{c.title}</span>
                           <EnrolmentBadge status={c.status} />
-                          {c.endsAt && c.hasAccess && <span className="text-xs text-ink-500">access until {dateFmt.format(c.endsAt)}</span>}
+                          {c.endsAt && c.hasAccess && <span className="text-xs text-ink-500">{t("access until {when}", { when: dateFmt.format(c.endsAt) })}</span>}
                         </div>
                         {c.totalLessons > 0 ? (
-                          <Progress value={Math.round((c.completed / c.totalLessons) * 100)} label={`${c.completed} of ${c.totalLessons} lessons complete`} className="max-w-xl" />
+                          <Progress value={Math.round((c.completed / c.totalLessons) * 100)} label={t("{done} of {total} lessons complete", { done: c.completed, total: c.totalLessons })} className="max-w-xl" />
                         ) : (
-                          <p className="text-sm text-ink-500">No lessons published yet.</p>
+                          <p className="text-sm text-ink-500">{t("No lessons published yet.")}</p>
                         )}
-                        <p className="text-xs text-ink-500">{c.lastActive ? `Last studied ${dateTimeFmt.format(c.lastActive)}` : "Not started"}</p>
+                        <p className="text-xs text-ink-500">{c.lastActive ? t("Last studied {when}", { when: dateTimeFmt.format(c.lastActive) }) : t("Not started")}</p>
                       </li>
                     ))}
                   </ul>
@@ -87,11 +92,11 @@ export default async function ChildPage({ params }: PageProps<"/parent/children/
 
             <Card>
               <CardHeader>
-                <CardTitle>Recent study (last 14 days)</CardTitle>
+                <CardTitle>{t("Recent study (last 14 days)")}</CardTitle>
               </CardHeader>
               <CardBody>
                 {child.recent.length === 0 ? (
-                  <EmptyState icon={Eye} title="No lessons opened recently" description="Lessons your child opens or completes will show here." />
+                  <EmptyState icon={Eye} title={t("No lessons opened recently")} description={t("Lessons your child opens or completes will show here.")} />
                 ) : (
                   <ul className="flex flex-col gap-2">
                     {child.recent.map((r, i) => (
@@ -99,7 +104,7 @@ export default async function ChildPage({ params }: PageProps<"/parent/children/
                         <span className="text-ink-500 tabular-nums">{dateTimeFmt.format(r.at)}</span>
                         <span className="font-medium text-ink-900">{r.lesson}</span>
                         <span className="text-ink-500">{r.course}</span>
-                        {r.completed && <span className="font-semibold text-success-700">Completed</span>}
+                        {r.completed && <span className="font-semibold text-success-700">{t("Completed")}</span>}
                       </li>
                     ))}
                   </ul>
@@ -108,11 +113,11 @@ export default async function ChildPage({ params }: PageProps<"/parent/children/
             </Card>
             <Card>
               <CardHeader>
-                <CardTitle>Quiz results</CardTitle>
+                <CardTitle>{t("Quiz results")}</CardTitle>
               </CardHeader>
               <CardBody>
                 {results.length === 0 ? (
-                  <EmptyState icon={ClipboardCheck} title="No quizzes taken yet" description="Marks from quizzes and exams your child submits will show here." />
+                  <EmptyState icon={ClipboardCheck} title={t("No quizzes taken yet")} description={t("Marks from quizzes and exams your child submits will show here.")} />
                 ) : (
                   <ul className="flex flex-col divide-y divide-ink-100">
                     {results.map((r) => (
@@ -124,7 +129,7 @@ export default async function ChildPage({ params }: PageProps<"/parent/children/
                         <span className="font-semibold text-ink-900 tabular-nums">{Math.round(Number(r.percent ?? 0))}%</span>
                         {r.assessment?.passPercent != null && (
                           <span className={Number(r.percent ?? 0) >= r.assessment.passPercent ? "font-semibold text-success-700" : "text-warning-700"}>
-                            {Number(r.percent ?? 0) >= r.assessment.passPercent ? "Passed" : `Pass mark ${r.assessment.passPercent}%`}
+                            {Number(r.percent ?? 0) >= r.assessment.passPercent ? t("Passed") : t("Pass mark {n}%", { n: r.assessment.passPercent })}
                           </span>
                         )}
                         {r.submittedAt && <span className="text-ink-500 tabular-nums">{dateTimeFmt.format(r.submittedAt)}</span>}
@@ -134,7 +139,7 @@ export default async function ChildPage({ params }: PageProps<"/parent/children/
                 )}
               </CardBody>
             </Card>
-            <p className="text-sm text-ink-500">Attendance and payments will appear here as those parts of the platform open.</p>
+            <p className="text-sm text-ink-500">{t("Attendance and payments will appear here as those parts of the platform open.")}</p>
           </div>
         );
       }}

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalDocument } from "@/components/site/legal-document";
 
+/** Rendered per request: the language comes from the visitor's cookie. */
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Terms and conditions",
   description: "The terms for using SMA by Shenal's learning platform.",
