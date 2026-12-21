@@ -7,9 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth/client";
+import { useT } from "@/i18n/client";
 
 export function ForgotForm() {
   const [state, setState] = useState<"idle" | "pending" | "sent" | "limited" | "failed">("idle");
+  const t = useT();
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -22,25 +24,25 @@ export function ForgotForm() {
 
   if (state === "sent") {
     return (
-      <Alert tone="success" title="Check your email">
-        If an account uses that address, a reset link is on its way. It works for one hour.
+      <Alert tone="success" title={t("Check your email")}>
+        {t("If an account uses that address, a reset link is on its way. It works for one hour.")}
       </Alert>
     );
   }
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-5" noValidate>
-      {state === "limited" && <Alert tone="danger" title="Too many requests. Try again in a few minutes." />}
-      {state === "failed" && <Alert tone="danger" title="We couldn’t send the email. Please try again later." />}
-      <Field label="Email" required>
+      {state === "limited" && <Alert tone="danger" title={t("Too many requests. Try again in a few minutes.")} />}
+      {state === "failed" && <Alert tone="danger" title={t("We couldn’t send the email. Please try again later.")} />}
+      <Field label={t("Email")} required>
         {(p) => <Input {...p} name="email" type="email" autoComplete="email" />}
       </Field>
       <Button type="submit" block disabled={state === "pending"}>
-        {state === "pending" ? "Sending…" : "Send reset link"}
+        {state === "pending" ? t("Sending…") : t("Send reset link")}
       </Button>
       <p className="text-center text-sm">
         <Link href="/login" className="font-semibold text-brand-700 hover:underline">
-          Back to log in
+          {t("Back to log in")}
         </Link>
       </p>
     </form>

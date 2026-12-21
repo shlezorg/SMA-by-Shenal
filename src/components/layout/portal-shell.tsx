@@ -39,7 +39,7 @@ export function PortalShell({ nav, currentPath, user, title, actions, children }
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between gap-4 border-b border-ink-200 bg-white px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <details className="relative lg:hidden">
               <summary
                 className="flex size-10 cursor-pointer list-none items-center justify-center rounded-lg hover:bg-ink-100 [&::-webkit-details-marker]:hidden"
@@ -56,7 +56,7 @@ export function PortalShell({ nav, currentPath, user, title, actions, children }
             </details>
             <h1 className="text-xl sm:text-2xl">{title}</h1>
           </div>
-          {actions && <div className="flex items-center gap-2">{actions}</div>}
+          {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
         </header>
         <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
       </div>

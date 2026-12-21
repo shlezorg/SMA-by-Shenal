@@ -11,16 +11,21 @@ import { db } from "@/lib/db";
 import { continueLearning } from "@/modules/learning/lessons";
 import { listMyCourses } from "@/modules/learning/enrolment";
 import { unreadCount } from "@/modules/notifications";
+import { getT } from "@/i18n/server";
 
 /** Rendered per request: reads the session, search params or live data. */
 export const instant = false;
 
-export const metadata: Metadata = { title: "Student dashboard" };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  return { title: t("Student dashboard") };
+}
 
 export default function StudentHome() {
   return (
     <RolePortal roles={["STUDENT"]} navRole="STUDENT" path="/student" title="Dashboard">
       {async (user) => {
+  const { t } = await getT();
         const [mine, resume, unread] = await Promise.all([
           listMyCourses(db, user),
           continueLearning(db, user),
@@ -29,11 +34,11 @@ export default function StudentHome() {
         return (
           <div className="flex flex-col gap-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-lg text-ink-700">Welcome, {user.name.split(" ")[0]}.</p>
+              <p className="text-lg text-ink-700">{t("Welcome, {name}.", { name: user.name.split(" ")[0] })}</p>
               {unread > 0 && (
                 <Link href="/student/notifications" className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1.5 text-sm font-semibold text-brand-700 hover:bg-brand-100">
                   <Bell className="size-4" aria-hidden="true" />
-                  {unread} new {unread === 1 ? "notification" : "notifications"}
+                  {unread === 1 ? t("1 new notification") : t("{n} new notifications", { n: unread })}
                 </Link>
               )}
             </div>
@@ -44,13 +49,13 @@ export default function StudentHome() {
                   <div className="flex items-start gap-3">
                     <PlayCircle className="mt-0.5 size-6 shrink-0 text-brand-600" aria-hidden="true" />
                     <div>
-                      <p className="text-sm font-medium text-brand-700">Continue learning</p>
+                      <p className="text-sm font-medium text-brand-700">{t("Continue learning")}</p>
                       <p className="font-bold text-ink-900">{resume.title}</p>
                       <p className="text-sm text-ink-600">{resume.courseTitle}</p>
                     </div>
                   </div>
                   <ButtonLink href={`/student/lessons/${resume.lessonId}`}>
-                    Resume
+                    {t("Resume")}
                     <ArrowRight aria-hidden="true" />
                   </ButtonLink>
                 </CardBody>
@@ -59,17 +64,17 @@ export default function StudentHome() {
 
             <section aria-labelledby="my-courses" className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <h2 id="my-courses" className="text-lg">My courses</h2>
+                <h2 id="my-courses" className="text-lg">{t("My courses")}</h2>
                 <Link href="/student/courses" className="text-sm font-semibold text-brand-700 hover:underline">
-                  Find courses
+                  {t("Find courses")}
                 </Link>
               </div>
               {mine.active.length === 0 && mine.pending.length === 0 ? (
                 <EmptyState
                   icon={BookOpen}
-                  title="You’re not in a course yet"
-                  description="Choose a course for your grade to start learning."
-                  action={<ButtonLink href="/student/courses" size="sm">Find a course</ButtonLink>}
+                  title={t("You’re not in a course yet")}
+                  description={t("Choose a course for your grade to start learning.")}
+                  action={<ButtonLink href="/student/courses" size="sm">{t("Find a course")}</ButtonLink>}
                 />
               ) : (
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -77,12 +82,12 @@ export default function StudentHome() {
                     <Link key={e.id} href={`/student/courses/${e.course.slug}`} className="group">
                       <Card className="h-full transition-colors group-hover:border-brand-300">
                         <CardBody className="flex h-full flex-col gap-3">
-                          <Badge className="self-start">{e.course.grade.name}</Badge>
+                          <Badge className="self-start">{t(e.course.grade.name)}</Badge>
                           <p className="font-bold text-ink-900">{e.course.title}</p>
                           <Progress
                             className="mt-auto"
                             value={e.percent}
-                            label={`${e.completedLessons} of ${e.totalLessons} lessons`}
+                            label={t("{done} of {total} lessons", { done: e.completedLessons, total: e.totalLessons })}
                           />
                         </CardBody>
                       </Card>
@@ -93,10 +98,10 @@ export default function StudentHome() {
                       <CardBody className="flex flex-col gap-2">
                         <Badge tone="warning" className="self-start">
                           <Clock className="size-3.5" aria-hidden="true" />
-                          Waiting for approval
+                          {t("Waiting for approval")}
                         </Badge>
                         <p className="font-bold text-ink-900">{e.course.title}</p>
-                        <p className="text-sm text-ink-600">The academy will confirm your place. You’ll get a notification.</p>
+                        <p className="text-sm text-ink-600">{t("The academy will confirm your place. You’ll get a notification.")}</p>
                       </CardBody>
                     </Card>
                   ))}

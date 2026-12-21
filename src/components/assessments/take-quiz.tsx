@@ -7,7 +7,9 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import type { AnswerResponse } from "@/modules/assessments/marking";
+import { marksLabel } from "@/modules/assessments/labels";
 import { MathInput } from "./math-input";
+import { useT } from "@/i18n/client";
 
 export interface QuizQuestion {
   id: string;
@@ -34,6 +36,7 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
  * and submits the saved answers when time runs out.
  */
 export function TakeQuiz({ attemptId, deadlineAt, questions }: { attemptId: string; deadlineAt: string | null; questions: QuizQuestion[] }) {
+  const t = useT();
   const [answers, setAnswers] = useState<Record<string, AnswerResponse | null>>(() => Object.fromEntries(questions.map((q) => [q.id, q.saved])));
   const [status, setStatus] = useState<Record<string, SaveState>>({});
   const [error, setError] = useState<string | null>(null);
@@ -90,7 +93,7 @@ export function TakeQuiz({ attemptId, deadlineAt, questions }: { attemptId: stri
   async function submit(auto = false) {
     if (submitting) return;
     const missing = questions.length - answered;
-    if (!auto && missing > 0 && !window.confirm(`You haven’t answered ${missing} question${missing === 1 ? "" : "s"}. Submit anyway?`)) return;
+    if (!auto && missing > 0 && !window.confirm(missing === 1 ? t("You haven’t answered 1 question. Submit anyway?") : t("You haven’t answered {n} questions. Submit anyway?", { n: missing }))) return;
     setSubmitting(true);
     try {
       await flush();
@@ -105,7 +108,7 @@ export function TakeQuiz({ attemptId, deadlineAt, questions }: { attemptId: stri
       } catch (e) {
         // A redirect from the server action is how success arrives; anything else is an error.
         if (e && typeof e === "object" && "digest" in e && String((e as { digest: unknown }).digest).startsWith("NEXT_REDIRECT")) throw e;
-        setError("Your quiz couldn’t be submitted. Check your connection and try again.");
+        setError(t("Your quiz couldn’t be submitted. Check your connection and try again."));
         setSubmitting(false);
       }
     });
@@ -137,12 +140,12 @@ export function TakeQuiz({ attemptId, deadlineAt, questions }: { attemptId: stri
     <div className="flex flex-col gap-5">
       <div className="sticky top-0 z-10 -mx-4 flex flex-wrap items-center gap-4 border-b border-ink-200 bg-ink-50/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-[var(--radius-card)] sm:border">
         <span className="text-sm font-semibold text-ink-800">
-          {answered} of {questions.length} answered
+          {t("{a} of {n} answered", { a: answered, n: questions.length })}
         </span>
         {left !== null && (
           <span className={cn("inline-flex items-center gap-1.5 text-sm font-semibold", left < 60 ? "text-danger-700" : "text-ink-800")} role="timer" aria-live={left < 60 ? "assertive" : "off"}>
             <Clock className="size-4" aria-hidden="true" />
-            {clock(left)} left
+            {t("{time} left", { time: clock(left) })}
           </span>
         )}
       </div>
@@ -157,28 +160,28 @@ export function TakeQuiz({ attemptId, deadlineAt, questions }: { attemptId: stri
             <li key={q.id} className="flex flex-col gap-4 rounded-[var(--radius-card)] border border-ink-200 bg-white p-5">
               <div className="flex items-start justify-between gap-3">
                 <p className="text-sm font-semibold text-ink-600">
-                  Question {q.position} · {q.marks} mark{q.marks === 1 ? "" : "s"}
+                  {t("Question {n}", { n: q.position })} · {marksLabel(q.marks, t)}
                 </p>
                 <span className="inline-flex items-center gap-1 text-xs text-ink-600" aria-live="polite">
                   {st === "saving" && (
                     <>
-                      <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> Saving
+                      <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> {t("Saving")}
                     </>
                   )}
                   {st === "saved" && (
                     <>
-                      <Check className="size-3.5 text-success-700" aria-hidden="true" /> Saved
+                      <Check className="size-3.5 text-success-700" aria-hidden="true" /> {t("Saved")}
                     </>
                   )}
-                  {st === "error" && <span className="text-danger-700">Not saved</span>}
+                  {st === "error" && <span className="text-danger-700">{t("Not saved")}</span>}
                 </span>
               </div>
               <div id={`${groupName}-stem`}>{q.stem}</div>
 
               {(q.type === "MCQ_SINGLE" || q.type === "TRUE_FALSE" || q.type === "MCQ_MULTI") && (
                 <fieldset aria-describedby={`${groupName}-stem`} className="flex flex-col gap-2">
-                  <legend className="sr-only">{q.type === "MCQ_MULTI" ? "Choose every correct answer" : "Choose one answer"}</legend>
-                  {q.type === "MCQ_MULTI" && <p className="text-sm text-ink-600">Choose every correct answer.</p>}
+                  <legend className="sr-only">{q.type === "MCQ_MULTI" ? t("Choose every correct answer") : t("Choose one answer")}</legend>
+                  {q.type === "MCQ_MULTI" && <p className="text-sm text-ink-600">{t("Choose every correct answer.")}</p>}
                   {q.options.map((o) => {
                     const checked = !!a && ("optionId" in a ? a.optionId === o.id : "optionIds" in a ? a.optionIds.includes(o.id) : false);
                     return (
@@ -206,10 +209,10 @@ export function TakeQuiz({ attemptId, deadlineAt, questions }: { attemptId: stri
               {(q.type === "NUMERIC" || q.type === "EXPRESSION") && (
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor={`${groupName}-input`} className="text-sm font-semibold text-ink-800">
-                    Your answer
+                    {t("Your answer")}
                   </label>
                   <p className="text-xs text-ink-600">
-                    {q.type === "NUMERIC" ? "A number or fraction, e.g. 0.75 or 3/4." : "Type it like a calculator, e.g. 2x^2 + 3x or (x+1)(x-2)."}
+                    {q.type === "NUMERIC" ? t("A number or fraction, e.g. 0.75 or 3/4.") : t("Type it like a calculator, e.g. 2x^2 + 3x or (x+1)(x-2).")}
                   </p>
                   <MathInput
                     id={`${groupName}-input`}
@@ -232,9 +235,9 @@ export function TakeQuiz({ attemptId, deadlineAt, questions }: { attemptId: stri
       </ol>
 
       <div className="flex flex-col gap-2 rounded-[var(--radius-card)] border border-ink-200 bg-white p-5">
-        <p className="text-sm text-ink-700">Answers save as you go. When you submit, your quiz is marked straight away and you can’t change it.</p>
+        <p className="text-sm text-ink-700">{t("Answers save as you go. When you submit, your quiz is marked straight away and you can’t change it.")}</p>
         <Button type="button" className="self-start" disabled={submitting} onClick={() => void submit()}>
-          {submitting ? "Submitting…" : "Submit quiz"}
+          {submitting ? t("Submitting…") : t("Submit quiz")}
         </Button>
       </div>
     </div>

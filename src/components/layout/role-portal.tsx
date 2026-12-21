@@ -4,6 +4,9 @@ import { signOutAction } from "@/app/account/actions";
 import { Button } from "@/components/ui/button";
 import { portalNav, roleLabel } from "@/config/navigation";
 import { requireRole, type CurrentUser } from "@/lib/auth/viewer";
+import { getT } from "@/i18n/server";
+import { Lang } from "@/i18n/provider";
+import { LanguageSwitch } from "./language-switch";
 import { PortalShell } from "./portal-shell";
 
 /**
@@ -29,22 +32,26 @@ export async function RolePortal({
   children: (user: CurrentUser) => ReactNode;
 }) {
   const user = await requireRole(roles, path);
+  const { t } = await getT();
   const shownRole = user.roles.includes(navRole) ? navRole : roles.find((r) => user.roles.includes(r))!;
   return (
     <PortalShell
-      nav={portalNav[shownRole]}
-      user={{ name: user.name, roleLabel: roleLabel[shownRole], image: user.image }}
-      title={title}
+      nav={portalNav[shownRole].map((i) => ({ ...i, label: t(i.label) }))}
+      user={{ name: user.name, roleLabel: t(roleLabel[shownRole]), image: user.image }}
+      title={t(title)}
       currentPath={navPath}
       actions={
-        <form action={signOutAction}>
-          <Button type="submit" variant="ghost" size="sm">
-            Log out
-          </Button>
-        </form>
+        <>
+          <LanguageSwitch />
+          <form action={signOutAction}>
+            <Button type="submit" variant="ghost" size="sm">
+              {t("Log out")}
+            </Button>
+          </form>
+        </>
       }
     >
-      {children(user)}
+      <Lang>{children(user)}</Lang>
     </PortalShell>
   );
 }

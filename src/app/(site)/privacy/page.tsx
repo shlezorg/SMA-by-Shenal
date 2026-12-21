@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { LegalDocument } from "@/components/site/legal-document";
 import { site } from "@/config/site";
 
+/** Rendered per request: the language comes from the visitor's cookie. */
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Privacy policy",
   description: "How Smart Maths Academy (SMA by Shenal) collects, uses, stores and protects personal information.",

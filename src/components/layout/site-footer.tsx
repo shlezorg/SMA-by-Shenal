@@ -4,16 +4,18 @@ import { FacebookIcon } from "@/components/site/brand-icons";
 import { site } from "@/config/site";
 import type { NavItem } from "@/config/navigation";
 import { Container } from "./container";
+import { getT } from "@/i18n/server";
 import { Logo } from "./logo";
 
-export function SiteFooter({ groups }: { groups: { title: string; items: NavItem[] }[] }) {
+export async function SiteFooter({ groups }: { groups: { title: string; items: NavItem[] }[] }) {
+  const { t } = await getT();
   return (
     <footer className="bg-ink-900 text-ink-200">
       <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div className="flex flex-col gap-4">
           <Logo inverted />
           <p className="max-w-xs text-sm leading-relaxed text-ink-300">
-            Online mathematics for Grade 6 to Grade 11. {site.motto}
+            {t("Online mathematics for Grade 6 to Grade 11.")} {t(site.motto)}
           </p>
           <ul className="flex flex-col gap-2 text-sm">
             <li>
@@ -36,13 +38,13 @@ export function SiteFooter({ groups }: { groups: { title: string; items: NavItem
           </ul>
         </div>
         {groups.map((g) => (
-          <nav key={g.title} aria-label={g.title}>
-            <p className="mb-3 text-sm font-semibold text-white">{g.title}</p>
+          <nav key={g.title} aria-label={t(g.title)}>
+            <p className="mb-3 text-sm font-semibold text-white">{t(g.title)}</p>
             <ul className="flex flex-col gap-2 text-sm">
               {g.items.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-ink-300 transition-colors hover:text-white">
-                    {item.label}
+                    {t(item.label)}
                   </Link>
                 </li>
               ))}
@@ -52,7 +54,7 @@ export function SiteFooter({ groups }: { groups: { title: string; items: NavItem
       </Container>
       <div className="border-t border-white/10">
         <Container className="py-5 text-xs text-ink-400">
-          © Smart Maths Academy. All rights reserved.
+          {t("© Smart Maths Academy. All rights reserved.")}
         </Container>
       </div>
     </footer>

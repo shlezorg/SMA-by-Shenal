@@ -15,6 +15,7 @@ import { getStudentCourse, NotFoundError } from "@/modules/learning/lessons";
 import { MEDIUM_LABEL } from "@/modules/public/catalogue";
 import { joinCourseAction } from "../../actions";
 import { startQuizAction } from "../../quiz-actions";
+import { getT } from "@/i18n/server";
 
 const dateFmt = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Colombo" });
 
@@ -30,6 +31,7 @@ export default async function StudentCoursePage({ params, searchParams }: PagePr
   return (
     <RolePortal roles={["STUDENT"]} navRole="STUDENT" path={`/student/courses/${slug}`} navPath="/student/courses" title="Course">
       {async (user) => {
+  const { t } = await getT();
         let course;
         try {
           course = await getStudentCourse(db, user, slug);
@@ -40,28 +42,28 @@ export default async function StudentCoursePage({ params, searchParams }: PagePr
         const quizzes = course.enrolled ? await listCourseAssessmentsForStudent(db, user, course.id) : [];
         return (
           <div className="flex flex-col gap-6">
-            {sp.joined && <Alert tone="success" title="You’re in. Start with the first lesson below." />}
+            {sp.joined && <Alert tone="success" title={t("You’re in. Start with the first lesson below.")} />}
             {sp.requested && (
-              <Alert tone="info" title="Request sent">
-                The academy will confirm your place in this course. You’ll get a notification when it’s approved.
+              <Alert tone="info" title={t("Request sent")}>
+                {t("The academy will confirm your place in this course. You’ll get a notification when it’s approved.")}
               </Alert>
             )}
-            {sp.unavailable && <Alert tone="warning" title="This course can’t be joined right now. Please contact the academy." />}
+            {sp.unavailable && <Alert tone="warning" title={t("This course can’t be joined right now. Please contact the academy.")} />}
 
             <header className="flex flex-col gap-3">
               <div className="flex flex-wrap gap-2">
-                <Badge>{course.grade.name}</Badge>
-                <Badge tone="neutral">{MEDIUM_LABEL[course.medium]}</Badge>
-                {course.isFree && <Badge tone="success">Free</Badge>}
+                <Badge>{t(course.grade.name)}</Badge>
+                <Badge tone="neutral">{t(MEDIUM_LABEL[course.medium])}</Badge>
+                {course.isFree && <Badge tone="success">{t("Free")}</Badge>}
               </div>
               <h2 className="text-2xl">{course.title}</h2>
               {course.summary && <p className="max-w-2xl text-ink-600">{course.summary}</p>}
               {course.enrolled ? (
                 <div className="flex max-w-xl flex-col gap-4">
-                  <Progress value={course.percent} label={`${course.completedLessons} of ${course.totalLessons} lessons complete`} />
+                  <Progress value={course.percent} label={t("{done} of {total} lessons complete", { done: course.completedLessons, total: course.totalLessons })} />
                   {course.nextLessonId && (
                     <ButtonLink href={`/student/lessons/${course.nextLessonId}`} className="self-start">
-                      {course.completedLessons === 0 ? "Start the first lesson" : "Continue"}
+                      {course.completedLessons === 0 ? t("Start the first lesson") : t("Continue")}
                       <ArrowRight aria-hidden="true" />
                     </ButtonLink>
                   )}
@@ -69,17 +71,17 @@ export default async function StudentCoursePage({ params, searchParams }: PagePr
               ) : course.enrolmentStatus === "PENDING" ? (
                 <Badge tone="warning" className="self-start">
                   <Clock className="size-3.5" aria-hidden="true" />
-                  Waiting for the academy to approve your place
+                  {t("Waiting for the academy to approve your place")}
                 </Badge>
               ) : course.enrolmentStatus === "SUSPENDED" ? (
-                <Alert tone="warning" title="Your access to this course is paused. Please contact the academy." />
+                <Alert tone="warning" title={t("Your access to this course is paused. Please contact the academy.")} />
               ) : (
                 <form action={joinCourseAction} className="flex flex-wrap items-center gap-3">
                   <input type="hidden" name="courseId" value={course.id} />
                   <input type="hidden" name="slug" value={course.slug} />
-                  <Button type="submit">{course.isFree ? "Join this free course" : "Request to join"}</Button>
+                  <Button type="submit">{course.isFree ? t("Join this free course") : t("Request to join")}</Button>
                   {!course.isFree && (
-                    <p className="text-sm text-ink-600">The academy confirms paid courses after your fee is arranged.</p>
+                    <p className="text-sm text-ink-600">{t("The academy confirms paid courses after your fee is arranged.")}</p>
                   )}
                 </form>
               )}
@@ -87,44 +89,44 @@ export default async function StudentCoursePage({ params, searchParams }: PagePr
 
             {course.enrolled && (
               <section id="quizzes" aria-labelledby="quizzes-title" className="flex flex-col gap-4">
-                <h3 id="quizzes-title" className="text-lg">Quizzes</h3>
+                <h3 id="quizzes-title" className="text-lg">{t("Quizzes")}</h3>
                 {typeof sp.quizError === "string" && <Alert tone="warning" title={sp.quizError.slice(0, 200)} />}
                 {quizzes.length === 0 ? (
-                  <p className="text-ink-600">No quizzes have been set for this course yet.</p>
+                  <p className="text-ink-600">{t("No quizzes have been set for this course yet.")}</p>
                 ) : (
                   <ul className="flex flex-col gap-3">
                     {quizzes.map((q) => (
                       <li key={q.id} className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-ink-200 bg-white p-4 sm:flex-row sm:items-center">
                         <div className="flex flex-1 flex-col gap-1">
                           <p className="font-bold text-ink-900">
-                            {q.title} <span className="text-sm font-normal text-ink-600">· {KIND_LABEL[q.type]}</span>
+                            {q.title} <span className="text-sm font-normal text-ink-600">· {t(KIND_LABEL[q.type])}</span>
                           </p>
                           <p className="text-sm text-ink-600">
-                            {q._count.questions} question{q._count.questions === 1 ? "" : "s"}
-                            {q.timeLimitSec ? ` · ${Math.round(q.timeLimitSec / 60)} minutes` : " · no time limit"}
-                            {q.window === "not-open" && q.opensAt && ` · opens ${dateFmt.format(q.opensAt)}`}
-                            {q.window === "open" && q.closesAt && ` · closes ${dateFmt.format(q.closesAt)}`}
-                            {q.window === "closed" && " · closed"}
-                            {` · attempt${q.maxAttempts === 1 ? "" : "s"} used: ${q.attemptsUsed} of ${q.maxAttempts}`}
-                            {q.best !== null && ` · best ${Math.round(q.best)}%`}
+                            {q._count.questions === 1 ? t("1 question") : t("{n} questions", { n: q._count.questions })}
+                            {q.timeLimitSec ? ` · ${t("{n} minutes", { n: Math.round(q.timeLimitSec / 60) })}` : ` · ${t("no time limit")}`}
+                            {q.window === "not-open" && q.opensAt && ` · ${t("opens {when}", { when: dateFmt.format(q.opensAt) })}`}
+                            {q.window === "open" && q.closesAt && ` · ${t("closes {when}", { when: dateFmt.format(q.closesAt) })}`}
+                            {q.window === "closed" && ` · ${t("closed")}`}
+                            {` · ${t("attempts used: {used} of {max}", { used: q.attemptsUsed, max: q.maxAttempts })}`}
+                            {q.best !== null && ` · ${t("best {n}%", { n: Math.round(q.best) })}`}
                           </p>
                         </div>
                         <div className="flex flex-wrap gap-2">
                           {q.lastAttemptId && (
                             <ButtonLink href={`/student/attempts/${q.lastAttemptId}`} variant="ghost" size="sm">
-                              See result
+                              {t("See result")}
                             </ButtonLink>
                           )}
                           {q.inProgressId ? (
                             <ButtonLink href={`/student/attempts/${q.inProgressId}`} size="sm">
-                              Continue
+                              {t("Continue")}
                             </ButtonLink>
                           ) : q.canStart ? (
                             <form action={startQuizAction}>
                               <input type="hidden" name="assessmentId" value={q.id} />
                               <input type="hidden" name="slug" value={course.slug} />
                               <Button type="submit" size="sm">
-                                {q.attemptsUsed === 0 ? "Start" : "Try again"}
+                                {q.attemptsUsed === 0 ? t("Start") : t("Try again")}
                               </Button>
                             </form>
                           ) : null}
@@ -137,18 +139,18 @@ export default async function StudentCoursePage({ params, searchParams }: PagePr
             )}
 
             <section aria-labelledby="outline" className="flex flex-col gap-4">
-              <h3 id="outline" className="text-lg">Lessons</h3>
+              <h3 id="outline" className="text-lg">{t("Lessons")}</h3>
               {course.subjects.length === 0 || course.totalLessons === 0 ? (
-                <p className="text-ink-600">Lessons for this course have not been published yet.</p>
+                <p className="text-ink-600">{t("Lessons for this course have not been published yet.")}</p>
               ) : (
                 course.subjects.map((s) => (
                   <div key={s.id} className="rounded-[var(--radius-card)] border border-ink-200 bg-white">
                     <p className="border-b border-ink-100 px-5 py-3 font-bold text-ink-900">{s.title}</p>
-                    {s.topics.map((t) => (
-                      <div key={t.id} className="border-b border-ink-100 px-5 py-3 last:border-b-0">
-                        <p className="mb-2 text-sm font-semibold text-ink-700">{t.title}</p>
+                    {s.topics.map((tp) => (
+                      <div key={tp.id} className="border-b border-ink-100 px-5 py-3 last:border-b-0">
+                        <p className="mb-2 text-sm font-semibold text-ink-700">{tp.title}</p>
                         <ul className="flex flex-col gap-1">
-                          {t.lessons.map((l) => (
+                          {tp.lessons.map((l) => (
                             <li key={l.id}>
                               {l.canOpen ? (
                                 <Link
@@ -157,8 +159,8 @@ export default async function StudentCoursePage({ params, searchParams }: PagePr
                                 >
                                   <LessonStatusIcon status={l.status} />
                                   <span className="flex-1">{l.title}</span>
-                                  {l.bookmarked && <Bookmark className="size-4 fill-brand-600 text-brand-600" aria-label="Bookmarked" />}
-                                  {l.isPreview && !course.enrolled && <Badge tone="success">Free preview</Badge>}
+                                  {l.bookmarked && <Bookmark className="size-4 fill-brand-600 text-brand-600" aria-label={t("Bookmarked")} />}
+                                  {l.isPreview && !course.enrolled && <Badge tone="success">{t("Free preview")}</Badge>}
                                 </Link>
                               ) : (
                                 <span className="flex items-center gap-2.5 px-2 py-1.5 text-ink-500">

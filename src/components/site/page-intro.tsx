@@ -1,12 +1,14 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/layout/container";
+import { getT } from "@/i18n/server";
 
 /** Heading band at the top of each public inner page. */
-export function PageIntro({ eyebrow, title, children }: { eyebrow?: string; title: ReactNode; children?: ReactNode }) {
+export async function PageIntro({ eyebrow, title, children }: { eyebrow?: string; title: ReactNode; children?: ReactNode }) {
+  const { t } = await getT();
   return (
     <section className="border-b border-ink-100 bg-brand-50/60">
       <Container className="flex flex-col gap-3 py-12 sm:py-16">
-        {eyebrow && <p className="text-sm font-semibold tracking-wide text-brand-700 uppercase">{eyebrow}</p>}
+        {eyebrow && <p className="text-sm font-semibold tracking-wide text-brand-700 uppercase">{t(eyebrow)}</p>}
         <h1 className="max-w-3xl text-3xl leading-tight sm:text-4xl">{title}</h1>
         {children && <div className="max-w-2xl text-lg leading-relaxed text-ink-600">{children}</div>}
       </Container>

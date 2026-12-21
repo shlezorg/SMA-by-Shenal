@@ -10,23 +10,30 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { site } from "@/config/site";
 import { db } from "@/lib/db";
 import { listUpcomingClasses, MEDIUM_LABEL } from "@/modules/public/catalogue";
+import { getT } from "@/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Live class timetable",
-  description: "Upcoming live maths classes at SMA by Shenal, in Sri Lanka time.",
-};
+/** Rendered per request: the language comes from the visitor's cookie. */
+export const instant = false;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  return {
+    title: t("Live class timetable"),
+    description: t("Upcoming live maths classes at SMA by Shenal, in Sri Lanka time."),
+  };
+}
 
 const DAYS = 14;
 const dayFmt = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: site.timeZone });
 const dayKey = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: site.timeZone });
 const timeFmt = new Intl.DateTimeFormat("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: site.timeZone });
 
-export default function TimetablePage() {
+export default async function TimetablePage() {
+  const { t } = await getT();
   return (
     <>
-      <PageIntro eyebrow="Timetable" title="Live classes">
-        Classes in the next {DAYS} days, in Sri Lanka time. Enrolled students get the join link in their student portal
-        shortly before each class starts.
+      <PageIntro eyebrow="Timetable" title={t("Live classes")}>
+        {t("Classes in the next {days} days, in Sri Lanka time. Enrolled students get the join link in their student portal shortly before each class starts.", { days: DAYS })}
       </PageIntro>
       <Container className="py-10 sm:py-14">
         <Suspense fallback={<div className="h-64 animate-pulse rounded-[var(--radius-card)] bg-ink-100" aria-hidden="true" />}>
@@ -38,14 +45,15 @@ export default function TimetablePage() {
 }
 
 async function Schedule() {
+  const { t } = await getT();
   await connection();
   const classes = await listUpcomingClasses(db, new Date(), DAYS);
   if (classes.length === 0) {
     return (
       <EmptyState
         icon={CalendarDays}
-        title="No live classes are scheduled yet"
-        description="Scheduled classes appear here automatically. Check back soon, or contact the academy to ask about class times."
+        title={t("No live classes are scheduled yet")}
+        description={t("Scheduled classes appear here automatically. Check back soon, or contact the academy to ask about class times.")}
       />
     );
   }
@@ -82,7 +90,7 @@ async function Schedule() {
                   {c.status === "LIVE" && (
                     <Badge tone="danger">
                       <Video className="size-3.5" aria-hidden="true" />
-                      Live now
+                      {t("Live now")}
                     </Badge>
                   )}
                 </div>

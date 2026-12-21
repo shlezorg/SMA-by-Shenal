@@ -18,6 +18,9 @@ import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { footerNav, publicNav } from "@/config/navigation";
 import { Section, Specimen } from "./specimen";
 
+/** Rendered per request: the language comes from the visitor's cookie. */
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Design system",
   robots: { index: false, follow: false },

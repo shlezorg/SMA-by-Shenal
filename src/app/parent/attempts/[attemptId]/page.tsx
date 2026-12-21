@@ -7,11 +7,15 @@ import { RolePortal } from "@/components/layout/role-portal";
 import { db } from "@/lib/db";
 import { getAttemptResult } from "@/modules/assessments/attempts";
 import { UUID_RE } from "@/modules/teaching/page-helpers";
+import { getT } from "@/i18n/server";
 
 /** Rendered per request: reads the session, search params or live data. */
 export const instant = false;
 
-export const metadata: Metadata = { title: "Quiz result" };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  return { title: t("Quiz result") };
+}
 
 export default async function ParentAttemptPage({ params }: PageProps<"/parent/attempts/[attemptId]">) {
   const { attemptId } = await params;

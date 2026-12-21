@@ -13,6 +13,7 @@ import { formatBytes } from "@/lib/format";
 import { isStorageConfigured } from "@/lib/storage";
 import { getStudentLesson, NotFoundError, recordLessonView } from "@/modules/learning/lessons";
 import { setBookmarkAction, setLessonCompletedAction } from "../../actions";
+import { getT } from "@/i18n/server";
 
 /** Rendered per request: reads the session, search params or live data. */
 export const instant = false;
@@ -27,6 +28,7 @@ export default async function LessonPage({ params }: PageProps<"/student/lessons
   return (
     <RolePortal roles={["STUDENT"]} navRole="STUDENT" path={`/student/lessons/${lessonId}`} navPath="/student/courses" title="Lesson">
       {async (user) => {
+  const { t } = await getT();
         let lesson;
         try {
           lesson = await getStudentLesson(db, user, lessonId);
@@ -36,9 +38,9 @@ export default async function LessonPage({ params }: PageProps<"/student/lessons
             return (
               <EmptyState
                 icon={Lock}
-                title="This lesson is for enrolled students"
-                description="Join the course, or wait for the academy to approve your place, to open this lesson."
-                action={<ButtonLink href="/student/courses" size="sm">My courses</ButtonLink>}
+                title={t("This lesson is for enrolled students")}
+                description={t("Join the course, or wait for the academy to approve your place, to open this lesson.")}
+                action={<ButtonLink href="/student/courses" size="sm">{t("My courses")}</ButtonLink>}
               />
             );
           }
@@ -50,7 +52,7 @@ export default async function LessonPage({ params }: PageProps<"/student/lessons
 
         return (
           <article className="flex flex-col gap-6">
-            <nav aria-label="Breadcrumb" className="text-sm text-ink-600">
+            <nav aria-label={t("Breadcrumb")} className="text-sm text-ink-600">
               <Link href={`/student/courses/${lesson.course.slug}`} className="font-semibold text-brand-700 hover:underline">
                 {lesson.course.title}
               </Link>
@@ -63,17 +65,17 @@ export default async function LessonPage({ params }: PageProps<"/student/lessons
             <header className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex flex-col gap-1">
                 <p className="text-sm text-ink-500">
-                  Lesson {lesson.position} of {lesson.count}
+                  {t("Lesson {n} of {total}", { n: lesson.position, total: lesson.count })}
                 </p>
                 <h2 className="text-2xl">{lesson.title}</h2>
-                {lesson.isPreview && <Badge tone="success" className="self-start">Free preview</Badge>}
+                {lesson.isPreview && <Badge tone="success" className="self-start">{t("Free preview")}</Badge>}
               </div>
               <form action={setBookmarkAction}>
                 <input type="hidden" name="lessonId" value={lesson.id} />
                 <input type="hidden" name="on" value={lesson.bookmarked ? "0" : "1"} />
                 <Button type="submit" variant={lesson.bookmarked ? "subtle" : "ghost"} size="sm" aria-pressed={lesson.bookmarked}>
                   <Bookmark className={lesson.bookmarked ? "fill-current" : undefined} aria-hidden="true" />
-                  {lesson.bookmarked ? "Bookmarked" : "Bookmark"}
+                  {lesson.bookmarked ? t("Bookmarked") : t("Bookmark")}
                 </Button>
               </form>
             </header>
@@ -101,12 +103,12 @@ export default async function LessonPage({ params }: PageProps<"/student/lessons
               </div>
             ) : (
               lesson.videos.length === 0 &&
-              lesson.files.length === 0 && <p className="text-ink-600">This lesson has no written notes yet.</p>
+              lesson.files.length === 0 && <p className="text-ink-600">{t("This lesson has no written notes yet.")}</p>
             )}
 
             {storage && lesson.files.length > 0 && (
               <section aria-labelledby="files" className="flex flex-col gap-2">
-                <h3 id="files" className="font-bold">Notes and worksheets</h3>
+                <h3 id="files" className="font-bold">{t("Notes and worksheets")}</h3>
                 <ul className="flex flex-col gap-2">
                   {lesson.files.map((f) => (
                     <li key={f.id}>
@@ -128,7 +130,7 @@ export default async function LessonPage({ params }: PageProps<"/student/lessons
 
             {lesson.links.length > 0 && (
               <section aria-labelledby="links" className="flex flex-col gap-2">
-                <h3 id="links" className="font-bold">Links</h3>
+                <h3 id="links" className="font-bold">{t("Links")}</h3>
                 <ul className="flex flex-col gap-1.5">
                   {lesson.links.map((l) => (
                     <li key={l.id}>
@@ -151,14 +153,14 @@ export default async function LessonPage({ params }: PageProps<"/student/lessons
                   <>
                     <span className="inline-flex items-center gap-2 font-semibold text-success-700">
                       <CheckCircle2 className="size-5" aria-hidden="true" />
-                      Completed
+                      {t("Completed")}
                     </span>
-                    <Button type="submit" variant="ghost" size="sm">Mark as not done</Button>
+                    <Button type="submit" variant="ghost" size="sm">{t("Mark as not done")}</Button>
                   </>
                 ) : (
                   <Button type="submit">
                     <CheckCircle2 aria-hidden="true" />
-                    {lesson.next ? "Mark complete and continue" : "Mark complete"}
+                    {lesson.next ? t("Mark complete and continue") : t("Mark complete")}
                   </Button>
                 )}
               </form>
@@ -166,12 +168,12 @@ export default async function LessonPage({ params }: PageProps<"/student/lessons
                 {lesson.previous && (
                   <ButtonLink href={`/student/lessons/${lesson.previous.id}`} variant="secondary" size="sm">
                     <ArrowLeft aria-hidden="true" />
-                    Previous
+                    {t("Previous")}
                   </ButtonLink>
                 )}
                 {lesson.next && (
                   <ButtonLink href={`/student/lessons/${lesson.next.id}`} variant="secondary" size="sm">
-                    Next
+                    {t("Next")}
                     <ArrowRight aria-hidden="true" />
                   </ButtonLink>
                 )}

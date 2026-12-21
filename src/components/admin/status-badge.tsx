@@ -1,4 +1,5 @@
 import { Badge } from "@/components/ui/badge";
+import { getT } from "@/i18n/server";
 
 const PUBLISH = {
   PUBLISHED: { tone: "success", label: "Published" },
@@ -21,12 +22,15 @@ const ENROLMENT = {
   CANCELLED: { tone: "neutral", label: "Cancelled" },
 } as const;
 
-export function PublishBadge({ status }: { status: keyof typeof PUBLISH }) {
-  return <Badge tone={PUBLISH[status].tone}>{PUBLISH[status].label}</Badge>;
+export async function PublishBadge({ status }: { status: keyof typeof PUBLISH }) {
+  const { t } = await getT();
+  return <Badge tone={PUBLISH[status].tone}>{t(PUBLISH[status].label)}</Badge>;
 }
-export function UserStatusBadge({ status }: { status: keyof typeof USER }) {
-  return <Badge tone={USER[status].tone}>{USER[status].label}</Badge>;
+export async function UserStatusBadge({ status }: { status: keyof typeof USER }) {
+  const { t } = await getT();
+  return <Badge tone={USER[status].tone}>{t(USER[status].label)}</Badge>;
 }
-export function EnrolmentBadge({ status }: { status: keyof typeof ENROLMENT }) {
-  return <Badge tone={ENROLMENT[status].tone}>{ENROLMENT[status].label}</Badge>;
+export async function EnrolmentBadge({ status }: { status: keyof typeof ENROLMENT }) {
+  const { t } = await getT();
+  return <Badge tone={ENROLMENT[status].tone}>{t(ENROLMENT[status].label)}</Badge>;
 }

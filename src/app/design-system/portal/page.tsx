@@ -9,6 +9,9 @@ import { Progress } from "@/components/ui/progress";
 import { Stat } from "@/components/ui/stat";
 import { portalNav, roleLabel } from "@/config/navigation";
 
+/** Rendered per request: the language comes from the visitor's cookie. */
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Portal frame sample",
   robots: { index: false, follow: false },
