@@ -42,3 +42,9 @@ account (Google allows roughly 500 emails a day from a normal account).
 Emails show as from "SMA by Shenal" with the Gmail address. To switch to
 Resend later, add `RESEND_API_KEY` and `EMAIL_FROM`; Resend is used whenever
 it is set.
+
+## AI question writing (optional)
+
+`ANTHROPIC_API_KEY` switches on "Write draft questions with AI" in the teacher
+question bank. `AI_MODEL` and `AI_DAILY_QUESTION_LIMIT` are optional. See
+[ai-generation.md](ai-generation.md).

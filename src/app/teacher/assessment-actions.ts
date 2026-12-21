@@ -7,6 +7,7 @@ import { getCurrentUser } from "@/lib/auth/viewer";
 import { db } from "@/lib/db";
 import * as assessments from "@/modules/assessments/assessments";
 import { AssessmentError } from "@/modules/assessments/errors";
+import { generateQuestions } from "@/modules/assessments/ai-generate";
 import * as questions from "@/modules/assessments/questions";
 
 // Forms send only IDs and text; every module function re-checks that the
@@ -95,6 +96,28 @@ export async function saveQuestionAction(_prev: QuestionFormState, form: FormDat
   }
   refresh();
   redirect(`/teacher/courses/${courseId}/questions?ok=${questionId ? "question-saved" : "question-added"}`);
+}
+
+/** Asks the AI for draft questions; they arrive as DRAFTS for the teacher to read. */
+export async function generateQuestionsAction(form: FormData) {
+  const courseId = uuid.parse(form.get("courseId"));
+  const back = `/teacher/courses/${courseId}/questions`;
+  let to: string;
+  try {
+    const r = await generateQuestions(db, await getCurrentUser(), courseId, {
+      topicId: str(form, "topicId"),
+      count: str(form, "count"),
+      difficulty: str(form, "difficulty") as "EASY",
+      focus: str(form, "focus"),
+    });
+    to = `${back}?ok=ai-generated&saved=${r.saved}&rejected=${r.rejected}&status=DRAFT`;
+  } catch (e) {
+    const error = messageOf(e);
+    if (!error) throw e;
+    to = `${back}?error=${encodeURIComponent(error.slice(0, 200))}`;
+  }
+  refresh();
+  redirect(to);
 }
 
 export async function setQuestionStatusAction(form: FormData) {
