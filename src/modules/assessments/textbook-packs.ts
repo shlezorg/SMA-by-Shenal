@@ -60,6 +60,7 @@ export type TextbookPack = z.infer<typeof packSchema>;
 /** The packs that ship with the app, loaded only when needed. */
 export const PACKS: Record<string, () => Promise<unknown>> = {
   "grade-06-en": () => import("../../../content/textbooks/grade-06-en.json"),
+  "grade-06-si": () => import("../../../content/textbooks/grade-06-si.json"),
   "grade-07-en": () => import("../../../content/textbooks/grade-07-en.json"),
   "grade-08-en": () => import("../../../content/textbooks/grade-08-en.json"),
   "grade-09-en": () => import("../../../content/textbooks/grade-09-en.json"),
