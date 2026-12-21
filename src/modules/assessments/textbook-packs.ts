@@ -65,6 +65,7 @@ export const PACKS: Record<string, () => Promise<unknown>> = {
   "grade-08-si": () => import("../../../content/textbooks/grade-08-si.json"),
   "grade-09-si": () => import("../../../content/textbooks/grade-09-si.json"),
   "grade-10-si": () => import("../../../content/textbooks/grade-10-si.json"),
+  "grade-11-si": () => import("../../../content/textbooks/grade-11-si.json"),
   "grade-07-en": () => import("../../../content/textbooks/grade-07-en.json"),
   "grade-08-en": () => import("../../../content/textbooks/grade-08-en.json"),
   "grade-09-en": () => import("../../../content/textbooks/grade-09-en.json"),

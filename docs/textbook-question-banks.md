@@ -67,4 +67,4 @@ before publishing, and every pack was checked by hand as it was written.
 Sinhala with chapter names taken from the Sinhala textbook's contents pages.
 It was written by an AI model, not a Sinhala-speaking teacher, so every quiz must
 be read by one before it is published (terminology such as angle and solid names
-in particular). `grade-07-si.json` and `grade-08-si.json` do the same for Grades 7 (232 questions) and 8 (210 questions). Grades 9 to 11 in Sinhala are not done yet.
+in particular). `grade-07-si.json` to `grade-11-si.json` do the same for Grades 7 to 11 (232, 210, 196, 229 and 179 questions). Terms such as angle names, solids, probability, logarithm and statistics words were chosen from memory of the Sinhala textbooks and must be checked against each book's glossary (පාරිභාෂික ශබ්ද මාලාව) by a Sinhala-speaking teacher.
