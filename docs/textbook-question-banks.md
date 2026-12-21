@@ -59,3 +59,12 @@ before publishing, and every pack was checked by hand as it was written.
 - Questions that need a diagram or an image (questions can't hold images yet).
 - Grade 6 2026 revised-curriculum modules (Term 1 only; the books in use for
   2026 are the ones covered).
+
+## Sinhala medium
+
+`content/textbooks/grade-06-si.json` is the Sinhala-medium Grade 6 pack: the same
+25 chapters and 200 questions (and answer keys) as the English pack, written in
+Sinhala with chapter names taken from the Sinhala textbook's contents pages.
+It was written by an AI model, not a Sinhala-speaking teacher, so every quiz must
+be read by one before it is published (terminology such as angle and solid names
+in particular). Grades 7 to 11 in Sinhala are not done yet.
