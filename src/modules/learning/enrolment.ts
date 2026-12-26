@@ -95,7 +95,7 @@ export async function listJoinableCourses(db: Db, viewer: Viewer | null, opts: {
 
 /**
  * Joins a course. Free courses open at once. Paid courses create a request
- * that an admin approves (until online payments arrive in Stage 11).
+ * that an admin approves. This is also the fallback when online payment (PayHere) is not set up.
  */
 export async function requestEnrolment(db: Db, viewer: Viewer | null, courseId: string) {
   requirePermission(viewer, "learn.access");

@@ -575,6 +575,7 @@ model Course {
   assignments   Assignment[]
   liveClasses   LiveClass[]
   plans         Plan[]
+  payments      Payment[]
   announcements Announcement[]
 
   @@index([gradeId, medium, status])
@@ -1086,6 +1087,7 @@ model Payment {
   studentId        String         @db.Uuid
   payerId          String?        @db.Uuid
   planId           String?        @db.Uuid
+  courseId         String?        @db.Uuid // the course this payment opens
   subscriptionId   String?        @db.Uuid
   amountMinor      Int
   currency         String         @default("LKR") @db.Char(3)
@@ -1104,6 +1106,7 @@ model Payment {
   student      User          @relation("PaymentStudent", fields: [studentId], references: [id], onDelete: Restrict)
   payer        User?         @relation("PaymentPayer", fields: [payerId], references: [id], onDelete: SetNull)
   plan         Plan?         @relation(fields: [planId], references: [id], onDelete: SetNull)
+  course       Course?       @relation(fields: [courseId], references: [id], onDelete: SetNull)
   subscription Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
   slip         FileObject?   @relation(fields: [slipFileId], references: [id], onDelete: SetNull)
   verifiedBy   User?         @relation("PaymentVerifiedBy", fields: [verifiedById], references: [id], onDelete: SetNull)

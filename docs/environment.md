@@ -18,12 +18,17 @@ local defaults.
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | Stage 7 | Cloudflare R2 bucket for lesson PDFs and images. All four or none: without them, uploads and file downloads are switched off and the pages say so. Setup steps in [teacher-portal.md](teacher-portal.md#cloudflare-r2-setup). |
 | `R2_ENDPOINT` | Stage 7 (tests only) | Overrides the R2 endpoint; the e2e tests point it at an in-memory S3 stand-in. Don't set it in production. |
 
+| Variable | Stage | Purpose |
+|---|---|---|
+| `PAYHERE_MERCHANT_ID`, `PAYHERE_MERCHANT_SECRET` | 11 | PayHere online payment. Both or none; without them students use the manual request flow. See [payments-and-live-classes.md](payments-and-live-classes.md). |
+| `PAYHERE_SANDBOX` | 11 | `true` (default) uses the PayHere sandbox; `false` takes real money. |
+| `ZOOM_ACCOUNT_ID`, `ZOOM_CLIENT_ID`, `ZOOM_CLIENT_SECRET` | 11 | Zoom Server-to-Server OAuth, to create meetings. All three or none; without them teachers paste a meeting link. |
+| `ZOOM_WEBHOOK_SECRET` | 11 | Verifies Zoom's meeting started/ended events at `/api/zoom/webhook`. |
+
 Planned for later stages (added to `env.ts` when the feature lands):
 
 | Variable | Stage | Purpose |
 |---|---|---|
-| `PAYHERE_MERCHANT_ID`, `PAYHERE_MERCHANT_SECRET`, `PAYHERE_SANDBOX` | 11 | PayHere checkout and notification verification |
-| `ZOOM_ACCOUNT_ID`, `ZOOM_CLIENT_ID`, `ZOOM_CLIENT_SECRET`, `ZOOM_WEBHOOK_SECRET` | 11 | Zoom Server-to-Server OAuth and webhooks |
 | `SENTRY_DSN` | 12 | Error monitoring |
 
 ## Sending email from Gmail

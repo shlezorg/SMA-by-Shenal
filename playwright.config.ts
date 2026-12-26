@@ -42,6 +42,11 @@ export default defineConfig({
         R2_BUCKET: "sma-e2e",
         R2_ACCESS_KEY_ID: "e2e",
         R2_SECRET_ACCESS_KEY: "e2e",
+        // PayHere sandbox credentials made up for the tests; the e2e suite signs its own notifications.
+        PAYHERE_MERCHANT_ID: "1200001",
+        PAYHERE_MERCHANT_SECRET: "e2e-merchant-secret-value",
+        PAYHERE_SANDBOX: "true",
+        ZOOM_WEBHOOK_SECRET: "e2e-zoom-webhook-secret",
       },
     },
   ],
