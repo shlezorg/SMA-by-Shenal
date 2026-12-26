@@ -40,6 +40,7 @@ KaTeX · mathjs · Better Auth · Vitest · Playwright. Planned: PayHere, Zoom A
 - [Parent portal](docs/parent-portal.md)
 - [Quizzes and maths marking](docs/assessments.md)
 - [Textbook question banks, Grades 6–11](docs/textbook-question-banks.md)
+- [Online payment (PayHere) and live classes (Zoom)](docs/payments-and-live-classes.md)
 - [Architecture decision records](docs/adr/README.md)
 
 ## Quick start

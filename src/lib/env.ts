@@ -37,8 +37,27 @@ const schema = z
     R2_BUCKET: opt(z.string().regex(/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/, "must be a valid bucket name")),
     /** Overrides the R2 endpoint, e.g. a local S3-compatible server in tests. */
     R2_ENDPOINT: opt(z.string().url()),
+    // PayHere online payments. Both, or none (then students use the manual request flow).
+    PAYHERE_MERCHANT_ID: opt(z.string().regex(/^\d+$/, "must be the numeric merchant ID")),
+    PAYHERE_MERCHANT_SECRET: opt(z.string().min(8)),
+    /** "true" (default) uses sandbox.payhere.lk with test cards; set "false" for real money. */
+    PAYHERE_SANDBOX: opt(z.enum(["true", "false"])),
+    // Zoom Server-to-Server OAuth app. All three, or none (then teachers paste a join link).
+    ZOOM_ACCOUNT_ID: opt(z.string()),
+    ZOOM_CLIENT_ID: opt(z.string()),
+    ZOOM_CLIENT_SECRET: opt(z.string()),
+    /** Secret token of the Zoom app's event subscription; switches on /api/zoom/webhook. */
+    ZOOM_WEBHOOK_SECRET: opt(z.string()),
   })
   .superRefine((v, ctx) => {
+    for (const group of [
+      ["PAYHERE_MERCHANT_ID", "PAYHERE_MERCHANT_SECRET"],
+      ["ZOOM_ACCOUNT_ID", "ZOOM_CLIENT_ID", "ZOOM_CLIENT_SECRET"],
+    ] as const) {
+      if (group.some((k) => v[k]) && !group.every((k) => v[k])) {
+        for (const k of group) if (!v[k]) ctx.addIssue({ code: "custom", path: [k], message: `is required when ${group.find((g) => v[g])} is set` });
+      }
+    }
     const r2 = ["R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET"] as const;
     const r2Set = r2.filter((k) => v[k]);
     if (r2Set.length > 0 && r2Set.length < r2.length) {

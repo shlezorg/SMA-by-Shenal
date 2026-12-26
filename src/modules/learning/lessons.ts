@@ -59,7 +59,7 @@ export async function getStudentCourse(db: Db, viewer: Viewer | null, slug: stri
 
   const enrolment = await db.enrolment.findUnique({
     where: { studentId_courseId: { studentId: viewer.id, courseId: course.id } },
-    select: { status: true },
+    select: { status: true, endsAt: true },
   });
   const enrolled = !!(await db.enrolment.findFirst({
     where: { ...activeEnrolmentWhere(viewer.id, now), courseId: course.id },
@@ -88,6 +88,7 @@ export async function getStudentCourse(db: Db, viewer: Viewer | null, slug: stri
     ...course,
     subjects,
     enrolmentStatus: enrolment?.status ?? null,
+    enrolmentEndsAt: enrolment?.endsAt ?? null,
     enrolled,
     totalLessons: total,
     completedLessons: done,

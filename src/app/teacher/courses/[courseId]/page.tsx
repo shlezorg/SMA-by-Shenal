@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ClipboardCheck, Eye, ListChecks, Paperclip, Users } from "lucide-react";
+import { ArrowLeft, ClipboardCheck, Eye, ListChecks, Paperclip, Users, Video } from "lucide-react";
 import { RolePortal } from "@/components/layout/role-portal";
 import { AddForm, DeleteForm, MoveButtons, RenameForm } from "@/components/teaching/outline-controls";
 import { Alert } from "@/components/ui/alert";
@@ -68,6 +68,10 @@ export default async function CourseOutlinePage({ params, searchParams }: PagePr
                 <ButtonLink href={`${back}/assessments`} variant="secondary" size="sm">
                   <ClipboardCheck aria-hidden="true" />
                   Quizzes
+                </ButtonLink>
+                <ButtonLink href={`${back}/live`} variant="secondary" size="sm">
+                  <Video aria-hidden="true" />
+                  Live classes
                 </ButtonLink>
                 <ButtonLink href={`${back}/students`} variant="secondary" size="sm">
                   <Users aria-hidden="true" />

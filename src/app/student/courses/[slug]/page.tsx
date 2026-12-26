@@ -12,8 +12,11 @@ import { db } from "@/lib/db";
 import { listCourseAssessmentsForStudent } from "@/modules/assessments/attempts";
 import { KIND_LABEL } from "@/modules/assessments/labels";
 import { getStudentCourse, NotFoundError } from "@/modules/learning/lessons";
+import { payhereSetup } from "@/modules/billing/config";
+import { plansForCourse } from "@/modules/billing/payments";
+import { describeInterval, formatMoney } from "@/lib/money";
 import { MEDIUM_LABEL } from "@/modules/public/catalogue";
-import { joinCourseAction } from "../../actions";
+import { joinCourseAction, startPaymentAction } from "../../actions";
 import { startQuizAction } from "../../quiz-actions";
 import { getT } from "@/i18n/server";
 
@@ -39,6 +42,9 @@ export default async function StudentCoursePage({ params, searchParams }: PagePr
           if (e instanceof NotFoundError) notFound();
           throw e;
         }
+        // Online payment is offered only when PayHere is set up; otherwise the manual request stays.
+        const plans = !course.isFree && payhereSetup() && course.enrolmentStatus !== "SUSPENDED" ? await plansForCourse(db, course.id) : [];
+        const showPay = plans.length > 0 && (!course.enrolled || !!course.enrolmentEndsAt);
         const quizzes = course.enrolled ? await listCourseAssessmentsForStudent(db, user, course.id) : [];
         return (
           <div className="flex flex-col gap-6">
@@ -48,6 +54,8 @@ export default async function StudentCoursePage({ params, searchParams }: PagePr
                 {t("The academy will confirm your place in this course. You’ll get a notification when it’s approved.")}
               </Alert>
             )}
+            {sp.paid && <Alert tone="info" title={t("Thank you. We’re confirming your payment.")} />}
+            {typeof sp.payError === "string" && <Alert tone="warning" title={sp.payError.slice(0, 200)} />}
             {sp.unavailable && <Alert tone="warning" title={t("This course can’t be joined right now. Please contact the academy.")} />}
 
             <header className="flex flex-col gap-3">
@@ -79,13 +87,43 @@ export default async function StudentCoursePage({ params, searchParams }: PagePr
                 <form action={joinCourseAction} className="flex flex-wrap items-center gap-3">
                   <input type="hidden" name="courseId" value={course.id} />
                   <input type="hidden" name="slug" value={course.slug} />
-                  <Button type="submit">{course.isFree ? t("Join this free course") : t("Request to join")}</Button>
+                  <Button type="submit" variant={plans.length > 0 ? "secondary" : "primary"}>
+                    {course.isFree ? t("Join this free course") : plans.length > 0 ? t("Or ask the academy to arrange payment") : t("Request to join")}
+                  </Button>
                   {!course.isFree && (
                     <p className="text-sm text-ink-600">{t("The academy confirms paid courses after your fee is arranged.")}</p>
                   )}
                 </form>
               )}
             </header>
+
+            {showPay && (
+              <section aria-labelledby="pay-title" className="flex max-w-2xl flex-col gap-3 rounded-[var(--radius-card)] border border-brand-200 bg-brand-50/40 p-5">
+                <h3 id="pay-title" className="text-lg">{course.enrolled ? t("Renew your access") : t("Pay the course fee online")}</h3>
+                {course.enrolled && course.enrolmentEndsAt && (
+                  <p className="text-sm text-ink-600">{t("Your access runs until {when}.", { when: dateFmt.format(course.enrolmentEndsAt) })}</p>
+                )}
+                <ul className="flex flex-col gap-3">
+                  {plans.map((p) => (
+                    <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-control)] border border-ink-200 bg-white p-3">
+                      <div>
+                        <p className="font-bold text-ink-900">{p.name}</p>
+                        <p className="text-sm text-ink-600">
+                          {formatMoney(p.amountMinor, p.currency)} · {describeInterval(p.interval, p.intervalCount, t)}
+                        </p>
+                      </div>
+                      <form action={startPaymentAction}>
+                        <input type="hidden" name="courseId" value={course.id} />
+                        <input type="hidden" name="planId" value={p.id} />
+                        <input type="hidden" name="slug" value={course.slug} />
+                        <Button type="submit" size="sm">{t("Pay {amount}", { amount: formatMoney(p.amountMinor, p.currency) })}</Button>
+                      </form>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-sm text-ink-600">{t("You pay on PayHere’s secure page. The academy never sees your card details. Your place opens as soon as PayHere confirms the payment.")}</p>
+              </section>
+            )}
 
             {course.enrolled && (
               <section id="quizzes" aria-labelledby="quizzes-title" className="flex flex-col gap-4">
