@@ -68,7 +68,7 @@ export function LessonEditor({
           <p className="text-sm font-semibold text-ink-800" id="preview-label">
             Preview, as students see it
           </p>
-          <div aria-labelledby="preview-label" className="min-h-40 rounded-[var(--radius-control)] border border-ink-200 bg-white p-4" data-testid="lesson-preview">
+          <div aria-labelledby="preview-label" className="min-h-40 rounded-[var(--radius-control)] bg-ink-50 p-4" data-testid="lesson-preview">
             {preview.trim() ? <RichText source={preview} /> : <p className="text-sm text-ink-500">Nothing written yet.</p>}
           </div>
         </div>

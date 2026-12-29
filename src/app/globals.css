@@ -53,7 +53,8 @@
   --color-danger-700: #b91c1c;
 
   /* Type */
-  --font-sans: var(--font-jakarta), var(--font-sinhala), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), var(--font-sinhala), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-figtree), var(--font-sinhala), ui-sans-serif, system-ui, sans-serif;
   --font-sinhala: var(--font-noto-sinhala);
 
   /* Shape and depth */
@@ -78,7 +79,7 @@
 
   /* Sinhala text needs more line height for its vowel signs. */
   :lang(si) {
-    font-family: var(--font-sinhala), var(--font-jakarta), sans-serif;
+    font-family: var(--font-sinhala), var(--font-figtree), sans-serif;
     line-height: 1.75;
   }
 
@@ -86,7 +87,18 @@
   h2,
   h3,
   h4 {
-    @apply font-bold tracking-tight text-ink-900;
+    @apply font-display font-bold tracking-tight text-ink-900;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  /* Keep running text to a comfortable measure on wide screens. */
+  p {
+    max-width: 75ch;
   }
 
   :focus-visible {

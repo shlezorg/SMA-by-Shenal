@@ -87,7 +87,7 @@ export default async function CourseOutlinePage({ params, searchParams }: PagePr
                 lessons now; they become visible once an administrator publishes the course.
               </Alert>
             )}
-            <p className="max-w-2xl text-sm text-ink-600">
+            <p className="max-w-prose text-sm text-ink-600">
               A course is organised into subjects, then topics, then lessons. Only published lessons are shown to enrolled
               students. Lessons marked as a free preview can also be opened by students who haven’t joined.
             </p>

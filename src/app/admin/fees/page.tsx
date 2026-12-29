@@ -29,7 +29,7 @@ export default async function FeesPage({ searchParams }: PageProps<"/admin/fees"
         return (
           <div className="flex flex-col gap-6">
             <Flash ok={sp.ok} error={sp.error} />
-            <p className="max-w-2xl text-ink-600">
+            <p className="max-w-prose text-ink-600">
               Active plans are listed on the public Fees page (a plan for an unpublished course stays hidden). Online payment
               arrives in a later stage; until then, record paid students by enrolling them from their account page.
             </p>

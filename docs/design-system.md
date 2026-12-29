@@ -9,7 +9,7 @@ frame). Both are excluded from search engines.
   (warm, green-tinted neutrals for text, borders, surfaces), `accent` (logo gold #daa521: highlights, section bars, gold CTA on dark bands), and `success` / `warning` / `danger` for
   meaning only. Every text/background pair components use is checked for WCAG
   AA contrast in `tests/unit/contrast.test.ts`.
-- **Type:** Plus Jakarta Sans (English) and Noto Sans Sinhala (Sinhala, with
+- **Type:** Bricolage Grotesque headings + Figtree body (English) and Noto Sans Sinhala (Sinhala, with
   taller line height via `lang="si"`). Body text is at least 15px.
 - **Shape:** `--radius-card` 16px, `--radius-control` 10px, two shadow levels.
 - **Motion:** short colour transitions only; all motion is disabled when the

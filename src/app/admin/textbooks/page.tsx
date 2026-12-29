@@ -53,7 +53,7 @@ export default async function TextbooksPage({ searchParams }: PageProps<"/admin/
               </Alert>
             )}
             {error && <Alert tone="danger" title={error.slice(0, 300)} />}
-            <div className="max-w-3xl space-y-2 text-ink-700">
+            <div className="max-w-prose space-y-2 text-ink-700">
               <p>
                 Practice questions written chapter by chapter to follow the government Mathematics textbooks (Educational Publications
                 Department). The questions are original; they follow each chapter’s topics and level.

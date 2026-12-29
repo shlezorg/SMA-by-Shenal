@@ -18,7 +18,7 @@ export function LegalDocument({
 }) {
   return (
     <Container className="py-10 sm:py-14">
-      <article className="mx-auto flex max-w-3xl flex-col gap-6">
+      <article className="mx-auto flex max-w-2xl flex-col gap-6">
         <header className="flex flex-col gap-2">
           <h1 className="text-3xl sm:text-4xl">{title}</h1>
           <p className="text-sm text-ink-500">

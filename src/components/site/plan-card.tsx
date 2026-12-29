@@ -12,7 +12,7 @@ export async function PlanCard({ plan }: { plan: PublicPlan }) {
         {plan.medium && <Badge tone="neutral">{t(MEDIUM_LABEL[plan.medium])}</Badge>}
         {plan.trialDays > 0 && <Badge tone="success">{t("{n}-day free trial", { n: plan.trialDays })}</Badge>}
       </div>
-      <h3 className="text-lg font-bold text-ink-900">{plan.name}</h3>
+      <h2 className="text-lg font-bold text-ink-900">{plan.name}</h2>
       <p className="flex items-baseline gap-1.5">
         <span className="text-3xl font-extrabold text-ink-900">{formatMoney(plan.amountMinor, plan.currency)}</span>
         <span className="text-sm text-ink-500">{describeInterval(plan.interval, plan.intervalCount, t)}</span>

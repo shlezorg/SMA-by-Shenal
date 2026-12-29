@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
 const control =
-  "w-full rounded-[var(--radius-control)] border border-ink-400 bg-white px-3.5 text-[0.9375rem] text-ink-900 placeholder:text-ink-400 transition-colors hover:border-ink-500 focus-visible:border-brand-600 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand-600/30 disabled:cursor-not-allowed disabled:bg-ink-50 disabled:text-ink-500 aria-invalid:border-danger-700";
+  "w-full rounded-[var(--radius-control)] border border-ink-400 bg-white px-3.5 text-[0.9375rem] text-ink-900 placeholder:text-ink-500 transition-colors hover:border-ink-500 focus-visible:border-brand-600 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand-600/30 disabled:cursor-not-allowed disabled:bg-ink-50 disabled:text-ink-500 aria-invalid:border-danger-700";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn(control, "h-11", className)} {...props} />;

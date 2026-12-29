@@ -125,7 +125,7 @@ export default async function HomePage() {
                 {t("View courses")}
               </ButtonLink>
             </div>
-            <ul className="mt-2 grid w-full grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+            <ul className="mt-2 grid w-full grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4 lg:grid-cols-2">
               {promises.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-center gap-2.5 text-sm font-medium text-ink-700">
                   <Icon className="size-6 shrink-0 text-brand-600" aria-hidden="true" />
@@ -259,7 +259,7 @@ async function GradeLinks() {
     );
   }
   return (
-    <ul className="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-3">
+    <ul className="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-3">
       {grades.map((g) => (
         <li key={g.id}>
           <Link
@@ -283,7 +283,7 @@ async function GradeLinks() {
 
 function GradeSkeleton() {
   return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-3" aria-hidden="true">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-3" aria-hidden="true">
       {Array.from({ length: 6 }, (_, i) => (
         <div key={i} className="h-28 animate-pulse rounded-[var(--radius-card)] bg-ink-100" />
       ))}

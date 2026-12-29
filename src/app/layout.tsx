@@ -1,12 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_Sinhala, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Figtree, Noto_Sans_Sinhala } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { site } from "@/config/site";
 import { baseUrl } from "@/lib/env";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const figtree = Figtree({
+  variable: "--font-figtree",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
   display: "swap",
 });
@@ -42,7 +48,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${sinhala.variable} h-full`}>
+    <html lang="en" className={`${figtree.variable} ${bricolage.variable} ${sinhala.variable} h-full`}>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
