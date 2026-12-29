@@ -74,7 +74,7 @@ export default function DesignSystemPage() {
       </div>
 
       <Container>
-        <Section id="colour" title="Colour" description="Deep academic blue for actions and identity, navy-tinted neutrals for text, and status colours used only for meaning.">
+        <Section id="colour" title="Colour" description="Slate-green and gold taken from the SMA cube logo, warm neutrals for text and surfaces, and status colours used only for meaning.">
           <div className="flex flex-col gap-6">
             {palette.map((p) => (
               <div key={p.name}>

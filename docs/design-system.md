@@ -5,9 +5,8 @@ frame). Both are excluded from search engines.
 
 ## Tokens (`src/app/globals.css`)
 
-- **Colour:** `brand` (academic blue, primary actions and identity), `ink`
-  (navy-tinted neutrals for text, borders, surfaces), `accent` (sparingly, for
-  senior grades and highlights), and `success` / `warning` / `danger` for
+- **Colour:** `brand` (slate-green from the official cube logo, #2f3f3a: primary actions and identity), `ink`
+  (warm, green-tinted neutrals for text, borders, surfaces), `accent` (logo gold #daa521: highlights, section bars, gold CTA on dark bands), and `success` / `warning` / `danger` for
   meaning only. Every text/background pair components use is checked for WCAG
   AA contrast in `tests/unit/contrast.test.ts`.
 - **Type:** Plus Jakarta Sans (English) and Noto Sans Sinhala (Sinhala, with
