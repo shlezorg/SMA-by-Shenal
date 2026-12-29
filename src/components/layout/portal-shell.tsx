@@ -20,7 +20,7 @@ export function PortalShell({ nav, currentPath, user, title, actions, children }
   const links = <PortalNavLinks nav={nav} currentPath={currentPath} />;
 
   return (
-    <div className="flex min-h-full bg-ink-50">
+    <div className="flex min-h-dvh bg-ink-50">
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-ink-200 bg-white lg:flex">
         <div className="px-5 py-5">
           <Logo />

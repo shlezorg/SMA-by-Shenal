@@ -56,9 +56,9 @@ export default async function ChildPage({ params }: PageProps<"/parent/children/
             {child.accountStatus === "SUSPENDED" && <Alert tone="warning" title={t("Your child’s account is paused. Please contact the academy.")} />}
 
             <div className="grid gap-4 sm:grid-cols-3">
-              <Stat label={t("Courses with access")} value={active.length} icon={BookOpen} />
-              <Stat label={t("Lessons completed")} value={total ? t("{a} of {b}", { a: done, b: total }) : null} icon={CheckCircle2} hint={total ? t("Across current courses.") : undefined} />
-              <Stat label={t("Completed in the last 14 days")} value={child.completedLast14Days} icon={Eye} />
+              <Stat emptyLabel={t("No data yet")} label={t("Courses with access")} value={active.length} icon={BookOpen} />
+              <Stat emptyLabel={t("No data yet")} label={t("Lessons completed")} value={total ? t("{a} of {b}", { a: done, b: total }) : null} icon={CheckCircle2} hint={total ? t("Across current courses.") : undefined} />
+              <Stat emptyLabel={t("No data yet")} label={t("Completed in the last 14 days")} value={child.completedLast14Days} icon={Eye} />
             </div>
 
             <Card>

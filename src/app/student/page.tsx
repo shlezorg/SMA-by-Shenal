@@ -34,7 +34,7 @@ export default function StudentHome() {
         return (
           <div className="flex flex-col gap-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-lg text-ink-700">{t("Welcome, {name}.", { name: user.name.split(" ")[0] })}</p>
+              <p className="text-xl font-semibold text-ink-900">{t("Welcome, {name}.", { name: user.name.split(" ")[0] })}</p>
               {unread > 0 && (
                 <Link href="/student/notifications" className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1.5 text-sm font-semibold text-brand-700 hover:bg-brand-100">
                   <Bell className="size-4" aria-hidden="true" />

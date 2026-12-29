@@ -146,7 +146,7 @@ export default async function LessonEditPage({ params, searchParams }: PageProps
                 {lesson.resources.length === 0 ? (
                   <p className="text-ink-600">Nothing added yet. Students see these in the order listed.</p>
                 ) : (
-                  <ul className="flex flex-col divide-y divide-ink-100 rounded-[var(--radius-control)] border border-ink-200">
+                  <ul className="flex flex-col divide-y divide-ink-100 rounded-[var(--radius-control)] bg-ink-50">
                     {lesson.resources.map((r, i) => {
                       const Icon = r.type === "VIDEO" ? PlayCircle : r.type === "LINK" ? Link2 : r.type === "IMAGE" ? ImageIcon : FileText;
                       const href = r.type === "VIDEO" ? videoPageUrl(r.videoProvider, r.videoId) : r.type === "LINK" ? r.url : r.file && storage ? `/api/files/${r.file.id}` : null;
@@ -182,7 +182,7 @@ export default async function LessonEditPage({ params, searchParams }: PageProps
 
                 <div className="grid gap-6 lg:grid-cols-2">
                   <form action={addVideoAction} className="flex flex-col gap-3">
-                    <h4 className="font-semibold">Add a video</h4>
+                    <h3 className="font-semibold">Add a video</h3>
                     <input type="hidden" name="lessonId" value={lesson.id} />
                     <input type="hidden" name="back" value={back} />
                     <Field label="YouTube or Vimeo link" hint="Upload the video as unlisted, then paste its link here." required>
@@ -196,7 +196,7 @@ export default async function LessonEditPage({ params, searchParams }: PageProps
                     </Button>
                   </form>
                   <form action={addLinkAction} className="flex flex-col gap-3">
-                    <h4 className="font-semibold">Add a web link</h4>
+                    <h3 className="font-semibold">Add a web link</h3>
                     <input type="hidden" name="lessonId" value={lesson.id} />
                     <input type="hidden" name="back" value={back} />
                     <Field label="Address" required>
@@ -212,7 +212,7 @@ export default async function LessonEditPage({ params, searchParams }: PageProps
                 </div>
 
                 <div className="flex flex-col gap-3">
-                  <h4 className="font-semibold">Upload notes or a worksheet</h4>
+                  <h3 className="font-semibold">Upload notes or a worksheet</h3>
                   {storage ? (
                     <FileUploader lessonId={lesson.id} />
                   ) : (

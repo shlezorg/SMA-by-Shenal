@@ -2,41 +2,46 @@
 
 /*
  * SMA design tokens
- * Brand direction: the "SMA by Shenal" home page mockup (deep academic blue,
- * navy text, white and pale-blue surfaces). Every text/background pair used by
- * components is checked for WCAG AA contrast in tests/unit/contrast.test.ts.
+ * Brand direction: the official SMA cube logo. Deep slate-green (#2f3f3a) is the
+ * primary colour, logo gold (#daa521) is the accent, neutrals are warm paper tones.
+ * Every text/background pair used by components is checked for WCAG AA contrast
+ * in tests/unit/contrast.test.ts.
  */
 @theme static {
-  /* Brand blue */
-  --color-brand-50: #eef4fe;
-  --color-brand-100: #d9e6fd;
-  --color-brand-200: #b4cdfb;
-  --color-brand-300: #84acf6;
-  --color-brand-400: #4f84ee;
-  --color-brand-500: #2563e0;
-  --color-brand-600: #1652cc;
-  --color-brand-700: #1243a6;
-  --color-brand-800: #123a86;
-  --color-brand-900: #13336b;
-  --color-brand-950: #0e1f45;
+  /* Brand: slate-green sampled from the logo's cube frame */
+  --color-brand-50: #f1f5f3;
+  --color-brand-100: #dfe8e4;
+  --color-brand-200: #c0d1ca;
+  --color-brand-300: #93ada2;
+  --color-brand-400: #628477;
+  --color-brand-500: #476559;
+  --color-brand-600: #3a5148;
+  --color-brand-700: #2f4239;
+  --color-brand-800: #253429;
+  --color-brand-900: #1b2822;
+  --color-brand-950: #121b17;
 
-  /* Ink: navy-tinted neutrals for text, borders and surfaces */
-  --color-ink-50: #f6f8fb;
-  --color-ink-100: #edf1f7;
-  --color-ink-200: #d9dfea;
-  --color-ink-300: #b7c0d1;
-  --color-ink-400: #8792a8;
-  --color-ink-500: #5b6782;
-  --color-ink-600: #44506a;
-  --color-ink-700: #33415c;
-  --color-ink-800: #1f2b45;
-  --color-ink-900: #0f1b33;
+  /* Ink: warm, green-tinted neutrals for text, borders and surfaces */
+  --color-ink-50: #f7f6f1;
+  --color-ink-100: #efede5;
+  --color-ink-200: #dedbcf;
+  --color-ink-300: #bcb9aa;
+  --color-ink-400: #8c8a7c;
+  --color-ink-500: #5d5c50;
+  --color-ink-600: #494a40;
+  --color-ink-700: #373a33;
+  --color-ink-800: #252b27;
+  --color-ink-900: #18201d;
 
-  /* Secondary accent (used sparingly: senior grades, highlights) */
-  --color-accent-50: #f3effd;
-  --color-accent-100: #e7dffb;
-  --color-accent-600: #6a3fd1;
-  --color-accent-700: #5530ad;
+  /* Accent: logo gold (use for highlights, CTAs on dark, badges) */
+  --color-accent-50: #fdf7e3;
+  --color-accent-100: #faeab5;
+  --color-accent-200: #f5d97d;
+  --color-accent-300: #efc546;
+  --color-accent-400: #e6b22a;
+  --color-accent-500: #daa521;
+  --color-accent-600: #b0820f;
+  --color-accent-700: #75570a;
 
   /* Status */
   --color-success-50: #ecfdf3;
@@ -48,14 +53,15 @@
   --color-danger-700: #b91c1c;
 
   /* Type */
-  --font-sans: var(--font-jakarta), var(--font-sinhala), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), var(--font-sinhala), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-figtree), var(--font-sinhala), ui-sans-serif, system-ui, sans-serif;
   --font-sinhala: var(--font-noto-sinhala);
 
   /* Shape and depth */
   --radius-card: 1rem;
   --radius-control: 0.625rem;
-  --shadow-card: 0 1px 2px rgb(15 27 51 / 0.05), 0 4px 16px rgb(15 27 51 / 0.06);
-  --shadow-raised: 0 2px 4px rgb(15 27 51 / 0.06), 0 12px 32px rgb(15 27 51 / 0.1);
+  --shadow-card: 0 1px 2px rgb(24 32 29 / 0.05), 0 4px 16px rgb(24 32 29 / 0.06);
+  --shadow-raised: 0 2px 4px rgb(24 32 29 / 0.06), 0 12px 32px rgb(24 32 29 / 0.1);
 
   /* Motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -73,7 +79,7 @@
 
   /* Sinhala text needs more line height for its vowel signs. */
   :lang(si) {
-    font-family: var(--font-sinhala), var(--font-jakarta), sans-serif;
+    font-family: var(--font-sinhala), var(--font-figtree), sans-serif;
     line-height: 1.75;
   }
 
@@ -81,7 +87,18 @@
   h2,
   h3,
   h4 {
-    @apply font-bold tracking-tight text-ink-900;
+    @apply font-display font-bold tracking-tight text-ink-900;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  /* Keep running text to a comfortable measure on wide screens. */
+  p {
+    max-width: 75ch;
   }
 
   :focus-visible {

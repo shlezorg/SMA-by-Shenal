@@ -75,6 +75,8 @@ export const si: Record<string, string> = {
   "Closed": "වසා ඇත",
   "Complete syllabus coverage": "සම්පූර්ණ විෂය නිර්දේශය ආවරණය",
   "Completed": "සම්පූර්ණයි",
+  "No data yet": "තවම දත්ත නැත",
+  "Progress": "ප්‍රගතිය",
   "Completed in the last 14 days": "පසුගිය දින 14 තුළ අවසන් කළ",
   "Concept to exam mastery": "සංකල්පයේ සිට විභාග ප්‍රවීණත්වය දක්වා",
   "Concept-based teaching": "සංකල්ප පදනම් කරගත් ඉගැන්වීම",

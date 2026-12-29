@@ -87,7 +87,7 @@ export default async function CourseOutlinePage({ params, searchParams }: PagePr
                 lessons now; they become visible once an administrator publishes the course.
               </Alert>
             )}
-            <p className="max-w-2xl text-sm text-ink-600">
+            <p className="max-w-prose text-sm text-ink-600">
               A course is organised into subjects, then topics, then lessons. Only published lessons are shown to enrolled
               students. Lessons marked as a free preview can also be opened by students who haven’t joined.
             </p>
@@ -126,8 +126,8 @@ export default async function CourseOutlinePage({ params, searchParams }: PagePr
                           <ul className="flex flex-col gap-1">
                             {t.lessons.map((l, li) => (
                               <li key={l.id} className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-ink-50">
-                                <Link href={`/teacher/lessons/${l.id}`} className="flex flex-1 items-center gap-2 py-1 font-medium text-ink-800 hover:text-brand-700">
-                                  <span className="flex-1">{l.title}</span>
+                                <Link href={`/teacher/lessons/${l.id}`} className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 py-1 font-medium text-ink-800 hover:text-brand-700">
+                                  <span className="min-w-[10rem] flex-1">{l.title}</span>
                                   {l._count.resources > 0 && (
                                     <span className="inline-flex items-center gap-1 text-xs text-ink-500" title="Videos, files and links">
                                       <Paperclip className="size-3.5" aria-hidden="true" />

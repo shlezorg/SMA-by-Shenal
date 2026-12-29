@@ -21,7 +21,7 @@ export async function CourseCard({
         <Badge tone="neutral">{t(MEDIUM_LABEL[course.medium])}</Badge>
         {course.isFree && <Badge tone="success">{t("Free")}</Badge>}
       </div>
-      <h3 className="text-lg leading-snug font-bold text-ink-900 group-hover:text-brand-700">{course.title}</h3>
+      <h2 className="text-lg leading-snug font-bold text-ink-900 group-hover:text-brand-700">{course.title}</h2>
       {course.summary && <p className="line-clamp-3 text-sm leading-relaxed text-ink-600">{course.summary}</p>}
       <span className="mt-auto flex items-center gap-1.5 pt-2 text-sm font-semibold text-brand-700">
         {t("See the course")}

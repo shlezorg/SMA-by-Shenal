@@ -74,7 +74,7 @@ export default function DesignSystemPage() {
       </div>
 
       <Container>
-        <Section id="colour" title="Colour" description="Deep academic blue for actions and identity, navy-tinted neutrals for text, and status colours used only for meaning.">
+        <Section id="colour" title="Colour" description="Slate-green and gold taken from the SMA cube logo, warm neutrals for text and surfaces, and status colours used only for meaning.">
           <div className="flex flex-col gap-6">
             {palette.map((p) => (
               <div key={p.name}>
@@ -92,7 +92,7 @@ export default function DesignSystemPage() {
           </div>
         </Section>
 
-        <Section id="type" title="Typography" description="Plus Jakarta Sans for English, Noto Sans Sinhala for Sinhala. Body text is at least 15px for comfortable reading on phones.">
+        <Section id="type" title="Typography" description="Bricolage Grotesque for headings and Figtree for body text in English, Noto Sans Sinhala for Sinhala. Body text is at least 15px for comfortable reading on phones.">
           <div className="flex flex-col gap-5">
             <p className="text-5xl font-bold tracking-tight">Master mathematics</p>
             <p className="text-4xl font-bold tracking-tight">Heading 1, 36px</p>

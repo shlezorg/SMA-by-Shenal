@@ -93,7 +93,7 @@ export default async function HomePage() {
   const { t } = await getT();
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-50 to-white">
+      <section className="relative overflow-hidden bg-gradient-to-b from-ink-50 to-white">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden text-brand-700/35 lg:block">
           {formulas.map((f) => (
             <MathText key={f.tex} tex={f.tex} className={`absolute ${f.className}`} />
@@ -101,12 +101,12 @@ export default async function HomePage() {
         </div>
         <Container className="relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
           <div className="flex flex-col items-start gap-6">
-            <span className="rounded-full bg-brand-100 px-3.5 py-1 text-sm font-semibold text-brand-800">
+            <span className="rounded-full bg-accent-100 px-3.5 py-1 text-sm font-semibold text-accent-700">
               {site.legalName}
             </span>
             <h1 className="text-4xl leading-[1.08] sm:text-5xl lg:text-[3.5rem]">
               {t("Master mathematics with")}{" "}
-              <span className="text-brand-600 underline decoration-brand-300 decoration-4 underline-offset-8">
+              <span className="text-brand-700 underline decoration-accent-400 decoration-4 underline-offset-8">
                 {t("confidence")}
               </span>
             </h1>
@@ -125,7 +125,7 @@ export default async function HomePage() {
                 {t("View courses")}
               </ButtonLink>
             </div>
-            <ul className="mt-2 grid w-full grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+            <ul className="mt-2 grid w-full grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4 lg:grid-cols-2">
               {promises.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-center gap-2.5 text-sm font-medium text-ink-700">
                   <Icon className="size-6 shrink-0 text-brand-600" aria-hidden="true" />
@@ -148,7 +148,7 @@ export default async function HomePage() {
               />
             </div>
             <figcaption className="absolute -bottom-5 left-4 rounded-2xl border border-ink-100 bg-white px-5 py-3.5 shadow-[var(--shadow-raised)] sm:left-6">
-              <p className="border-l-4 border-brand-600 pl-3 text-xl font-extrabold text-ink-900">{site.educator.fullName}</p>
+              <p className="border-l-4 border-accent-400 pl-3 text-xl font-extrabold text-ink-900">{site.educator.fullName}</p>
               <p className="pl-4 text-sm font-medium text-ink-700">{site.educator.role}</p>
               <p className="pl-4 text-xs text-ink-500">{site.educator.organisation}</p>
             </figcaption>
@@ -195,10 +195,10 @@ export default async function HomePage() {
             {steps.map(({ icon: Icon, title, body }, i) => (
               <li key={title} className="flex flex-col gap-3 rounded-[var(--radius-card)] bg-white/8 p-6 ring-1 ring-white/15">
                 <div className="flex items-center gap-3">
-                  <span className="flex size-9 items-center justify-center rounded-full bg-white text-sm font-extrabold text-brand-800">
+                  <span className="flex size-9 items-center justify-center rounded-full bg-accent-400 text-sm font-extrabold text-brand-950">
                     {i + 1}
                   </span>
-                  <Icon className="size-6 text-brand-200" aria-hidden="true" />
+                  <Icon className="size-6 text-accent-300" aria-hidden="true" />
                 </div>
                 <h3 className="text-lg font-bold text-white">{t(title)}</h3>
                 <p className="text-sm leading-relaxed text-brand-100">{t(body)}</p>
@@ -206,7 +206,7 @@ export default async function HomePage() {
             ))}
           </ol>
           <div className="flex flex-wrap gap-3">
-            <ButtonLink href="/register" className="bg-white text-brand-800 hover:bg-brand-50">
+            <ButtonLink href="/register" variant="gold">
               {t("Create an account")}
             </ButtonLink>
             <ButtonLink href="/contact" variant="ghost" className="text-white ring-1 ring-white/40 hover:bg-white/10 hover:text-white">
@@ -259,12 +259,12 @@ async function GradeLinks() {
     );
   }
   return (
-    <ul className="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-3">
+    <ul className="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-3">
       {grades.map((g) => (
         <li key={g.id}>
           <Link
             href={`/courses?grade=${g.level}`}
-            className="group flex h-full flex-col gap-2 rounded-[var(--radius-card)] border border-brand-100 bg-brand-50 p-4 transition-colors hover:border-brand-300 hover:bg-brand-100"
+            className="group flex h-full flex-col gap-2 rounded-[var(--radius-card)] border border-ink-200 bg-ink-50 p-4 transition-colors hover:border-accent-400 hover:bg-accent-50"
           >
             <GraduationCap className="size-6 text-brand-600" aria-hidden="true" />
             <span className="flex items-center justify-between text-lg font-bold text-ink-900">
@@ -283,7 +283,7 @@ async function GradeLinks() {
 
 function GradeSkeleton() {
   return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-3" aria-hidden="true">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-3" aria-hidden="true">
       {Array.from({ length: 6 }, (_, i) => (
         <div key={i} className="h-28 animate-pulse rounded-[var(--radius-card)] bg-ink-100" />
       ))}

@@ -10,7 +10,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
     <>
       <a
         href="#main"
-        className="sr-only z-50 rounded-lg bg-white px-4 py-2 font-semibold text-brand-700 shadow focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="fixed top-3 left-3 z-50 -translate-y-[200%] rounded-lg bg-white px-4 py-2 font-semibold text-brand-700 shadow transition-transform focus:translate-y-0"
       >
         {t("Skip to content")}
       </a>

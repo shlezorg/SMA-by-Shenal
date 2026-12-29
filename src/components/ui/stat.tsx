@@ -11,12 +11,15 @@ export function Stat({
   label,
   value,
   hint,
+  emptyLabel = "No data yet",
   icon: Icon,
   className,
 }: {
   label: string;
   value: ReactNode | null;
   hint?: ReactNode;
+  /** Shown when value is null; pass a translated string in localised portals. */
+  emptyLabel?: string;
   icon?: LucideIcon;
   className?: string;
 }) {
@@ -27,7 +30,7 @@ export function Stat({
         {Icon && <Icon className="size-5 text-brand-600" aria-hidden="true" />}
       </div>
       {value === null ? (
-        <p className="text-sm text-ink-500">No data yet</p>
+        <p className="text-sm text-ink-500">{emptyLabel}</p>
       ) : (
         <p className="text-3xl font-bold tracking-tight text-ink-900 tabular-nums">{value}</p>
       )}
