@@ -18,7 +18,7 @@ export function PortalNavLinks({ nav, currentPath }: { nav: NavItem[]; currentPa
           <Link
             href={item.href}
             aria-current={active === item.href ? "page" : undefined}
-            className="block rounded-lg px-3 py-2 text-[0.9375rem] font-medium text-ink-700 transition-colors hover:bg-ink-100 hover:text-ink-900 aria-[current=page]:bg-brand-50 aria-[current=page]:text-brand-700"
+            className="block rounded-lg px-3 py-2 text-[0.9375rem] font-medium text-ink-700 transition-colors hover:bg-ink-100 hover:text-ink-900 aria-[current=page]:bg-brand-50 aria-[current=page]:font-semibold aria-[current=page]:text-brand-800 aria-[current=page]:shadow-[inset_3px_0_0_var(--color-accent-400)]"
           >
             {item.label}
           </Link>

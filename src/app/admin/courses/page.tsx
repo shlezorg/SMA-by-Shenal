@@ -46,7 +46,7 @@ export default async function CoursesPage({ searchParams }: PageProps<"/admin/co
                 <TBody>
                   {courses.map((c) => (
                     <TR key={c.id}>
-                      <TD>
+                      <TD className="min-w-64">
                         <Link href={`/admin/courses/${c.id}`} className="font-semibold text-ink-900 hover:text-brand-700">
                           {c.title}
                         </Link>
