@@ -158,7 +158,7 @@ export default async function LessonPage({ params }: PageProps<"/student/lessons
                     <Button type="submit" variant="ghost" size="sm">{t("Mark as not done")}</Button>
                   </>
                 ) : (
-                  <Button type="submit">
+                  <Button type="submit" className="h-auto min-h-11 max-w-full py-2 whitespace-normal">
                     <CheckCircle2 aria-hidden="true" />
                     {lesson.next ? t("Mark complete and continue") : t("Mark complete")}
                   </Button>

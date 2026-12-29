@@ -17,7 +17,7 @@ export async function SiteHeader({ nav: rawNav, currentPath, showAuth = true }: 
   const nav = rawNav.map((i) => ({ ...i, label: t(i.label) }));
   return (
     <header className="sticky top-0 z-40 border-b border-ink-100 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-      <Container className="flex h-18 items-center justify-between gap-4 xl:gap-6">
+      <Container className="flex h-18 items-center justify-between gap-3 xl:gap-4">
         <Logo />
         <nav aria-label="Main" className="hidden xl:block">
           <Suspense fallback={<SiteNavList nav={nav} variant="desktop" currentPath={currentPath} />}>
